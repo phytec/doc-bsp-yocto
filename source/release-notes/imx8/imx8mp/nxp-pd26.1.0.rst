@@ -1,5 +1,5 @@
 .. |ref-bsp-man-imx8mp| replace:: :ref:`here <bsp-man-imx8mp-pd26.1.0>`
-.. |ref-bsp-man-imx8mp-fpsc| replace:: :ref:`here <bsp-man-imx8mp-fpsc-pd26.1.0>`
+.. |ref-bsp-man-imx8mp-libra| replace:: :ref:`here <bsp-man-imx8mp-libra-pd26.1.0>`
 
 ==============================
 BSP-Yocto-NXP-i.MX8MP-PD26.1.0
@@ -295,7 +295,7 @@ Supported Features
 i.MX 8M Plus phyFLEX Libra RDK
 ==============================
 
-The BSP Manual for i.MX 8M Plus phyFLEX Libra RDK can be found |ref-bsp-man-imx8mp-fpsc|.
+The BSP Manual for i.MX 8M Plus phyFLEX Libra RDK can be found |ref-bsp-man-imx8mp-libra|.
 
 Part Number Summary
 -------------------

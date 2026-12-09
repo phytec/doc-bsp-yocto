@@ -14,7 +14,7 @@
 .. |link-boot-tools| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX8MP/BSP-Yocto-NXP-i.MX8MP-FPSC-ALPHA1/images/ampliphy-vendor/imx8mp-libra-fpsc-1/imx-boot-tools/
 .. |link-bsp-images| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX8MP/BSP-Yocto-NXP-i.MX8MP-FPSC-ALPHA1/images/ampliphy-vendor/imx8mp-libra-fpsc-1/
 .. _releasenotes: https://git.phytec.de/phy2octo/tree/releasenotes?h=imx8mp
-.. _`static-pdf-dl`: ../../../_static/imx8mp-fpsc-alpha1.pdf
+.. _`static-pdf-dl`: ../../../_static/imx8mp-libra-alpha1.pdf
 
 .. IMX8(MP) specific
 
@@ -91,16 +91,16 @@
 .. |yocto-sdk-a-core| replace:: cortexa53-crypto
 
 .. Ref Substitutions
-.. |ref-bootswitch| replace:: :ref:`bootmode switch (S1) <imx8mp-fpsc-alpha1-bootswitch>`
-.. |ref-bsp-images| replace:: :ref:`BSP Images <imx8mp-fpsc-alpha1-images>`
-.. |ref-debugusbconnector| replace:: :ref:`(X14) <imx8mp-fpsc-alpha1-components>`
-.. |ref-dt| replace:: :ref:`device tree <imx8mp-fpsc-alpha1-device-tree>`
-.. |ref-getting-started| replace:: :ref:`Getting Started <imx8mp-fpsc-alpha1-getting-started>`
-.. |ref-network| replace:: :ref:`Network Environment Customization <imx8mp-fpsc-alpha1-network>`
-.. |ref-setup-network-host| replace:: :ref:`Setup Network Host <imx8mp-fpsc-alpha1-development>`
-.. |ref-usb-otg| replace:: :ref:`X18 <imx8mp-fpsc-alpha1-components>`
-.. |ref-build-uboot| replace:: :ref:`Build U-Boot <imx8mp-fpsc-alpha1-development-build-uboot>`
-.. |ref-format-sd| replace:: :ref:`Resizing ext4 Root Filesystem  <imx8mp-fpsc-alpha1-format-sd>`
+.. |ref-bootswitch| replace:: :ref:`bootmode switch (S1) <imx8mp-libra-alpha1-bootswitch>`
+.. |ref-bsp-images| replace:: :ref:`BSP Images <imx8mp-libra-alpha1-images>`
+.. |ref-debugusbconnector| replace:: :ref:`(X14) <imx8mp-libra-alpha1-components>`
+.. |ref-dt| replace:: :ref:`device tree <imx8mp-libra-alpha1-device-tree>`
+.. |ref-getting-started| replace:: :ref:`Getting Started <imx8mp-libra-alpha1-getting-started>`
+.. |ref-network| replace:: :ref:`Network Environment Customization <imx8mp-libra-alpha1-network>`
+.. |ref-setup-network-host| replace:: :ref:`Setup Network Host <imx8mp-libra-alpha1-development>`
+.. |ref-usb-otg| replace:: :ref:`X18 <imx8mp-libra-alpha1-components>`
+.. |ref-build-uboot| replace:: :ref:`Build U-Boot <imx8mp-libra-alpha1-development-build-uboot>`
+.. |ref-format-sd| replace:: :ref:`Resizing ext4 Root Filesystem  <imx8mp-libra-alpha1-format-sd>`
 
 .. IMX8(MP) specific
 .. |gpu-model| replace:: Vivante GC7000UL
@@ -109,10 +109,10 @@
    on the |sbc| can be found here:
    :linux-phytec-imx:`tree/v6.6.52-2.2.0-phy20/arch/arm64/boot/dts/freescale/imx8mp-libra-rdk-fpsc.dts#97`.
 
-.. |ref-serial| replace:: :ref:`X27 <imx8mp-fpsc-alpha1-components>`
-.. |ref-S5| replace:: :ref:`S5 <imx8mp-fpsc-alpha1-components>`
+.. |ref-serial| replace:: :ref:`X27 <imx8mp-libra-alpha1-components>`
+.. |ref-S5| replace:: :ref:`S5 <imx8mp-libra-alpha1-components>`
 .. |ubootexternalenv| replace:: U-boot External Environment subsection of the
-   :ref:`device tree overlay section <imx8mp-fpsc-alpha1-ubootexternalenv>`
+   :ref:`device tree overlay section <imx8mp-libra-alpha1-ubootexternalenv>`
 .. |weston-hdmi-mode| replace:: preferred
 
 .. M-Core specific
@@ -127,7 +127,7 @@
 .. |powerkey-input-dev| replace:: 30370000.snvs\:snvs-powerkey
 .. |powerkey-keycode-property| replace:: linux,keycode
 
-.. _imx8mp-fpsc-alpha1-bsp-manual:
+.. _imx8mp-libra-alpha1-bsp-manual:
 
 ====================
 |yocto-manifestname|
@@ -163,14 +163,14 @@ the **Article Number** of your hardware, you can leave the **Machine
 Name** drop-down menu empty and only choose your **Article Number**. Now it
 should show you the necessary **Machine Name** for your specific hardware
 
-.. _imx8mp-fpsc-alpha1-components:
+.. _imx8mp-libra-alpha1-components:
 .. include:: components.rsti
 
 .. +---------------------------------------------------------------------------+
 .. Getting Started
 .. +---------------------------------------------------------------------------+
 
-.. _imx8mp-fpsc-alpha1-getting-started:
+.. _imx8mp-libra-alpha1-getting-started:
 .. include:: /bsp/getting-started.rsti
 
 First Start-up
@@ -206,7 +206,7 @@ First Start-up
 .. include:: /bsp/building-bsp.rsti
    :start-after: .. nxp-eula-marker
 
-.. _imx8mp-fpsc-alpha1-images:
+.. _imx8mp-libra-alpha1-images:
 
 *  **u-boot.bin**: Binary compiled U-boot bootloader (U-Boot). Not the final
    Bootloader image!
@@ -244,7 +244,7 @@ Bootmode Switch (S1)
 The |sbc| features a boot switch with four individually switchable ports to
 select the |som| default bootsource.
 
-.. _imx8mp-fpsc-alpha1-bootswitch:
+.. _imx8mp-libra-alpha1-bootswitch:
 .. list-table::
 
    *  -  .. figure:: /bsp/images/dipswitch-4-0000.svg
@@ -284,7 +284,7 @@ select the |som| default bootsource.
 .. DEVELOPMENT
 .. +---------------------------------------------------------------------------+
 
-.. _imx8mp-fpsc-alpha1-development:
+.. _imx8mp-libra-alpha1-development:
 
 Development
 ===========
@@ -305,7 +305,7 @@ Development
    Note, SDK issue has not been observed on newer distributions, such as Ubuntu 22.04, which appear to work
    without requiring any modifications.
 
-.. _imx8mp-fpsc-alpha1-development-build-uboot:
+.. _imx8mp-libra-alpha1-development-build-uboot:
 .. include:: /bsp//imx-common/development/standalone_build_u-boot_binman.rsti
    :end-before: .. build-uboot-fixed-ram-size-marker
 .. include:: /bsp/imx-common/development/standalone_build_kernel_fit.rsti
@@ -388,7 +388,7 @@ Booting from an Embedded Board
 
 .. include:: /bsp/imx-common/development/master_manifest.rsti
 
-.. _imx8mp-fpsc-alpha1-format-sd:
+.. _imx8mp-libra-alpha1-format-sd:
 
 .. include:: /bsp/imx-common/development/format_sd-card.rsti
 
@@ -396,7 +396,7 @@ Booting from an Embedded Board
 .. DEVICE TREE
 .. +---------------------------------------------------------------------------+
 
-.. _imx8mp-fpsc-alpha1-device-tree:
+.. _imx8mp-libra-alpha1-device-tree:
 .. include:: /bsp/device-tree.rsti
 
 .. code-block::
@@ -423,7 +423,7 @@ Booting from an Embedded Board
    imx8mp-libra-rdk-fpsc-vm020-csi2-fpdlink-port0.dtbo
    imx8mp-libra-rdk-fpsc-vm020-csi2-fpdlink-port1.dtbo
 
-.. _imx8mp-fpsc-alpha1-ubootexternalenv:
+.. _imx8mp-libra-alpha1-ubootexternalenv:
 .. include:: /bsp/dt-overlays.rsti
 
 .. include:: /bsp/fpsc-device-tree.rsti
@@ -501,7 +501,7 @@ Hardware Manual section UARTs. The switch |ref-S5| need to be set correctly.
 The device tree representation for RS232:
 :linux-phytec-imx:`tree/v6.6.52-2.2.0-phy20/arch/arm64/boot/dts/freescale/imx8mp-libra-rdk-fpsc.dts#L271`
 
-.. _imx8mp-fpsc-alpha1-network:
+.. _imx8mp-libra-alpha1-network:
 
 Ethernet
 --------

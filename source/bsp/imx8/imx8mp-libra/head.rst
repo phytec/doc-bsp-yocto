@@ -14,7 +14,7 @@
 .. |link-boot-tools| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX8MP/BSP-Yocto-NXP-i.MX8MP-PD26.1.0/images/ampliphy-vendor/imx8mp-phyflex-libra-rdk-2/imx-boot-tools/
 .. |link-bsp-images| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX8MP/BSP-Yocto-NXP-i.MX8MP-PD26.1.0/images/ampliphy-vendor/imx8mp-phyflex-libra-rdk-2/
 .. _releasenotes: https://git.phytec.de/phy2octo/tree/releasenotes?h=imx8mp
-.. _`static-pdf-dl`: ../../../_static/imx8mp-fpsc-head.pdf
+.. _`static-pdf-dl`: ../../../_static/imx8mp-libra-head.pdf
 
 .. IMX8(MP) specific
 
@@ -92,17 +92,17 @@
 .. |yocto-sdk-a-core| replace:: cortexa53-crypto
 
 .. Ref Substitutions
-.. |ref-bootswitch| replace:: :ref:`bootmode switch (S1) <imx8mp-fpsc-head-bootswitch>`
-.. |ref-bsp-images| replace:: :ref:`BSP Images <imx8mp-fpsc-head-images>`
-.. |ref-debugusbconnector| replace:: :ref:`(X14) <imx8mp-fpsc-head-components>`
-.. |ref-dt| replace:: :ref:`device tree <imx8mp-fpsc-head-device-tree>`
-.. |ref-supported-hardware| replace:: :ref:`Supported Hardware <imx8mp-fpsc-head-supported-hardware>`
-.. |ref-getting-started| replace:: :ref:`Getting Started <imx8mp-fpsc-head-getting-started>`
-.. |ref-network| replace:: :ref:`Network Environment Customization <imx8mp-fpsc-head-network>`
-.. |ref-setup-network-host| replace:: :ref:`Setup Network Host <imx8mp-fpsc-head-development>`
-.. |ref-usb-otg| replace:: :ref:`X18 <imx8mp-fpsc-head-components>`
-.. |ref-build-uboot| replace:: :ref:`Build U-Boot <imx8mp-fpsc-head-development-build-uboot>`
-.. |ref-format-sd| replace:: :ref:`Resizing ext4 Root Filesystem  <imx8mp-fpsc-head-format-sd>`
+.. |ref-bootswitch| replace:: :ref:`bootmode switch (S1) <imx8mp-libra-head-bootswitch>`
+.. |ref-bsp-images| replace:: :ref:`BSP Images <imx8mp-libra-head-images>`
+.. |ref-debugusbconnector| replace:: :ref:`(X14) <imx8mp-libra-head-components>`
+.. |ref-dt| replace:: :ref:`device tree <imx8mp-libra-head-device-tree>`
+.. |ref-supported-hardware| replace:: :ref:`Supported Hardware <imx8mp-libra-head-supported-hardware>`
+.. |ref-getting-started| replace:: :ref:`Getting Started <imx8mp-libra-head-getting-started>`
+.. |ref-network| replace:: :ref:`Network Environment Customization <imx8mp-libra-head-network>`
+.. |ref-setup-network-host| replace:: :ref:`Setup Network Host <imx8mp-libra-head-development>`
+.. |ref-usb-otg| replace:: :ref:`X18 <imx8mp-libra-head-components>`
+.. |ref-build-uboot| replace:: :ref:`Build U-Boot <imx8mp-libra-head-development-build-uboot>`
+.. |ref-format-sd| replace:: :ref:`Resizing ext4 Root Filesystem  <imx8mp-libra-head-format-sd>`
 
 .. IMX8(MP) specific
 .. |gpu-model| replace:: Vivante GC7000UL
@@ -111,10 +111,10 @@
    on the |sbc| can be found here:
    :linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-libra-rdk.dts#L94`.
 
-.. |ref-serial| replace:: :ref:`X27 <imx8mp-fpsc-head-components>`
-.. |ref-S5| replace:: :ref:`S5 <imx8mp-fpsc-head-components>`
+.. |ref-serial| replace:: :ref:`X27 <imx8mp-libra-head-components>`
+.. |ref-S5| replace:: :ref:`S5 <imx8mp-libra-head-components>`
 .. |ubootexternalenv| replace:: U-boot External Environment subsection of the
-   :ref:`device tree overlay section <imx8mp-fpsc-head-ubootexternalenv>`
+   :ref:`device tree overlay section <imx8mp-libra-head-ubootexternalenv>`
 .. |weston-hdmi-mode| replace:: preferred
 
 .. M-Core specific
@@ -129,7 +129,7 @@
 .. |powerkey-input-dev| replace:: 30370000.snvs\:snvs-powerkey
 .. |powerkey-keycode-property| replace:: linux,keycode
 
-.. _bsp-man-imx8mp-fpsc-head:
+.. _bsp-man-imx8mp-libra-head:
 
 ======================
 |yocto-manifestname-y|
@@ -152,7 +152,7 @@ Compatible BSPs      BSP Release Type Yocto Version    BSP Release Date BSP Stat
 
 .. include:: /bsp/intro.rsti
 
-.. _imx8mp-fpsc-head-supported-hardware:
+.. _imx8mp-libra-head-supported-hardware:
 
 Supported Hardware
 ------------------
@@ -167,14 +167,14 @@ the **Article Number** of your hardware, you can leave the **Machine
 Name** drop-down menu empty and only choose your **Article Number**. Now it
 should show you the necessary **Machine Name** for your specific hardware
 
-.. _imx8mp-fpsc-head-components:
+.. _imx8mp-libra-head-components:
 .. include:: components.rsti
 
 .. +---------------------------------------------------------------------------+
 .. Getting Started
 .. +---------------------------------------------------------------------------+
 
-.. _imx8mp-fpsc-head-getting-started:
+.. _imx8mp-libra-head-getting-started:
 .. include:: /bsp/getting-started.rsti
 
 First Start-up
@@ -225,7 +225,7 @@ First Start-up
 .. include:: /bsp/building-bsp.rsti
    :start-after: .. nxp-eula-marker
 
-.. _imx8mp-fpsc-head-images:
+.. _imx8mp-libra-head-images:
 
 *  **u-boot.bin**: Binary compiled U-boot bootloader (U-Boot). Not the final
    Bootloader image!
@@ -260,7 +260,7 @@ Bootmode Switch (S1)
 The |sbc| features a boot switch with four individually switchable ports to
 select the |som| default bootsource.
 
-.. _imx8mp-fpsc-head-bootswitch:
+.. _imx8mp-libra-head-bootswitch:
 .. include:: bootmode-switch.rsti
 
 .. include:: /bsp/imx-common/installing-os.rsti
@@ -270,7 +270,7 @@ select the |som| default bootsource.
 .. DEVELOPMENT
 .. +---------------------------------------------------------------------------+
 
-.. _imx8mp-fpsc-head-development:
+.. _imx8mp-libra-head-development:
 
 Development
 ===========
@@ -291,7 +291,7 @@ Development
    Note, SDK issue has not been observed on newer distributions, such as Ubuntu 22.04, which appear to work
    without requiring any modifications.
 
-.. _imx8mp-fpsc-head-development-build-uboot:
+.. _imx8mp-libra-head-development-build-uboot:
 .. include:: /bsp//imx-common/development/standalone_build_u-boot_binman.rsti
    :end-before: .. build-uboot-fixed-ram-size-marker
 .. include:: /bsp/imx-common/development/standalone_build_kernel_fit.rsti
@@ -305,7 +305,7 @@ Development
 
 .. include:: /bsp/imx-common/development/master_manifest.rsti
 
-.. _imx8mp-fpsc-head-format-sd:
+.. _imx8mp-libra-head-format-sd:
 
 .. include:: /bsp/imx-common/development/format_sd-card.rsti
 
@@ -353,7 +353,7 @@ the efi, rauc and script bootmethods are supported.
 .. DEVICE TREE
 .. +---------------------------------------------------------------------------+
 
-.. _imx8mp-fpsc-head-device-tree:
+.. _imx8mp-libra-head-device-tree:
 .. include:: /bsp/device-tree.rsti
 
 .. code-block::
@@ -383,7 +383,7 @@ the efi, rauc and script bootmethods are supported.
    imx8mp-phyflex-vm024-csi1.dtbo
    imx8mp-phyflex-vm024-csi2.dtbo
 
-.. _imx8mp-fpsc-head-ubootexternalenv:
+.. _imx8mp-libra-head-ubootexternalenv:
 .. include:: /bsp/dt-overlays-ampliphy-boot.rsti
    :end-before: .. extension-support-marker
 
@@ -465,7 +465,7 @@ Hardware Manual section UARTs. The switch |ref-S5| need to be set correctly.
 The device tree representation for RS232:
 :linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-libra-rdk.dts#L299`
 
-.. _imx8mp-fpsc-head-network:
+.. _imx8mp-libra-head-network:
 
 Ethernet
 --------

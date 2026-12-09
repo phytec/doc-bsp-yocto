@@ -1,5 +1,5 @@
-phyFLEX-i.MX 8M Plus FPSC
-=========================
+phyFLEX-i.MX 8M Plus Libra RDK
+==============================
 
 .. toctree::
    :maxdepth: 1
