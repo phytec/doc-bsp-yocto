@@ -14,7 +14,7 @@
 .. |link-boot-tools| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX95/BSP-Yocto-NXP-i.MX95-ALPHA1/images/ampliphy-vendor/imx95-libra-fpsc-1/imx-boot-tools/
 .. |link-bsp-images| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX95/BSP-Yocto-NXP-i.MX95-ALPHA1/images/ampliphy-vendor/imx95-libra-fpsc-1/
 .. _releasenotes: https://git.phytec.de/phy2octo/tree/releasenotes?h=imx95
-.. _`static-pdf-dl`: ../../../_static/imx95-fpsc-alpha1.pdf
+.. _`static-pdf-dl`: ../../../_static/imx95-libra-alpha1.pdf
 
 .. General Substitutions
 .. |kit| replace:: **phyCORE-i.MX 95 FPSC Kit**
@@ -84,17 +84,17 @@
 .. |yocto-sdk-a-core| replace:: cortexa55-crypto
 
 .. Ref Substitutions
-.. |ref-bootswitch| replace:: :ref:`bootmode switch (S1) <imx95-fpsc-alpha1-bootswitch>`
-.. |ref-bsp-images| replace:: :ref:`BSP Images <imx95-fpsc-alpha1-images>`
-.. |ref-debugusbconnector| replace:: :ref:`(X14) <imx95-fpsc-alpha1-components>`
-.. |ref-dt| replace:: :ref:`device tree <imx95-fpsc-alpha1-device-tree>`
-.. |ref-supported-hardware| replace:: :ref:`Supported Hardware <imx95-fpsc-alpha1-supported-hardware>`
-.. |ref-getting-started| replace:: :ref:`Getting Started <imx95-fpsc-alpha1-getting-started>`
-.. |ref-network| replace:: :ref:`Network Environment Customization <imx95-fpsc-alpha1-network>`
-.. |ref-setup-network-host| replace:: :ref:`Setup Network Host <imx95-fpsc-alpha1-development>`
-.. |ref-usb-otg| replace:: :ref:`X18 (upper connector) <imx95-fpsc-alpha1-components>`
-.. |ref-build-uboot| replace:: :ref:`Build U-Boot <imx95-fpsc-alpha1-development-build-uboot>`
-.. |ref-format-sd| replace:: :ref:`Resizing ext4 Root Filesystem  <imx95-fpsc-alpha1-format-sd>`
+.. |ref-bootswitch| replace:: :ref:`bootmode switch (S1) <imx95-libra-alpha1-bootswitch>`
+.. |ref-bsp-images| replace:: :ref:`BSP Images <imx95-libra-alpha1-images>`
+.. |ref-debugusbconnector| replace:: :ref:`(X14) <imx95-libra-alpha1-components>`
+.. |ref-dt| replace:: :ref:`device tree <imx95-libra-alpha1-device-tree>`
+.. |ref-supported-hardware| replace:: :ref:`Supported Hardware <imx95-libra-alpha1-supported-hardware>`
+.. |ref-getting-started| replace:: :ref:`Getting Started <imx95-libra-alpha1-getting-started>`
+.. |ref-network| replace:: :ref:`Network Environment Customization <imx95-libra-alpha1-network>`
+.. |ref-setup-network-host| replace:: :ref:`Setup Network Host <imx95-libra-alpha1-development>`
+.. |ref-usb-otg| replace:: :ref:`X18 (upper connector) <imx95-libra-alpha1-components>`
+.. |ref-build-uboot| replace:: :ref:`Build U-Boot <imx95-libra-alpha1-development-build-uboot>`
+.. |ref-format-sd| replace:: :ref:`Resizing ext4 Root Filesystem  <imx95-libra-alpha1-format-sd>`
 
 .. IMX95 specific
 .. |gpu-model| replace:: MALI G310
@@ -103,12 +103,12 @@
    can be found here:
    :linux-phytec-imx:`tree/v6.6.52-2.2.0-phy13/arch/arm64/boot/dts/freescale/imx95-libra-rdk-fpsc.dts#L109`.
 
-.. |ref-serial| replace:: :ref:`X27 <imx95-fpsc-alpha1-components>`
-.. |ref-S5| replace:: :ref:`S5 <imx95-fpsc-alpha1-components>`
+.. |ref-serial| replace:: :ref:`X27 <imx95-libra-alpha1-components>`
+.. |ref-S5| replace:: :ref:`S5 <imx95-libra-alpha1-components>`
 .. |ubootexternalenv| replace:: U-boot External Environment subsection of the
-   :ref:`device tree overlay section <imx95-fpsc-alpha1-ubootexternalenv>`
+   :ref:`device tree overlay section <imx95-libra-alpha1-ubootexternalenv>`
 
-.. _imx95-fpsc-alpha1-bsp-manual:
+.. _imx95-libra-alpha1-bsp-manual:
 
 ====================
 |yocto-manifestname|
@@ -131,7 +131,7 @@ Compatible BSPs      BSP Release Type Yocto Version    BSP Release Date BSP Stat
 
 .. include:: /bsp/intro.rsti
 
-.. _imx95-fpsc-alpha1-supported-hardware:
+.. _imx95-libra-alpha1-supported-hardware:
 
 Supported Hardware
 ------------------
@@ -146,14 +146,14 @@ the **Article Number** of your hardware, you can leave the **Machine
 Name** drop-down menu empty and only choose your **Article Number**. Now it
 should show you the necessary **Machine Name** for your specific hardware
 
-.. _imx95-fpsc-alpha1-components:
+.. _imx95-libra-alpha1-components:
 .. include:: components.rsti
 
 .. +---------------------------------------------------------------------------+
 .. Getting Started
 .. +---------------------------------------------------------------------------+
 
-.. _imx95-fpsc-alpha1-getting-started:
+.. _imx95-libra-alpha1-getting-started:
 .. include:: /bsp/getting-started.rsti
    :end-before: .. using-partup-marker
 
@@ -197,7 +197,7 @@ First Start-up
 .. include:: /bsp/building-bsp.rsti
    :start-after: .. nxp-eula-marker
 
-.. _imx95-fpsc-alpha1-images:
+.. _imx95-libra-alpha1-images:
 
 *  **u-boot.bin**: Binary compiled U-boot bootloader (U-Boot). Not the final
    Bootloader image!
@@ -237,7 +237,7 @@ Bootmode Switch (S1)
 The |sbc| features a boot switch with four individually switchable ports to
 select the |som| default bootsource.
 
-.. _imx95-fpsc-alpha1-bootswitch:
+.. _imx95-libra-alpha1-bootswitch:
 .. list-table::
 
    *  -  .. figure:: /bsp/images/dipswitch-4-0001.svg
@@ -285,7 +285,7 @@ select the |som| default bootsource.
 .. DEVELOPMENT
 .. +---------------------------------------------------------------------------+
 
-.. _imx95-fpsc-alpha1-development:
+.. _imx95-libra-alpha1-development:
 
 Development
 ===========
@@ -309,7 +309,7 @@ You can build the SDK yourself with Yocto:
 .. include:: /bsp/imx-common/development/standalone_build_preface.rsti
    :start-after: .. install-sdk-marker
 
-.. _imx95-fpsc-alpha1-development-build-uboot:
+.. _imx95-libra-alpha1-development-build-uboot:
 .. include:: development/standalone_build_u-boot_imxmkimage.rsti
 .. include:: /bsp/imx-common/development/standalone_build_kernel_fit.rsti
 .. include:: /bsp/imx-common/development/uuu.rsti
@@ -395,7 +395,7 @@ Booting from an Embedded Board
 
 .. include:: /bsp/development/development_manifests.rsti
 
-.. _imx95-fpsc-alpha1-format-sd:
+.. _imx95-libra-alpha1-format-sd:
 
 .. include:: /bsp/imx-common/development/format_sd-card.rsti
 
@@ -403,7 +403,7 @@ Booting from an Embedded Board
 .. DEVICE TREE
 .. +---------------------------------------------------------------------------+
 
-.. _imx95-fpsc-alpha1-device-tree:
+.. _imx95-libra-alpha1-device-tree:
 .. include:: /bsp/device-tree.rsti
 
 .. code-block::
@@ -430,7 +430,7 @@ Booting from an Embedded Board
    imx95-libra-rdk-fpsc-vm020-fpdlink-port0-csi2.dtbo
    imx95-libra-rdk-fpsc-vm020-fpdlink-port1-csi2.dtbo
 
-.. _imx95-fpsc-alpha1-ubootexternalenv:
+.. _imx95-libra-alpha1-ubootexternalenv:
 .. include:: /bsp/dt-overlays.rsti
 
 .. +---------------------------------------------------------------------------+
@@ -463,7 +463,7 @@ resistors are enabled.
 The device tree representation for UART1 pinmuxing:
 :linux-phytec-imx:`tree/v6.6.52-2.2.0-phy13/arch/arm64/boot/dts/freescale/imx95-phycore-fpsc.dtsi#L438`
 
-.. _imx95-fpsc-alpha1-network:
+.. _imx95-libra-alpha1-network:
 
 Ethernet
 --------

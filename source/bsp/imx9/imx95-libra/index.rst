@@ -1,5 +1,5 @@
-phyFLEX-i.MX 95 FPSC
-====================
+phyFLEX-i.MX 95 Libra RDK
+=========================
 
 .. toctree::
    :maxdepth: 1

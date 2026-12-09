@@ -1,4 +1,4 @@
-.. |ref-bsp-man-imx95-fpsc| replace:: :ref:`here <imx95-fpsc-pd26.1.0_nxp-bsp-manual>`
+.. |ref-bsp-man-imx95-libra| replace:: :ref:`here <imx95-libra-pd26.1.0_nxp-bsp-manual>`
 
 =============================
 BSP-Yocto-NXP-i.MX95-PD26.1.0
@@ -99,7 +99,7 @@ i.MX 95 phyFLEX Libra RDK
 =========================
 
 The BSP Manual for i.MX 95 phyFLEX Libra RDK can be found
-|ref-bsp-man-imx95-fpsc|.
+|ref-bsp-man-imx95-libra|.
 
 Part Number Summary
 -------------------
