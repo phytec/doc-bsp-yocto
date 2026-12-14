@@ -233,7 +233,7 @@ First Start-up
 *  **Image**: Linux kernel image
 *  **Image.config**: Kernel configuration
 *  **imx8mp-phyflex-phyvip*.dtb**: Kernel device tree file
-*  **imx8mp-phyflex-phyvip*.dtbo**: Kernel device tree overlay files
+*  **imx8mp-phyflex*.dtbo**: Kernel device tree overlay files
 *  **phytec-vision-image\*.tar.gz**: Root file system
 *  **phytec-vision-image\*.rootfs.wic.xz**: compressed SD card image
 *  **\*.scr.uimg**: compiled bootscripts
@@ -352,29 +352,29 @@ the efi, rauc and script bootmethods are supported.
 .. code-block::
    :substitutions:
 
-	imx8mp-phyflex-phyvip.dtb
-	imx8mp-phyflex-phyvip-peb-b-006.dtbo
-	imx8mp-phyflex-phyvip-temperature.dtbo
-	imx8mp-phyflex-vm016-csi1.dtbo
-	imx8mp-phyflex-vm016-csi1-fpdlink-port0.dtbo
-	imx8mp-phyflex-vm016-csi1-fpdlink-port1.dtbo
-	imx8mp-phyflex-vm016-csi2.dtbo
-	imx8mp-phyflex-vm016-csi2-fpdlink-port0.dtbo
-	imx8mp-phyflex-vm016-csi2-fpdlink-port1.dtbo
-	imx8mp-phyflex-vm017-csi1.dtbo
-	imx8mp-phyflex-vm017-csi1-fpdlink-port0.dtbo
-	imx8mp-phyflex-vm017-csi1-fpdlink-port1.dtbo
-	imx8mp-phyflex-vm017-csi2.dtbo
-	imx8mp-phyflex-vm017-csi2-fpdlink-port0.dtbo
-	imx8mp-phyflex-vm017-csi2-fpdlink-port1.dtbo
-	imx8mp-phyflex-vm020-csi1.dtbo
-	imx8mp-phyflex-vm020-csi1-fpdlink-port0.dtbo
-	imx8mp-phyflex-vm020-csi1-fpdlink-port1.dtbo
-	imx8mp-phyflex-vm020-csi2.dtbo
-	imx8mp-phyflex-vm020-csi2-fpdlink-port0.dtbo
-	imx8mp-phyflex-vm020-csi2-fpdlink-port1.dtbo
-	imx8mp-phyflex-vm024-csi1.dtbo
-	imx8mp-phyflex-vm024-csi2.dtbo
+   imx8mp-phyflex-phyvip.dtb
+   imx8mp-phyflex-phyvip-peb-b-006.dtbo
+   imx8mp-phyflex-phyvip-temperature.dtbo
+   imx8mp-phyflex-vm016-csi1.dtbo
+   imx8mp-phyflex-vm016-csi1-fpdlink-port0.dtbo
+   imx8mp-phyflex-vm016-csi1-fpdlink-port1.dtbo
+   imx8mp-phyflex-vm016-csi2.dtbo
+   imx8mp-phyflex-vm016-csi2-fpdlink-port0.dtbo
+   imx8mp-phyflex-vm016-csi2-fpdlink-port1.dtbo
+   imx8mp-phyflex-vm017-csi1.dtbo
+   imx8mp-phyflex-vm017-csi1-fpdlink-port0.dtbo
+   imx8mp-phyflex-vm017-csi1-fpdlink-port1.dtbo
+   imx8mp-phyflex-vm017-csi2.dtbo
+   imx8mp-phyflex-vm017-csi2-fpdlink-port0.dtbo
+   imx8mp-phyflex-vm017-csi2-fpdlink-port1.dtbo
+   imx8mp-phyflex-vm020-csi1.dtbo
+   imx8mp-phyflex-vm020-csi1-fpdlink-port0.dtbo
+   imx8mp-phyflex-vm020-csi1-fpdlink-port1.dtbo
+   imx8mp-phyflex-vm020-csi2.dtbo
+   imx8mp-phyflex-vm020-csi2-fpdlink-port0.dtbo
+   imx8mp-phyflex-vm020-csi2-fpdlink-port1.dtbo
+   imx8mp-phyflex-vm024-csi1.dtbo
+   imx8mp-phyflex-vm024-csi2.dtbo
 
 .. _imx8mp-phyvip-head-ubootexternalenv:
 .. include:: /bsp/dt-overlays-ampliphy-boot.rsti
