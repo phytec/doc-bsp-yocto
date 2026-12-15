@@ -72,6 +72,9 @@
 .. Offset (in kiB) on block device to write bootloader to. SoC ROM code loads
    from this address.
 .. |bootloader-offset| replace::
+.. Offset (in kiB) on the e.MMC boot partition to write bootloader to. SoC
+   ROM code loads from this address.
+.. |bootloader-offset-boot-part| replace::
 
 .. Devicetree
 
