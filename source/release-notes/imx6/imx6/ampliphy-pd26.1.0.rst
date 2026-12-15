@@ -14,26 +14,26 @@ Release Notes
 Supported Machines
 -------------------
 
-- phytec-headless-image on:
+-  phytec-headless-image on:
 
-  - phyboard-mira-imx6-3
-  - phyboard-mira-imx6-5
-  - phyboard-mira-imx6-14
+   - phyboard-mira-imx6-3
+   - phyboard-mira-imx6-5
+   - phyboard-mira-imx6-14
 
-- phytec-qt6demo-image on:
+-  phytec-qt6demo-image on:
 
-  - phyboard-mira-imx6-3
-  - phyboard-mira-imx6-5
-  - phyboard-mira-imx6-14
+   - phyboard-mira-imx6-3
+   - phyboard-mira-imx6-5
+   - phyboard-mira-imx6-14
 
-- phytec-securiphy-image on:
+-  phytec-securiphy-image on:
 
-  - phyboard-mira-imx6-3
-  - phyboard-mira-imx6-5
+   - phyboard-mira-imx6-3
+   - phyboard-mira-imx6-5
 
-- phytec-provisioning-image on:
+-  phytec-provisioning-image on:
 
-  - phyboard-mira-imx6-5
+   - phyboard-mira-imx6-5
 
 For decoding machine names into hardware ordering, use the machine decoder in
 our `download area <https://www.phytec.de/bsp-download/?bsp=BSP-Yocto-Ampliphy-i.MX6-PD26.1.0>`_.
@@ -150,7 +150,6 @@ Supported Hardware Overview
 |                       | PBA-C-06-002.A3          | phyBOARD-Mira full-featured base board                     | tested      |
 +-----------------------+--------------------------+------------------------------------------------------------+-------------+
 
-
 Supported Hardware Details
 ----------------------------
 
@@ -160,7 +159,6 @@ The following keywords are used in the status columns below:
 - optional: supported as an optional expansion, but not enabled by default
   (enable the expansion in the bootloader environment).
 - not supported: this hardware variant is not supported on this platform.
-
 
 +----------------------------------+------------------------------------------+----------------------+----------------------+-----------------------+
 | Part Number                      | Description                              | phyboard-mira-imx6-3 | phyboard-mira-imx6-5 | phyboard-mira-imx6-14 |
@@ -235,7 +233,6 @@ The following keywords are used in the status columns below:
 | PEB-WLBT-05                      | WiFi-module @ 802.11 b/g/n, Bluetooth    | optional             | optional             | optional              |
 +----------------------------------+------------------------------------------+----------------------+----------------------+-----------------------+
 
-
 .. [#discontinued] This phyCAM variant has been discontinued and is no
    longer orderable; kept here for historical reference only.
 
@@ -244,91 +241,90 @@ Supported Features
 
 The following keywords might be used in the Status column:
 
-- SUPPORTED: is supported in this BSP and validation has been completed.
-- UNTESTED: has been validated and seems to work, but is not fully tested.
-- UNSUPPORTED: not supported in this release.
-- UNKNOWN: support status has not been determined.
-
+- Supported: is supported in this BSP and validation has been completed.
+- Untested: has been validated and seems to work, but is not fully tested.
+- Unsupported: not supported in this release.
+- Unknown: support status has not been determined.
 
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
 | Feature                             | Status      | PTF Test available | Comments                                           |
 +=====================================+=============+====================+====================================================+
-| DDR3 RAM                            | SUPPORTED   | yes                |                                                    |
+| DDR3 RAM                            | Supported   | yes                |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| NAND                                | SUPPORTED   | yes                |                                                    |
+| NAND                                | Supported   | yes                |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| SPI NOR                             | SUPPORTED   | yes                |                                                    |
+| SPI NOR                             | Supported   | yes                |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| EMMC                                | SUPPORTED   | yes                |                                                    |
+| EMMC                                | Supported   | yes                |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| GPU support                         | SUPPORTED   | no                 |                                                    |
+| GPU support                         | Supported   | no                 |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| VPU support                         | SUPPORTED   | no                 |                                                    |
+| VPU support                         | Supported   | no                 |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| OpenCL                              | UNKNOWN     | no                 |                                                    |
+| OpenCL                              | Unknown     | no                 |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| Powermanagement (Suspend, Sleep...) | SUPPORTED   | yes                |                                                    |
+| Powermanagement (Suspend, Sleep...) | Supported   | yes                |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| Frequency Scaling                   | SUPPORTED   | yes                |                                                    |
+| Frequency Scaling                   | Supported   | yes                |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| USB 2.0 Host                        | SUPPORTED   | yes                |                                                    |
+| USB 2.0 Host                        | Supported   | yes                |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| USB 2.0 OTG                         | SUPPORTED   | no                 |                                                    |
+| USB 2.0 OTG                         | Supported   | no                 |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| I2C                                 | SUPPORTED   | yes                |                                                    |
+| I2C                                 | Supported   | yes                |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| SDIO / SD                           | SUPPORTED   | yes                |                                                    |
+| SDIO / SD                           | Supported   | yes                |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| SPI                                 | SUPPORTED   | no                 |                                                    |
+| SPI                                 | Supported   | no                 |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| GPIO                                | SUPPORTED   | yes                |                                                    |
+| GPIO                                | Supported   | yes                |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| WiFi                                | SUPPORTED   | no                 | Via PEB-WLBT-05                                    |
+| WiFi                                | Supported   | no                 | Via PEB-WLBT-05                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| Bluetooth                           | SUPPORTED   | no                 | Via PEB-WLBT-05                                    |
+| Bluetooth                           | Supported   | no                 | Via PEB-WLBT-05                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| MIPI-CSI                            | UNTESTED    | no                 | phyBOARD-Nunki is not supported any more           |
+| MIPI-CSI                            | Untested    | no                 | phyBOARD-Nunki is not supported any more           |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| MIPI-DSI                            | UNSUPPORTED | no                 |                                                    |
+| MIPI-DSI                            | Unsupported | no                 |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| Parallel Display                    | SUPPORTED   | no                 |                                                    |
+| Parallel Display                    | Supported   | no                 |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| LVDS                                | SUPPORTED   | no                 |                                                    |
+| LVDS                                | Supported   | no                 |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| HDMI                                | SUPPORTED   | no                 |                                                    |
+| HDMI                                | Supported   | no                 |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| SATA                                | UNTESTED    | no                 | phyFLEX / phyBOARD-Nunki is not supported any more |
+| SATA                                | Untested    | no                 | phyFLEX / phyBOARD-Nunki is not supported any more |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| CAN                                 | SUPPORTED   | yes                |                                                    |
+| CAN                                 | Supported   | yes                |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| Audio                               | UNTESTED    | no                 | phyFLEX is not supported any more                  |
+| Audio                               | Untested    | no                 | phyFLEX is not supported any more                  |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| RS485                               | UNTESTED    | no                 |                                                    |
+| RS485                               | Untested    | no                 |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| JTAG                                | UNTESTED    | no                 |                                                    |
+| JTAG                                | Untested    | no                 |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| PCI Express                         | SUPPORTED   | yes                |                                                    |
+| PCI Express                         | Supported   | yes                |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| Watchdog                            | SUPPORTED   | yes                |                                                    |
+| Watchdog                            | Supported   | yes                |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| RTC                                 | SUPPORTED   | yes                |                                                    |
+| RTC                                 | Supported   | yes                |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| UART                                | SUPPORTED   | yes                |                                                    |
+| UART                                | Supported   | yes                |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| PWM                                 | SUPPORTED   | no                 | Tested implicitly via LCD backlight                |
+| PWM                                 | Supported   | no                 | Tested implicitly via LCD backlight                |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| Ethernet                            | SUPPORTED   | yes                |                                                    |
+| Ethernet                            | Supported   | yes                |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| SPDIF                               | UNSUPPORTED | no                 |                                                    |
+| SPDIF                               | Unsupported | no                 |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| File Encryption                     | SUPPORTED   | yes                |                                                    |
+| File Encryption                     | Supported   | yes                |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| Secure Boot                         | SUPPORTED   | yes                |                                                    |
+| Secure Boot                         | Supported   | yes                |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| CAAM Unit Support                   | SUPPORTED   | yes                |                                                    |
+| CAAM Unit Support                   | Supported   | yes                |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| Keystorage                          | UNKNOWN     | no                 |                                                    |
+| Keystorage                          | Unknown     | no                 |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
-| RAUC Update Support                 | SUPPORTED   | yes                |                                                    |
+| RAUC Update Support                 | Supported   | yes                |                                                    |
 +-------------------------------------+-------------+--------------------+----------------------------------------------------+
 
