@@ -1,16 +1,45 @@
 .. list-table::
+   :header-rows: 1
+   :stub-columns: 1
 
-   *  -  .. figure:: /bsp/images/dipswitch-4-1100.svg
+   *  -  PCB Revision
+
+      -  1618.1a
+
+      -  1618.3 and later
+
+   *  -  eMMC
+
+      -  .. figure:: /bsp/images/dipswitch-4-1100.svg
             :scale: 400%
 
-            eMMC
+      -  .. figure:: /bsp/images/dipswitch-tristate-4-ppmp.svg
+            :scale: 300%
+
+   *  -  SD card
 
       -  .. figure:: /bsp/images/dipswitch-4-1000.svg
             :scale: 400%
 
-            SD Card
+      -  .. figure:: /bsp/images/dipswitch-tristate-4-mpmp.svg
+            :scale: 300%
+
+   *  -  SPI NOR
 
       -  .. figure:: /bsp/images/dipswitch-4-0010.svg
             :scale: 400%
 
-            SPI NOR
+      -  .. figure:: /bsp/images/dipswitch-tristate-4-pmmp.svg
+            :scale: 300%
+
+   *  -  USB DFU
+
+      -  n/a
+
+      -  .. figure:: /bsp/images/dipswitch-tristate-4-pppp.svg
+            :scale: 300%
+
+.. note::
+
+   If the tri-state boot switch is left in its default position, the |som|
+   boots from its default boot source eMMC (1101) with SD card backup.

@@ -5,7 +5,7 @@ Display
 
 The |sbc| supports up to 3 different display outputs. The following table shows
 the required extensions and devicetree overlays for the different interfaces.
-For the alpha release, we have included overlay for ``powertip,ac209``
+For this release, we have included an overlay for ``powertip,ac209``
 LVDS display.
 The name can be found on the back of the display.
 
@@ -15,7 +15,7 @@ The name can be found on the back of the display.
 ========= ======================== ======================================
 Interface Expansion                devicetree overlay
 ========= ======================== ======================================
-LVDS1     |sbc|                    k3-am62l3-libra-fpsc-lvds-ac209.dtbo
+LVDS1     |sbc|                    k3-am62l3-phyflex-libra-lvds-ac209.dtbo
 ========= ======================== ======================================
 
 .. supported-display-interfaces-marker-end
