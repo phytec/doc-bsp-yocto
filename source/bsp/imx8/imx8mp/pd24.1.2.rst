@@ -993,7 +993,7 @@ DT configuration for the MMC (SD card slot) interface can be found here:
 DT configuration for the eMMC interface can be found here:
 :linux-phytec:`/blob/v6.6.21-phy1/arch/arm64/boot/dts/freescale/imx8mp-phycore-som.dtsi#L181`
 
-.. include:: emmc.rsti
+.. include:: peripherals/emmc.rsti
 
 .. include:: ../peripherals/spi-master.rsti
    :end-before: .. peripherals-spi-nor-flash-marker
@@ -1180,7 +1180,7 @@ done at ``/etc/xdg/weston/weston.ini``.
 Device tree description of LVDS can be found here:
 :linux-phytec:`blob/v6.6.21-phy1/arch/arm64/boot/dts/freescale/imx8mp-phyboard-pollux-rdk.dts#L182`
 
-.. include:: /bsp/qt6.rsti
+.. include:: /bsp/peripherals/qt6.rsti
 
 .. include:: /bsp/imx-common/peripherals/display.rsti
 

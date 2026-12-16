@@ -1195,7 +1195,7 @@ The **phyBOARD-Nash** i.MX 93 needs additional adapter to support 10''
 (1531.1 revision) can be bought separately to the Kit. Device-tree overlay for
 the aforementioned adapter is enabled in ``/boot/bootenv.txt`` by default!
 
-.. include:: /bsp/qt6.rsti
+.. include:: /bsp/peripherals/qt6.rsti
 
 .. include:: /bsp/imx-common/peripherals/display.rsti
 

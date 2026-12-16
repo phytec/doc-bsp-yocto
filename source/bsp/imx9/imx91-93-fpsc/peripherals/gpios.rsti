@@ -1,4 +1,4 @@
-.. include:: ../peripherals/gpios.rsti
+.. include:: /bsp/imx9/peripherals/gpios.rsti
    :end-before: .. gpio-gpiochip-table
 
 *  GPIO expander
@@ -17,6 +17,6 @@
 
    |dt-gpio-expander2|
 
-.. include:: ../peripherals/gpios.rsti
+.. include:: /bsp/imx9/peripherals/gpios.rsti
    :start-after: .. gpio-gpiochip-table
 

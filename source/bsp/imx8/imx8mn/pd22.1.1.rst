@@ -1887,7 +1887,7 @@ To choose back to the user area u-boot environment:
 
    target:~$ mmc bootpart enable 7 0 /dev/|emmcdev|
 
-.. include:: /bsp/imx-common/resize-rootfs.rsti
+.. include:: /bsp/imx-common/peripherals/resize-rootfs.rsti
 
 .. include:: ../peripherals/spi-master.rsti
 

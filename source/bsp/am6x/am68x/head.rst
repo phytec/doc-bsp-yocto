@@ -456,7 +456,7 @@ and
 DT configuration for the e.MMC interface can be found here:
 :linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am68-phycore-som.dtsi#L395`
 
-.. include:: emmc.rsti
+.. include:: peripherals/emmc.rsti
 
 .. include:: ../peripherals/spi-master.rsti
   :end-before: .. peripherals-spi-nor-flash-marker
@@ -467,7 +467,7 @@ The definition of the SPI master node in the device tree can be found here:
 
 :linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am68-phyboard-izar.dts#L385`
 
-.. include:: gpios.rsti
+.. include:: peripherals/gpios.rsti
 
 .. include:: /bsp/peripherals/leds.rsti
 
@@ -592,9 +592,9 @@ the camera needs to be initialized, e.g. a VM-016 on CSI1 (x55):
 
 .. include:: /bsp/peripherals/video.rsti
 
-.. include:: display.rsti
+.. include:: peripherals/display.rsti
 
-.. include:: /bsp/qt5.rsti
+.. include:: /bsp/peripherals/qt5.rsti
 
 .. include:: /bsp/peripherals/display.rsti
 

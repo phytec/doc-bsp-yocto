@@ -463,7 +463,7 @@ our module and board.
 
 .. include:: /bsp/peripherals/network.rsti
 
-.. include:: wireless-network.rsti
+.. include:: peripherals/wireless-network.rsti
 
 .. include:: /bsp/peripherals/wireless-network.rsti
    :end-before: .. bluetooth_chapter_start_label
@@ -482,7 +482,7 @@ DT configuration for the MMC (SD card slot) interface can be found here:
 DT configuration for the eMMC interface can be found here:
 :linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phycore-som.dtsi#L223`
 
-.. include:: emmc.rsti
+.. include:: peripherals/emmc.rsti
 
 .. include:: ../peripherals/spi-master.rsti
 
@@ -592,9 +592,9 @@ Device Tree Audio configuration:
 
 .. include:: /bsp/peripherals/video.rsti
 
-.. include:: display.rsti
+.. include:: peripherals/display.rsti
 
-.. include:: /bsp/qt6.rsti
+.. include:: /bsp/peripherals/qt6.rsti
 
 .. include:: /bsp/imx-common/peripherals/display.rsti
 

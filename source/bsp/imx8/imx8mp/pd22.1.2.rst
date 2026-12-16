@@ -1996,7 +1996,7 @@ To choose back to the user area u-boot environment:
 
    target:~$ mmc bootpart enable 7 0 /dev/|emmcdev|
 
-.. include:: /bsp/imx-common/resize-rootfs.rsti
+.. include:: /bsp/imx-common/peripherals/resize-rootfs.rsti
 
 .. include:: ../peripherals/spi-master.rsti
 
@@ -2602,7 +2602,7 @@ In our BSP, the default Weston output is set to HDMI. ::
    name=HDMI-A-1
    mode=current
 
-.. include:: /bsp/qt5.rsti
+.. include:: /bsp/peripherals/qt5.rsti
 
 .. include:: /bsp/imx-common/peripherals/display.rsti
 

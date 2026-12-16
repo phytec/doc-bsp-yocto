@@ -1901,7 +1901,7 @@ To choose back to the user area u-boot environment:
 
    target:~$ mmc bootpart enable 7 0 /dev/|emmcdev|
 
-.. include:: /bsp/imx-common/resize-rootfs.rsti
+.. include:: /bsp/imx-common/peripherals/resize-rootfs.rsti
 
 .. include:: ../peripherals/spi-master.rsti
 
@@ -2498,7 +2498,7 @@ Display
 The 10" Display is always active. If the PEB-AV-Connector is not connected, an
 error message may occur at boot.
 
-.. include:: /bsp/qt5.rsti
+.. include:: /bsp/peripherals/qt5.rsti
 
 .. include:: /bsp/imx-common/peripherals/display.rsti
 

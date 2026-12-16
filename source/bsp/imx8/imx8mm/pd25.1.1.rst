@@ -661,7 +661,7 @@ the :ref:`device tree overlays.<imx8mm-dt-overlays>`.
 
 If the PEB-AV-Adapter is not connected, an error message may occur at boot.
 
-.. include:: /bsp/qt6.rsti
+.. include:: /bsp/peripherals/qt6.rsti
 
 .. include:: /bsp/imx-common/peripherals/display.rsti
 

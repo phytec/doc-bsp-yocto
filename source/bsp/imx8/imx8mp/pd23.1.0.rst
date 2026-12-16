@@ -1513,7 +1513,7 @@ DT configuration for the MMC (SD card slot) interface can be found here:
 DT configuration for the eMMC interface can be found here:
 :imx-dt:`imx8mp-phycore-som.dtsi?h=v5.15.71_2.2.2-phy3#n223`
 
-.. include:: emmc.rsti
+.. include:: peripherals/emmc.rsti
 
 .. include:: ../peripherals/spi-master.rsti
 
@@ -1904,7 +1904,7 @@ load both dtbos for LVDS interfaces.
    name=LVDS-2
    mode=current
 
-.. include:: /bsp/qt6.rsti
+.. include:: /bsp/peripherals/qt6.rsti
 
 .. include:: /bsp/imx-common/peripherals/display.rsti
 

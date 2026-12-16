@@ -540,7 +540,7 @@ and
 DT configuration for the e.MMC interface can be found here:
 :linux-phytec-imx:`tree/v6.6.52-2.2.0-phy20/arch/arm64/boot/dts/freescale/imx8mp-phycore-fpsc.dtsi#L412`
 
-.. include:: ../imx8mp/emmc.rsti
+.. include:: ../imx8mp/peripherals/emmc.rsti
 
 .. include:: ../peripherals/spi-master.rsti
   :end-before: .. peripherals-spi-nor-flash-marker
@@ -679,9 +679,9 @@ and of |dt-carrierboard|.dts:
 
 .. include:: /bsp/peripherals/video.rsti
 
-.. include:: display.rsti
+.. include:: peripherals/display.rsti
 
-.. include:: /bsp/qt6.rsti
+.. include:: /bsp/peripherals/qt6.rsti
 
 .. include:: /bsp/imx-common/peripherals/display.rsti
 

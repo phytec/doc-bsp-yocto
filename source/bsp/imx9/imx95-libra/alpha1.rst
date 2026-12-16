@@ -571,7 +571,7 @@ DT representation for USB Host:
 
 .. include:: /bsp/peripherals/video.rsti
 
-.. include:: display.rsti
+.. include:: peripherals/display.rsti
    :end-before: .. supported-display-interfaces-marker-start
 
 The |sbc| supports up to 3 different display outputs. The following table shows
@@ -590,10 +590,10 @@ LVDS1     |sbc|                    imx95-libra-rdk-fpsc-lvds-etml1010g3dra.dtbo
                                    imx95-libra-rdk-fpsc-lvds-ph128800t006-zhc01.dtbo
 ========= ======================== ======================================
 
-.. include:: display.rsti
+.. include:: peripherals/display.rsti
    :start-after: .. supported-display-interfaces-marker-end
 
-.. include:: /bsp/qt6.rsti
+.. include:: /bsp/peripherals/qt6.rsti
 
 .. include:: /bsp/imx-common/peripherals/display.rsti
 

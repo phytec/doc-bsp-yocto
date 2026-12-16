@@ -430,7 +430,7 @@ and
 DT configuration for the e.MMC interface can be found here:
 :linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am62l-phycore-fpsc.dtsi#L263`
 
-.. include:: emmc.rsti
+.. include:: peripherals/emmc.rsti
 
 .. include:: ../peripherals/spi-master.rsti
   :end-before: .. peripherals-spi-nor-flash-marker
@@ -508,7 +508,7 @@ The definition of the SPI master node in the device tree can be found here:
 
 :linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am62l3-libra-rdk-fpsc.dts#L335`
 
-.. include:: gpios.rsti
+.. include:: peripherals/gpios.rsti
 
 .. include:: /bsp/peripherals/adc.rsti
 
@@ -624,9 +624,9 @@ Device Tree CAN configuration of |dt-carrierboard|.dts:
 
 .. include:: /bsp/peripherals/video.rsti
 
-.. include:: display.rsti
+.. include:: peripherals/display.rsti
 
-.. include:: /bsp/qt6.rsti
+.. include:: /bsp/peripherals/qt6.rsti
 
 .. include:: /bsp/peripherals/display.rsti
 

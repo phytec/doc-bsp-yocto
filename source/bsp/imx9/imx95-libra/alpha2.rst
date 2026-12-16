@@ -406,7 +406,7 @@ only the one Gigabit Ethernet ports are supported (Ethernet1 and Ethernet2).
 
 .. include:: /bsp/peripherals/network.rsti
 
-.. include:: wireless-network.rsti
+.. include:: peripherals/wireless-network.rsti
 
 .. include:: ../../peripherals/wireless-network.rsti
 
@@ -522,9 +522,9 @@ DT representation for USB Host:
 
 .. include:: /bsp/peripherals/video.rsti
 
-.. include:: display.rsti
+.. include:: peripherals/display.rsti
 
-.. include:: /bsp/qt6.rsti
+.. include:: /bsp/peripherals/qt6.rsti
 
 .. include:: /bsp/imx-common/peripherals/display.rsti
 

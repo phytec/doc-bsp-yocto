@@ -454,7 +454,7 @@ board PEB-B-006, only one gigabit Ethernet interface is available.
 
 .. include:: /bsp/peripherals/network.rsti
 
-.. include:: wireless-network.rsti
+.. include:: peripherals/wireless-network.rsti
 .. include:: ../../peripherals/wireless-network.rsti
    :end-before: .. no-bluetooth-marker
 
@@ -468,7 +468,7 @@ and
 DT configuration for the e.MMC interface can be found here:
 :linux-phytec-imx:`tree/v6.12.49-2.2.0-phy/arch/arm64/boot/dts/freescale/imx8mp-phyflex-fpsc-g-som.dtsi#L831`
 
-.. include:: ../imx8mp/emmc.rsti
+.. include:: ../imx8mp/peripherals/emmc.rsti
 
 .. include:: ../peripherals/spi-master.rsti
   :end-before: .. peripherals-spi-nor-flash-marker
@@ -587,7 +587,7 @@ the X18 connector.
 Device Tree Audio configuration:
 :linux-phytec-imx:`tree/v6.12.49-2.2.0-phy/arch/arm64/boot/dts/freescale/imx8mp-phyflex-phyvip-peb-b-006.dtso#L51`
 
-.. include:: display.rsti
+.. include:: peripherals/display.rsti
 
 .. include:: /bsp/peripherals/gpu.rsti
 
@@ -603,7 +603,7 @@ Device Tree Audio configuration:
 
 .. include:: /bsp/imx-common/peripherals/power-key.rsti
 
-.. include:: npu.rsti
+.. include:: peripherals/npu.rsti
 
 .. include:: /bsp/imx8/peripherals/isp.rsti
 
