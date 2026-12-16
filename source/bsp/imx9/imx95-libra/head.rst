@@ -22,6 +22,8 @@
 .. |sbc| replace:: phyFLEX Libra RDK
 .. |soc| replace:: i.MX 95
 .. |socfamily| replace:: i.MX 9
+.. |soc-rev| replace:: b0
+.. |soc-rev-cap| replace:: B0
 .. |som| replace:: phyFLEX-|soc| FPSC
 .. |debug-uart| replace:: ttyLP3
 .. |serial-uart| replace:: ttyLP1

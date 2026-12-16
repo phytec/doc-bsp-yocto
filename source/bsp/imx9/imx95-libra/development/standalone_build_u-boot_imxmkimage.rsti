@@ -75,7 +75,7 @@ Then get the needed binaries and copy them to the imx-mkimage/iMX95 folder.
 *  **OPTEE image**: tee.bin
 *  **NXP Systemmanager**: m33_image.bin
 *  **OEI-DDR and OEI-TCM**: oei-m33-ddr.bin, oei-m33-tcm.bin
-*  **AHAB container image**: mx95a0-ahab-container.img
+*  **AHAB container image**: mx95\ |soc-rev|-ahab-container.img
 
 If you already built our BSP with Yocto, you can get the binaries from the
 directory mentioned here: |ref-bsp-images|
@@ -90,8 +90,9 @@ Build the flash.bin binary
 Go to the imx-mkimage folder and execute:
 
 .. code-block:: console
+   :substitutions:
 
-   host:~/imx-mkimage$ make SOC=iMX95 OEI=YES flash_lpboot_sm_a55
+   host:~/imx-mkimage$ make SOC=iMX95 REV=|soc-rev-cap| OEI=YES flash_lpboot_sm_a55
 
 The flash.bin can be found in the iMX95 subfolder.
 

@@ -22,6 +22,8 @@
 .. |sbc| replace:: Libra FPSC
 .. |soc| replace:: i.MX 95
 .. |socfamily| replace:: i.MX 9
+.. |soc-rev| replace:: a0
+.. |soc-rev-cap| replace:: A0
 .. |som| replace:: phyCORE-|soc| FPSC
 .. |debug-uart| replace:: ttyLP6
 .. |serial-uart| replace:: ttyLP7
@@ -324,7 +326,9 @@ You can build the SDK yourself with Yocto:
    :start-after: .. install-sdk-marker
 
 .. _imx95-libra-alpha1-development-build-uboot:
+
 .. include:: development/standalone_build_u-boot_imxmkimage.rsti
+
 .. include:: /bsp/imx-common/development/standalone_build_kernel_fit.rsti
 .. include:: /bsp/imx-common/development/uuu.rsti
    :end-before: .. uuu-flash-emmc-marker
