@@ -147,7 +147,21 @@ Name** drop-down menu empty and only choose your **Article Number**. Now it
 should show you the necessary **Machine Name** for your specific hardware
 
 .. _imx95-libra-alpha1-components:
-.. include:: components.rsti
+
+|sbc| Components
+................
+
+.. figure:: images/imx95-Libra-1618-1-front-components.jpg
+   :align: center
+   :width: 90 %
+
+   **Libra FPSC Components (top)**
+
+.. figure:: images/imx95-Libra-1618-1-back-components.jpg
+   :align: center
+   :width: 90 %
+
+   **Libra FPSC Components (bottom)**
 
 .. +---------------------------------------------------------------------------+
 .. Getting Started

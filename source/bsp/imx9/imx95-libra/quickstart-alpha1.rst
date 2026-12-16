@@ -89,13 +89,13 @@ Included in the Kit
 Components
 ----------
 
-.. figure:: images/Libra-front-components.jpg
+.. figure:: images/imx95-Libra-1618-1-front-components.jpg
    :align: center
    :width: 90 %
 
    **Libra FPSC Components (top)**
 
-.. figure:: images/Libra-back-components.jpg
+.. figure:: images/imx95-Libra-1618-1-back-components.jpg
    :align: center
    :width: 90 %
 
