@@ -1,0 +1,44 @@
+RS232/RS485
+-----------
+
+The |soc| SoC provides up to 5 UART units. PHYTEC boards support different
+numbers of these UART units. The debug UART is configured as 115200 8N1 (115200
+baud, 8 data bits, no parity bit, 1 stop bit). The other UARTs come up with
+default settings, which are normally 9600 baud. The standard console of the
+|sbc| is |debug-uart|.
+
+*  From the command line prompt of Linux userspace, you can check the
+   availability of other UART interfaces:
+
+   .. code-block:: console
+      :substitutions:
+
+      target:~$ echo "test" > /dev/|serial-uart|
+
+Be sure that the baud rate is set correctly on the host and the target side. To
+get the currently configured baud rate, you can use the command ``stty`` on the
+target. The following example shows how to copy all serial settings from
+|debug-uart| to |serial-uart|.
+
+*  First, get the current parameters:
+
+   .. code-block:: console
+      :substitutions:
+
+      target:~$ stty -F /dev/|debug-uart| -g
+      5400:5:10021cb2:a31:3:1c:7f:15:4:0:1:0:11:13:1a:0:12:0:17:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0
+
+*  Now use the output from the ``stty`` command above as an argument for the
+   next command:
+
+   .. code-block:: console
+      :substitutions:
+
+      target:~$ stty -F /dev/|serial-uart| 5400:5:10021cb2:a31:3:1c:7f:15:4:0:1:0:11:13:1a:0:12:0:17:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0
+
+*  You can also combine both in one command:
+
+   .. code-block:: console
+      :substitutions:
+
+      target:~$ stty -F /dev/|serial-uart| $(stty -g < /dev/|debug-uart|)

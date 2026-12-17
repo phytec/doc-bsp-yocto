@@ -1,0 +1,22 @@
+USB Host in barebox
+...................
+
+The USB host port of the |sbc| is supported in barebox to connect mass storage
+devices like USB sticks. To access it, it has to be detected first:
+
+.. code-block::
+
+   barebox:/ usb
+
+This detects all available USB devices. When the mass storage device is
+detected, a ``disk<X>`` device is created in ``/dev``, whose partitions can be
+mounted using:
+
+.. code-block::
+
+   barebox:/ mkdir /mnt/usb
+   barebox:/ mount /dev/disk<X>.<Y> /mnt/usb
+
+<X> is the disk number associated with the mass storage device, and <Y> is the
+number of the partition on the device. These can vary depending on the number
+of disks and partitions.

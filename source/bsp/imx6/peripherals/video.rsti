@@ -1,0 +1,141 @@
+Video
+-----
+
+The |soc| has a Video Processing Unit (VPU) that can decode and encode different
+video formats. In this BSP, only H.264 is decoded with VPU hardware
+acceleration. This section shows some GStreamer pipeline examples to play
+videos with different GStreamer plugins.
+
+.. tip::
+
+   Stop the Weston display manager before evaluating the video capabilities with
+   the *kmssink* plugin:
+
+   .. code-block:: console
+
+      target:~$ systemctl stop weston.service
+
+Evaluate the kmssink Connector ID
+.................................
+
+The *kmssink* plugin needs a connector ID. To get the connector ID, you can use
+the tool ``modetest``:
+
+.. code-block:: console
+
+   target:~$ modetest -c
+   trying to open device '/dev/dri/card1'... is not a KMS device
+   trying to open device '/dev/dri/card0'... done
+   opened device `i.MX DRM graphics` on driver `imx-drm` (version 1.0.0 at 0)
+   Connectors:
+   id      encoder status          name            size (mm)       modes   encoders
+   68      67      connected       DPI-1           152x91          1       67
+   [...]
+   70      0       disconnected    HDMI-A-1        0x0             0       69
+   [...]
+
+In this example, the PEB-AV-18 display is enabled (see |ref-dt-overlays|)
+and connected to the parallel display interface DPI-1 with the
+connector ID 68. The connector IDs depend on the enabled displays. Use the ID
+of the connector your display is connected to. The following examples use the
+ID 68.
+
+Automatic Decoder Selection
+...........................
+
+*  With *uridecodebin*, a suitable decoder is chosen automatically:
+
+   .. code-block:: console
+
+      target:~$ gst-launch-1.0 uridecodebin uri=file:///usr/share/qtphy/videos/caminandes.webm ! \
+          videoconvert ! \
+          videoscale ! \
+          queue ! \
+          kmssink connector-id=68 sync=false can-scale=false force-modesetting=false
+
+*  The same is possible with *decodebin*:
+
+   .. code-block:: console
+
+      target:~$ gst-launch-1.0 filesrc location=/usr/share/qtphy/videos/caminandes.webm ! \
+          decodebin ! \
+          videoconvert ! \
+          videoscale ! \
+          queue ! \
+          kmssink connector-id=68 sync=false can-scale=false force-modesetting=false
+
+Manual Decoder Selection
+........................
+
+If there are multiple decoders available for a video format, it is also
+possible to select the decoder manually. Here are a few examples:
+
+*  VP8 *webm*:
+
+   .. code-block:: console
+
+      target:~$ gst-launch-1.0 filesrc location=/usr/share/qtphy/videos/caminandes.webm ! \
+          matroskademux ! \
+          avdec_vp8 ! \
+          videoconvert ! \
+          videoscale ! \
+          queue ! \
+          kmssink connector-id=68 sync=false can-scale=false force-modesetting=false
+
+The BSP does not include H.264 sample videos. To use the following examples,
+copy an H.264 video to the target and replace the file name:
+
+*  H.264 *mkv* (VPU accelerated):
+
+   .. code-block:: console
+
+      target:~$ gst-launch-1.0 filesrc location=<video>.mkv ! \
+          matroskademux ! \
+          h264parse ! \
+          v4l2h264dec ! \
+          videoconvert ! \
+          videoscale ! \
+          queue ! \
+          kmssink connector-id=68 sync=false can-scale=false force-modesetting=false
+
+*  H.264 *mp4* or *mov* (VPU accelerated):
+
+   .. code-block:: console
+
+      target:~$ gst-launch-1.0 filesrc location=<video>.mp4 ! \
+          qtdemux ! \
+          h264parse ! \
+          v4l2h264dec ! \
+          videoconvert ! \
+          videoscale ! \
+          queue ! \
+          kmssink connector-id=68 sync=false can-scale=false force-modesetting=false
+
+Video Streaming
+...............
+
+The following example streams a video from the target to the host via RTP.
+
+*  On the target:
+
+   .. code-block:: console
+
+      target:~$ gst-launch-1.0 filesrc location=/usr/share/qtphy/videos/caminandes.webm ! \
+          matroskademux ! \
+          avdec_vp8 ! \
+          jpegenc ! \
+          rtpjpegpay ! \
+          queue ! \
+          udpsink host=192.168.3.10 port=5200
+
+*  On the host:
+
+   .. code-block:: console
+
+      host:~$ gst-launch-1.0 udpsrc port=5200 ! \
+          application/x-rtp,encoding-name=JPEG,payload=26 ! \
+          rtpjpegdepay ! \
+          jpegdec ! \
+          videoconvert ! \
+          videoscale ! \
+          ximagesink

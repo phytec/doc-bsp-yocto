@@ -1,0 +1,76 @@
+The current PHYTEC BSP does not use the extra partitioning feature of e.MMC
+devices. barebox is written to the beginning of the user partition. The barebox
+environment is placed at a fixed location after barebox. An MBR partition table
+is used to create two partitions, a FAT32 boot partition and an ext4 rootfs
+partition. They follow barebox and the barebox environment and start at an
+offset of 4 MiB. The FAT32 boot partition contains the kernel and device tree.
+
+.. emmc-barebox-boot-partitions-marker
+
+.. note::
+
+   ``barebox.bin`` starts with 1 KiB of padding in front of the image header.
+   Write the whole file to offset 0 of the boot partitions, as shown above. When
+   writing it to the user area at offset 1 KiB, skip its first 1 KiB to keep
+   the partition table intact (see |ref-emmc-barebox-linux|).
+
+The current boot partition configuration can be shown with:
+
+.. code-block:: console
+   :substitutions:
+
+   target:~$ mmc extcsd read /dev/|emmcdev| | grep PARTITION_CONFIG
+   Boot configuration bytes [PARTITION_CONFIG: 0x08]
+
+Bits 3 to 5 of the value select the boot partition: ``0x08`` is ``boot0``,
+``0x10`` is ``boot1`` and ``0x38`` is ``user``.
+
+Via barebox
+~~~~~~~~~~~
+
+*  First, detect the e.MMC if not already done:
+
+   .. code-block::
+      :substitutions:
+
+      barebox:/ detect |emmcdev-barebox|
+
+*  Now, query some information about the e.MMC device:
+
+   .. code-block::
+      :substitutions:
+
+      barebox:/ devinfo |emmcdev-barebox|
+      Host information:
+        current clock: 52000000
+        current buswidth: 8
+        current timing: MMC DDR52
+      [...]
+      Parameters:
+        boot: user (type: enum) (values: "disabled", "boot0", "boot1", "user")
+        boot_ack: 0 (type: bool)
+        [...]
+
+   Here, the boot partition is currently set to ``user``.
+
+*  Next, write the bootloader to the partition ``boot0``:
+
+   .. code-block::
+      :substitutions:
+
+      barebox:/ cp -v /mnt/tftp/barebox.bin /dev/|emmcdev-barebox|.boot0
+
+*  Finally, switch the boot partition to ``boot0``:
+
+   .. code-block::
+      :substitutions:
+
+      barebox:/ |emmcdev-barebox|.boot=boot0
+
+In barebox, the extended CSD register, including the boot configuration
+(PARTITION_CONFIG), can be printed with:
+
+.. code-block::
+   :substitutions:
+
+   barebox:/ mmc_extcsd /dev/|emmcdev-barebox|

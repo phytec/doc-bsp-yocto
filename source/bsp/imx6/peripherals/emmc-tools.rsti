@@ -1,0 +1,19 @@
+Additional Software in the BSP
+..............................
+
+The BSP also contains the tool ``flashbench``, which allows you to determine the
+page size and the erase block size of the device:
+
+.. code-block:: console
+   :substitutions:
+
+   target:~$ flashbench -a /dev/|emmcdev| --blocksize=1024
+   align 1073741824    pre 779µs    on 1.21ms    post 768µs    diff 439µs
+   align 536870912    pre 855µs    on 1.29ms    post 858µs    diff 433µs
+   align 268435456    pre 846µs    on 1.29ms    post 821µs    diff 454µs
+   [...]
+   align 4096    pre 858µs    on 953µs    post 855µs    diff 96.9µs
+   align 2048    pre 845µs    on 936µs    post 846µs    diff 90.8µs
+
+For an explanation of how to interpret the output, see
+https://git.linaro.org/people/arnd.bergmann/flashbench.git/about/

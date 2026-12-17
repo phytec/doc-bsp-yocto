@@ -1,0 +1,610 @@
+Standalone Build preparation
+----------------------------
+
+In this section, we describe how to build barebox and the Linux kernel without
+using the `Yocto Project <https://www.yoctoproject.org/>`__. This procedure
+makes the most sense for development. The barebox source code, the Linux
+kernel, and all other Git repositories are available on
+`git.phytec.de <https://git.phytec.de>`_ and
+`GitHub <https://github.com/phytec>`_.
+
+Git Repositories
+................
+
+*  Used barebox repository:
+
+   .. code-block::
+      :substitutions:
+
+      |barebox-repo-url|
+
+*  Our barebox is based on the barebox mainline and adds only a few patches.
+*  Used Linux kernel repository:
+
+   .. code-block::
+      :substitutions:
+
+      |kernel-repo-url|
+
+*  Our |soc| kernel is based on the Linux stable kernel.
+
+To find out which barebox and kernel tags to use for a specific board, have a
+look at your BSP source folder:
+
+.. code-block::
+   :substitutions:
+
+   |barebox-recipe-path|
+   |kernel-recipe-path|
+
+The tags used for this release are |barebox-tag| (barebox) and |kernel-tag|
+(Linux kernel).
+
+.. include:: /bsp/imx-common/development/standalone_build_preface.rsti
+   :start-after: .. get-sdk-marker
+   :end-before: .. install-sdk-marker
+
+Install the SDK
+...............
+
+*  Set correct permissions and install the SDK:
+
+   .. code-block:: console
+      :substitutions:
+
+      host:~$ chmod +x phytec-|yocto-distro|-glibc-x86_64-|yocto-imagename|-|yocto-sdk-a-core|-toolchain-|yocto-sdk-rev|.sh
+      host:~$ ./phytec-|yocto-distro|-glibc-x86_64-|yocto-imagename|-|yocto-sdk-a-core|-toolchain-|yocto-sdk-rev|.sh
+      ampliPHY (Phytec Base Distribution) SDK installer version |yocto-sdk-rev|
+      ====================================================================================
+      Enter target directory for SDK (default: /opt/|yocto-distro|/|yocto-sdk-rev|):
+      You are about to install the SDK to "/opt/|yocto-distro|/|yocto-sdk-rev|". Proceed [Y/n]? Y
+      Extracting SDK...done
+      Setting it up...done
+      SDK has been successfully set up and is ready to be used.
+
+Using the SDK
+.............
+
+Activate the toolchain for your shell by sourcing the *environment-setup* file
+in the toolchain directory:
+
+.. code-block:: console
+   :substitutions:
+
+   host:~$ source /opt/|yocto-distro|/|yocto-sdk-rev|/environment-setup-|yocto-sdk-a-core|-phytec-linux-gnueabi
+
+Installing Required Tools
+.........................
+
+Building barebox and Linux out-of-tree requires some additional host tool
+dependencies to be installed. For Ubuntu you can install them with:
+
+.. code-block:: console
+
+   host:~$ sudo apt install bison flex libssl-dev
+
+barebox standalone build
+------------------------
+
+The barebox bootloader is built with the toolchain of the SDK. The resulting
+image can be tested without writing it to the flash and then be flashed with
+the commands described in |ref-installing-os|.
+
+Get the source code
+...................
+
+*  Check out the needed barebox tag:
+
+   .. code-block:: console
+      :substitutions:
+
+      host:~$ git clone |barebox-repo-url|
+      host:~$ cd ~/barebox/
+      host:~/barebox$ git fetch --all --tags
+      host:~/barebox$ git checkout tags/|barebox-tag|
+
+*  For committing changes, it is highly recommended to switch to a new branch:
+
+   .. code-block:: console
+
+      host:~/barebox$ git switch --create <new-branch>
+
+*  Set up a build environment:
+
+   .. code-block:: console
+      :substitutions:
+
+      host:~/barebox$ source /opt/|yocto-distro|/|yocto-sdk-rev|/environment-setup-|yocto-sdk-a-core|-phytec-linux-gnueabi
+
+Build the bootloader
+....................
+
+*  Build barebox:
+
+   .. code-block:: console
+      :substitutions:
+
+      host:~/barebox$ make |barebox-defconfig|
+      host:~/barebox$ make -j$(nproc)
+
+*  The defconfig builds barebox images for all ARMv7 i.MX boards supported by
+   barebox, including all phyCORE-|soc| variants. They can be found in
+   ``~/barebox/images/``. Use the image that matches your SoM,
+   e.g. |barebox-image|.img for the |yocto-machinename|. The name of the
+   image used by a machine is set by ``BAREBOX_BASE_BIN`` in the machine
+   configuration in ``meta-phytec/conf/machine/``.
+
+.. note::
+
+   The BSP extends the default environment of barebox in the barebox Yocto
+   recipe, e.g. with ``/env/config-expansions``, the expansion files, the
+   handling of device tree overlays and default ``nv`` variables like
+   ``linux.bootargs.base``. These extensions are not part of a standalone
+   build. A standalone barebox still boots Linux, but it does not load any
+   device tree overlays and passes different kernel command line arguments.
+   An environment saved with ``saveenv`` only stores the changes to the default
+   environment and does not add the missing parts. To modify barebox while
+   keeping the BSP environment, build it with *devtool* as described in the
+   |yocto-ref-manual-kernel-and-bootloader-conf|.
+
+*  To test the new barebox image without writing it to the flash, copy it to
+   the boot partition of an SD card and start it from the running barebox:
+
+   .. code-block::
+      :substitutions:
+
+      barebox:/ bootm /mnt/mmc/|barebox-image|.img
+
+   Alternatively, load it via USB with ``imx-usb-loader`` as described in
+   |ref-booting-usb|. To write it permanently, use ``barebox_update`` as
+   described in |ref-installing-os|.
+
+Kernel standalone build
+-----------------------
+
+.. note::
+   **DTB Filenames:** Command lines listed in this chapter use the device tree
+   file name |dt-carrierboard|.dtb as an example. The actual file name always
+   corresponds to the SOM/carrier board combination you want to use. For
+   supported SOM/carrier board combinations, see |ref-supported-hardware|.
+
+Setup sources
+.............
+
+*  Check out the needed |kernel-repo-name| tag:
+
+   .. code-block:: console
+      :substitutions:
+
+      host:~$ git clone |kernel-repo-url|
+      host:~$ cd ~/|kernel-repo-name|/
+      host:~/|kernel-repo-name|$ git fetch --all --tags
+      host:~/|kernel-repo-name|$ git checkout tags/|kernel-tag|
+
+*  For committing changes, it is highly recommended to switch to a new branch:
+
+   .. code-block:: console
+      :substitutions:
+
+      host:~/|kernel-repo-name|$ git switch --create <new-branch>
+
+*  Set up a build environment:
+
+   .. code-block:: console
+      :substitutions:
+
+      host:~/|kernel-repo-name|$ source /opt/|yocto-distro|/|yocto-sdk-rev|/environment-setup-|yocto-sdk-a-core|-phytec-linux-gnueabi
+
+Build the kernel
+................
+
+*  Build the Linux kernel:
+
+   .. code-block:: console
+      :substitutions:
+
+      host:~/|kernel-repo-name|$ make |kernel-defconfig|
+      host:~/|kernel-repo-name|$ make -j$(nproc)
+
+*  Install kernel modules to e.g. NFS directory:
+
+   .. code-block:: console
+      :substitutions:
+
+      host:~/|kernel-repo-name|$ make INSTALL_MOD_PATH=/home/<user>/<rootfspath> modules_install
+
+.. note::
+
+   The kernel release of a standalone build (see ``uname -r``) differs from the
+   kernel release of the BSP kernel. Always install the kernel modules together
+   with a standalone kernel. Otherwise, no kernel modules are loaded, e.g. the
+   GPU driver.
+
+*  The kernel image can be found at
+   ~/|kernel-repo-name|/arch/arm/boot/zImage
+*  The dtb can be found at
+   ~/|kernel-repo-name|/arch/arm/boot/dts/nxp/imx/|dt-carrierboard|.dtb
+*  The device tree overlays (``*.dtbo``) can be found in the same directory.
+*  For (re-)building only device trees and overlays, it is sufficient to run
+
+   .. code-block:: console
+      :substitutions:
+
+      host:~/|kernel-repo-name|$ make dtbs
+
+.. note::
+
+   If you are facing the following build issue:
+
+   .. code-block::
+
+      scripts/dtc/yamltree.c:9:10: fatal error: yaml.h: No such file or directory
+
+   Make sure you installed the package *"libyaml-dev"* on your host system:
+
+   .. code-block:: console
+
+      host:~$ sudo apt install libyaml-dev
+
+Copy Kernel to SD card
+......................
+
+The kernel along with its modules and the corresponding device tree blob may
+be copied directly to a mounted SD card that was flashed with the BSP image.
+The first partition (*boot*) holds the kernel and the device tree, the device
+tree overlays are loaded from ``/overlays`` on the root filesystem:
+
+.. code-block:: console
+   :substitutions:
+
+   host:~/|kernel-repo-name|$ cp arch/arm/boot/zImage /path/to/sdcard/boot/zImage
+   host:~/|kernel-repo-name|$ cp arch/arm/boot/dts/nxp/imx/|dt-carrierboard|.dtb /path/to/sdcard/boot/oftree
+   host:~/|kernel-repo-name|$ sudo cp arch/arm/boot/dts/nxp/imx/imx6*-phytec-*.dtbo /path/to/sdcard/root/overlays/
+   host:~/|kernel-repo-name|$ sudo make INSTALL_MOD_PATH=/path/to/sdcard/root/ modules_install
+
+To boot the new kernel from the network instead, copy ``zImage`` and the dtb
+to your TFTP directory as described in |ref-booting-network|. To write
+it to the NAND Flash or e.MMC, see |ref-installing-os|.
+
+.. development-setup-network-host-marker
+
+.. include:: /bsp/development/host_network_setup.rsti
+   :end-before: .. host-network-nfs-marker
+
+NFS Server Setup
+................
+
+The barebox ``net`` boot script and the ``/mnt/nfs`` automount expect the root
+filesystem in ``/home/<user>/nfsroot/<hostname>`` on the host (see
+|ref-target-network|). Therefore, the directory ``/home/<user>/nfsroot`` is
+exported, where ``<user>`` must be replaced with your home directory name.
+
+.. tip::
+
+   Recent distributions, such as Ubuntu 22.04 or newer, disable NFS over UDP by
+   default. barebox mounts the NFS root filesystem over UDP to load the device
+   tree overlays from it. Without UDP, barebox skips the overlays, and the
+   kernel still boots because it mounts the root filesystem over TCP. To enable
+   NFS over UDP, use the following commands:
+
+   .. code-block:: console
+
+      host:~$ echo -e "[nfsd]\nudp=y" | sudo tee -a /etc/nfs.conf.d/local.conf
+      host:~$ sudo systemctl restart nfs-server.service
+
+*  Create an nfs directory:
+
+   .. code-block:: console
+
+      host:~$ mkdir -p /home/<user>/nfsroot
+
+*  Temporarily export the nfs directory:
+   The NFS server is not restricted to a certain file system location, so all we
+   have to do is to export our root file system to the embedded network. In this
+   example, the whole directory is exported and the "lab network" address of the
+   development host is 192.168.3.10. The IP address has to be adapted to the
+   local needs:
+
+   .. code-block:: console
+
+      host:~$ sudo exportfs -i -o rw,no_root_squash,sync,no_subtree_check 192.168.3.0/255.255.255.0:/home/<user>/nfsroot
+
+*  Unexport the rootfs when finished:
+
+   .. code-block:: console
+
+      host:~$ sudo exportfs -u 192.168.3.0/255.255.255.0:/home/<user>/nfsroot
+
+Permanent export
+~~~~~~~~~~~~~~~~
+
+*  To make the export persistent across reboots on most distributions, modify the
+   ``/etc/exports`` file and export it:
+
+   .. code-block::
+
+      /home/<user>/nfsroot 192.168.3.0/255.255.255.0(rw,no_root_squash,sync,no_subtree_check)
+
+*  Now the NFS-Server has to read the ``/etc/exports`` file again:
+
+   .. code-block:: console
+
+      host:~$ sudo exportfs -ra
+
+.. include:: /bsp/development/host_network_setup.rsti
+   :start-after: .. host-network-dhcp-marker
+   :end-before: .. host-network-dhcp-u-boot-marker
+
+.. note::
+
+   DHCP server setup is only needed when using dynamic IP addresses. barebox
+   uses static IP addresses by default. To use dynamic IP addresses, set the
+   mode of the Ethernet interface to ``dhcp`` (see
+   |ref-target-network|):
+
+   .. code-block::
+
+      barebox:/ nv.dev.eth0.mode=dhcp
+
+.. development-booting-network-marker
+
+Booting the Kernel from a Network
+---------------------------------
+
+In this case, booting from the network means loading the kernel over TFTP and
+the root filesystem over NFS. The bootloader itself must already be loaded from
+any other boot device available. The development host needs to be set up as
+described in |ref-setup-network-host|.
+
+Place Images on Host for Netboot
+................................
+
+Set ``<user>`` and ``<hostname>`` to the values used in
+|ref-target-network|.
+
+*  The default ``net`` boot script expects the NFS root filesystem to be
+   exported at ``/home/<user>/nfsroot/<hostname>``. Extract the root filesystem
+   as root (with ``sudo``), so that its files keep their owners and
+   permissions. If you extract it as a normal user, systemd services on the
+   target, for example *systemd-logind*, fail to start:
+
+   .. code-block:: console
+
+      host:~$ mkdir -p /home/<user>/nfsroot/<hostname>
+      host:~$ sudo tar -xvf <IMAGENAME>-<MACHINE>.rootfs.tar.gz -C /home/<user>/nfsroot/<hostname>
+
+*  Additionally, the default ``net`` boot script expects the ``zImage`` and
+   ``oftree`` binaries to be present in the TFTP directory and named
+   ``<user>-linux-<hostname>`` and ``<user>-oftree-<hostname>``:
+
+   .. code-block:: console
+
+      host:~$ sudo cp zImage /srv/tftp/<user>-linux-<hostname>
+      host:~$ sudo cp oftree /srv/tftp/<user>-oftree-<hostname>
+
+.. development-target-network-marker
+
+Network Settings on Target
+..........................
+
+*  To find the Ethernet settings in the bootloader of the target, type:
+
+   .. code-block::
+
+      barebox:/ ifup eth0
+      barebox:/ devinfo eth0
+
+   With your development host set to IP 192.168.3.10 and netmask
+   255.255.255.0, the target should return:
+
+   .. code-block::
+
+      Parameters:
+        [...]
+        gateway: 192.168.3.10 (type: ipv4)
+        ipaddr: 192.168.3.11 (type: ipv4)
+        [...]
+        mode: static (type: enum) (values: "dhcp", "static", "disabled")
+        netmask: 255.255.255.0 (type: ipv4)
+        serverip: 192.168.3.10 (type: string)
+
+*  The network configuration is done via environment variables. Set the
+   variables to your desired values in the bootloader prompt:
+
+   .. code-block::
+
+      barebox:/ nv.dev.eth0.mode=<dhcp|static|disabled>
+      barebox:/ nv.dev.eth0.ipaddr=
+      barebox:/ nv.dev.eth0.netmask=
+      barebox:/ nv.dev.eth0.gateway=
+      barebox:/ nv.dev.eth0.serverip=
+
+   Then write the variables to persistent memory:
+
+   .. code-block::
+
+      barebox:/ nv -s
+
+   If you want to change them only for the current run, e.g. for testing, set
+   the variables like this:
+
+   .. code-block::
+
+      barebox:/ eth0.mode=<dhcp|static|disabled>
+      barebox:/ eth0.ipaddr=
+      barebox:/ eth0.netmask=
+      barebox:/ global.net.gateway=
+      barebox:/ global.net.server=
+
+*  For network boot, additional bootloader variables need to be set. These
+   depend on your NFS and TFTP server configuration:
+
+   .. code-block::
+
+      barebox:/ nv.user=<user>
+      barebox:/ nv.hostname=<hostname>
+
+   By default, ``nv.user`` is set to ``none`` and the hostname
+   (``global.hostname``) is :substitution-code:`|barebox-hostname|`.
+
+Booting from an Embedded Board
+..............................
+
+*  To boot from the network, call:
+
+   .. code-block::
+
+      barebox:/ boot net
+
+   or restart the board and press **m** to stop autoboot. You will get a menu:
+
+   .. code-block::
+
+      Main menu
+      1: Boot default
+      2: Detect bootsources
+      3: Settings
+      4: Save environment
+      5: Shell
+      6: Reset
+
+*  Press **2** and then **Enter**, which opens a second menu (example when
+   booted from NAND Flash; the order of the entries depends on the boot
+   source):
+
+   .. code-block::
+
+      boot
+      1: nand
+      2: spi
+      3: emmc
+      4: mmc
+      5: net
+      6: back
+
+*  Press **5** and then **Enter** in order to boot the board from the network.
+
+.. development-manifests-marker
+
+.. include:: /bsp/development/format_sd-card.rsti
+
+.. development-booting-custom-marker
+
+Custom Boot Setup
+-----------------
+
+You may have custom boot requirements that are not covered by the available
+boot files (``mmc``, ``emmc``, ``nand``, ``spi``, ``net``). If this is the
+case, you can create your own custom boot entry specifying the kernel and root
+filesystem location.
+
+*  First, create your own boot entry in barebox. The example below is named
+   ``custom``:
+
+   .. code-block::
+
+      barebox:/ edit /env/boot/custom
+
+*  Use the following template to specify the location of the Linux kernel and
+   root filesystem:
+
+   .. code-block:: sh
+
+      #!/bin/sh
+
+      global.bootm.image="<kernel_loc_bootm.image>"
+      global.bootm.oftree="<dts_loc_bootm.oftree>"
+
+      nfsroot="<nfs_root_path>"
+      ifup eth0
+      ip_route_get -b ${global.net.server} global.linux.bootargs.dyn.ip
+      /env/config-expansions
+
+      global.linux.bootargs.dyn.root="<rootfs_loc_dyn.root>"
+
+   This template does not apply device tree overlays (see
+   |ref-dt-overlays|), so modules with a KSZ9131 or ADIN1300 Ethernet
+   PHY get no working Ethernet. To apply the overlays, add the overlay block of
+   an existing boot script to the custom boot entry, e.g. from
+   ``/env/boot/net``:
+
+   .. code-block:: sh
+
+      if [ -e /env/expansions/dt-overlays ] ; then
+          global overlays.path="/mnt/nfs/overlays"
+          /env/expansions/dt-overlays
+      fi
+
+The text in ``<>``, such as ``<kernel_loc_bootm.image>``,
+``<rootfs_loc_dyn.root>`` and ``<nfs_root_path>``, is intended to be replaced
+with user-specific values as described below:
+
+*  ``<kernel_loc_bootm.image>`` specifies the location of the Linux kernel image
+   and can be:
+
+   .. code-block::
+
+      /dev/nand0.root.ubi.kernel - To boot the Linux kernel from NAND
+      /mnt/tftp/zImage - To boot the Linux kernel via TFTP
+      /mnt/mmc/zImage - To boot the Linux kernel from SD/MMC card
+      /mnt/emmc/zImage - To boot the Linux kernel from e.MMC
+
+*  ``<dts_loc_bootm.oftree>`` specifies the location of the device tree binary
+   and can be:
+
+   .. code-block::
+
+      /dev/nand0.root.ubi.oftree - To boot the device tree binary from NAND
+      /mnt/tftp/oftree - To boot the device tree binary via TFTP
+      /mnt/mmc/oftree - To boot the device tree binary from SD/MMC card
+      /mnt/emmc/oftree - To boot the device tree binary from e.MMC
+
+*  If the Linux kernel or the device tree is loaded from NAND, the UBI device
+   must be attached first. Add the following line at the beginning of the
+   custom boot entry, as ``/env/boot/nand`` does:
+
+   .. code-block:: sh
+
+      [ ! -e /dev/nand0.root.ubi ] && ubiattach /dev/nand0.root
+
+*  ``<rootfs_loc_dyn.root>`` specifies the location of the root filesystem and
+   can be:
+
+   .. code-block::
+      :substitutions:
+
+      root=ubi0:root ubi.mtd=root rootfstype=ubifs - To mount the root filesystem from NAND
+      root=/dev/nfs nfsroot=$nfsroot,vers=3,tcp rw consoleblank=0 - To mount the root filesystem via NFS
+      root=/dev/|sdcarddev|p2 rootwait - To mount the root filesystem from SD/MMC card
+      root=/dev/|emmcdev|p2 rootwait - To mount the root filesystem from e.MMC
+
+*  When the root filesystem is booted from the network, the ``nfsroot``
+   variable has to hold the path of your NFS root directory on the host
+   machine, e.g. ``/home/<user>/nfsroot/<hostname>`` as described in
+   |ref-booting-network|. The ``ifup eth0`` line brings up the
+   network before ``ip_route_get`` adds the IP configuration to the kernel
+   command line. Without it, the kernel cannot mount the NFS root filesystem.
+
+*  After completing the modifications, exit the editor using **CTRL+D** and
+   save the environment:
+
+   .. code-block::
+
+      barebox:/ saveenv
+
+*  To run your custom boot entry from the barebox shell, enter:
+
+   .. code-block::
+
+      barebox:/ boot custom
+
+If you want to configure the bootloader to always boot from ``custom``, set the
+non-volatile variable ``boot.default`` and save the environment:
+
+.. code-block::
+
+   barebox:/ nv boot.default=custom
+   barebox:/ saveenv
+
+Otherwise, the boot source and boot order are defined in
+``/env/init/bootsource``.

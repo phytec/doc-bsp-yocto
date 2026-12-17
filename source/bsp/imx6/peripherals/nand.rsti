@@ -1,0 +1,54 @@
+NAND Flash
+----------
+
+PHYTEC |soc| modules can be equipped with raw NAND memory, which is used as
+media for storing Linux, the device tree and the root filesystem, including
+applications and their data files. The NAND Flash is connected to the General
+Purpose Media Interface (GPMI) of the |soc|. The NAND Flash type and size are
+automatically detected via the Open NAND Flash Interface (ONFI) during boot.
+
+This type of media is managed by UBI (Unsorted Block Images), which provides
+volumes on top of the raw NAND Flash, and the UBIFS file system on top of the
+UBI volumes. UBIFS uses compression and decompression on the fly to increase
+the quantity of data stored. For more information about UBIFS, see
+http://www.linux-mtd.infradead.org/doc/ubifs.html. Although the NAND Flash
+partitions are available as block devices in Linux userspace, it is not
+recommended to use these block devices. Use UBI and UBIFS instead (see
+http://www.linux-mtd.infradead.org/doc/general.html#L_mtdblock).
+
+The partitions of the NAND Flash are defined only in the barebox device tree.
+barebox adds them to the kernel device tree during boot. This means, changing
+the partitions has to be done either in the barebox device tree or in the
+barebox environment. How to modify the partitions during runtime in the barebox
+environment is described in |ref-mtd-partitions|. Adding new partitions can be
+done by creating a new partition node in the corresponding barebox device tree.
+
+The property ``label`` defines the name of the partition and the ``reg`` value
+the offset and size of a partition. Do not forget to update all following
+partitions when adding a partition or changing the size of a partition. The
+partitions are defined in the barebox device tree, e.g. in |dt-som|.dtsi:
+
+.. code-block:: dts
+
+   &gpmi {
+           partitions {
+                   compatible = "fixed-partitions";
+                   #address-cells = <1>;
+                   #size-cells = <1>;
+
+                   partition@0 {
+                           label = "barebox";
+                           reg = <0x0 0x1000000>;
+                   };
+
+                   env_nand: partition@400000 {
+                           label = "barebox-environment";
+                           reg = <0x1000000 0x100000>;
+                   };
+
+                   partition@500000 {
+                           label = "root";
+                           reg = <0x1100000 0x0>;
+                   };
+           };
+   };

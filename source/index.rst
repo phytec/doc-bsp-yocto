@@ -8,6 +8,7 @@ Welcome to the Documentation for our Yocto BSPs.
    :caption: BSP Manuals
 
    bsp/am6x/index
+   bsp/imx6/index
    bsp/imx8/index
    bsp/imx9/index
 

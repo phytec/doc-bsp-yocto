@@ -1,0 +1,79 @@
+Capacitive Touchscreen
+......................
+
+The capacitive touchscreen is a part of the display module.
+
+*  For a simple test of this feature, start the demo application of the
+   phytec-qt6demo-image:
+
+   .. code-block:: console
+
+      target:~$ systemctl start qtphy.service
+
+   This application also includes a *Multitouch Demo*.
+
+*  To test the basic input handling of the touchscreen, use ``evtest`` and
+   select the touchscreen input device:
+
+   .. code-block:: console
+
+      target:~$ evtest
+
+   The raw touch input events will be displayed.
+
+The PEB-AV-18 uses an Ilitek touch controller (input device *ilitek_ts*). The
+display of the PEB-AV-02 uses an edt-ft5x06 touch controller.
+
+The edt-ft5x06 touch controller has additional device tree properties to set up
+and fine-tune some controller and display specific settings:
+
+*  ``gain``: sensitivity
+*  ``offset``: edge compensation (both horizontal and vertical positions)
+*  ``offset-x``: edge compensation for the horizontal position
+*  ``offset-y``: edge compensation for the vertical position
+
+For additional information regarding the touchscreen properties and their
+values, refer to the Linux documentation:
+https://www.kernel.org/doc/Documentation/devicetree/bindings/input/touchscreen/edt-ft5x06.yaml
+
+It is also possible to modify the touch controller settings from Linux
+userspace. The properties are registered as sysfs attributes of the touchscreen
+input device. ``/proc/bus/input/devices`` shows the number ``<N>`` of this input
+device in its ``Sysfs`` line (``.../input/input<N>``):
+
+.. code-block:: console
+
+   target:~$ ls /sys/class/input/input<N>/device/
+   driver  gain  input  modalias  name  of_node  offset  offset_x  offset_y
+   power  report_rate  subsystem  threshold  uevent  [...]
+
+.. touchscreen-resistive-marker
+
+Resistive Touchscreen
+.....................
+
+Most PHYTEC boards support connecting a resistive touchscreen. Resistive
+touchscreen devices require a calibration procedure to maintain the accuracy of
+the touch interface. In the PHYTEC BSP, the calibration process is triggered
+with a BSP-provided script.
+
+*  Calibrate the touchscreen by executing:
+
+   .. code-block:: console
+
+      target:~$ calibrate-res-touchscreen.sh
+      Detected touchscreen resolution: 800x480
+      Please touch crosshair on the touchscreen to complete calibration process
+      Raw output: Calibration values: 1.048449 0.016584 -28.606659 -0.002764 1.054438 -18.905273
+      Updating calibration matrix in /etc/udev/rules.d/res-touchscreen.rules
+      Calibration matrix updated: 1.048449 0.016584 -0.035758 -0.002764 1.054438 -0.039386
+
+   .. tip::
+
+      Press on the displayed crosshairs as accurately as possible.
+
+The script detects the touchscreen resolution, runs ``weston-calibrator`` and
+parses its output. The output is then written to the udev property
+``LIBINPUT_CALIBRATION_MATRIX`` defined in
+``/etc/udev/rules.d/res-touchscreen.rules``. As the last step, the udev rules
+are reloaded and re-triggered to apply the new calibration matrix.

@@ -1,0 +1,24 @@
+The following user LEDs connected to GPIOs are assigned on the |som| with the
+|sbc| carrier board:
+
+========== ======== =========================================================
+PAD Name   GPIO     Description
+========== ======== =========================================================
+SD3_DAT4   GPIO7_1  LED1 on PEB-EVAL-01
+SD3_DAT5   GPIO7_0  LED2 on PEB-EVAL-01
+CSI0_DAT11 GPIO5_29 LED3 on PEB-EVAL-01
+CSI0_DAT4  GPIO5_22 phyboard-mira:red, RGB status LED (only with
+                    ``imx6-phytec-mira-leds-gpio.dtbo``)
+CSI0_DAT5  GPIO5_23 phyboard-mira:green, RGB status LED (only with
+                    ``imx6-phytec-mira-leds-gpio.dtbo``)
+CSI0_DAT6  GPIO5_24 phyboard-mira:blue, RGB status LED (only with
+                    ``imx6-phytec-mira-leds-gpio.dtbo``)
+========== ======== =========================================================
+
+The user LED configuration of the PEB-EVAL-01 can be found in the device tree:
+:linux-phytec:`tree/v6.18.58-phy1/arch/arm/boot/dts/nxp/imx/imx6qdl-phytec-mira-peb-eval-01.dtsi#L30`
+
+On |sbc| boards populated with the PCA9533 LED dimmer, the RGB status LED is
+connected to the dimmer instead of GPIOs. In this case, use the device tree
+overlay ``imx6-phytec-mira-leds-pca9533.dtbo`` instead of
+``imx6-phytec-mira-leds-gpio.dtbo`` (see |ref-dt-overlays|).

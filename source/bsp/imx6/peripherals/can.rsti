@@ -1,0 +1,114 @@
+CAN Bus
+-------
+
+The |sbc| provides a Controller Area Network (CAN) interface, which is supported
+by drivers using the Linux standard CAN framework *SocketCAN*. Using this
+framework, CAN interfaces can be programmed with the BSD socket API and behave
+like an ordinary Linux network device, with some additional features special to
+CAN. More information can be found in the Linux kernel documentation:
+https://www.kernel.org/doc/html/latest/networking/can.html
+
+*  Use:
+
+   .. code-block:: console
+
+      target:~$ ip link
+
+   to see if the interface is up or down. The given MAC and IP addresses are
+   arbitrary and obsolete.
+
+*  To get information on |can0-interface| (which represents the |soc| CAN module
+   FLEXCAN1), such as bit rate and error counters, type:
+
+   .. code-block:: console
+      :substitutions:
+
+      target:~$ ip -d -s link show |can0-interface|
+      2: can0: <NOARP,UP,LOWER_UP,ECHO> mtu 16 qdisc pfifo_fast state UP mode DEFAULT group default qlen 10
+          link/can  promiscuity 0 allmulti 0 minmtu 16 maxmtu 16
+          can state ERROR-ACTIVE (berr-counter tx 0 rx 0) restart-ms 0
+                bitrate 500000 sample-point 0.866
+                tq 133 prop-seg 6 phase-seg1 6 phase-seg2 2 sjw 1 brp 4
+                flexcan: tseg1 4..16 tseg2 2..8 sjw 1..4 brp 1..256 brp_inc 1
+                clock 30000000
+                re-started bus-errors arbit-lost error-warn error-pass bus-off
+                0          0          0          0          0          0         numtxqueues 1 numrxqueues 1 [...] parentbus platform parentdev 2090000.can
+          RX:  bytes packets errors dropped  missed   mcast
+                   0       0      0       0       0       0
+          TX:  bytes packets errors dropped carrier collsns
+                   0       0      0       0       0       0
+
+The output contains a standard set of parameters also shown for Ethernet
+interfaces, so not all of these are necessarily relevant for CAN (for example,
+the MAC address). The following output parameters contain useful information:
+
+=========== ===============================
+Field       Description
+=========== ===============================
+can0        Interface name
+NOARP       CAN cannot use the ARP protocol
+MTU         Maximum Transfer Unit
+RX packets  Number of received packets
+TX packets  Number of transmitted packets
+RX bytes    Number of received bytes
+TX bytes    Number of transmitted bytes
+errors...   Bus error statistics
+=========== ===============================
+
+The CAN configuration is done in the systemd configuration file
+:substitution-code:`/usr/lib/systemd/network/|can-network-file|`. For a
+persistent change (e.g. of the default bitrate), change the configuration in the
+BSP in
+:substitution-code:`meta-ampliphy/recipes-core/systemd/systemd-conf/|can-network-file|`
+and rebuild the root filesystem.
+
+The file in meta-ampliphy enables CAN FD (``FDMode=yes``,
+``DataBitRate=2000000``). The |soc| does not support CAN FD, so the recipe sets
+``FDMode=no`` and removes ``DataBitRate`` during installation. The installed
+file looks like this:
+
+.. code-block::
+
+   [Match]
+   Name=can* fcan*
+
+   [CAN]
+   BitRate=500000
+   FDMode=no
+
+The |can0-interface| interface is configured and brought up by
+systemd-networkd after boot by default. You can stop and start it using:
+
+.. code-block:: console
+   :substitutions:
+
+   target:~$ networkctl down |can0-interface|
+   target:~$ networkctl up |can0-interface|
+
+To change the bitrate temporarily (until the next reboot or
+``networkctl reconfigure``), use ``ip``:
+
+.. code-block:: console
+   :substitutions:
+
+   target:~$ ip link set |can0-interface| down
+   target:~$ ip link set |can0-interface| type can bitrate 250000
+   target:~$ ip link set |can0-interface| up
+
+You can send messages with ``cansend`` or receive messages with ``candump``:
+
+.. code-block:: console
+   :substitutions:
+
+   target:~$ cansend |can0-interface| 123#45.67
+   target:~$ candump |can0-interface|
+
+To generate random CAN traffic for testing purposes, use ``cangen``:
+
+.. code-block:: console
+   :substitutions:
+
+   target:~$ cangen |can0-interface|
+
+See ``cansend --help`` and ``candump --help`` for further information on
+options and usage.

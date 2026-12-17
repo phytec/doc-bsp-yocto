@@ -1,0 +1,31 @@
+barebox network-environment
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+*  To find the Ethernet settings in the target bootloader:
+
+   .. code-block::
+
+      barebox:/ ifup eth0
+      barebox:/ devinfo eth0
+
+*  The network configuration is done via non-volatile environment variables.
+   Set them to your desired values and write them to persistent memory:
+
+   .. code-block::
+
+      barebox:/ nv.dev.eth0.mode=<dhcp|static|disabled>
+      barebox:/ nv.dev.eth0.ipaddr=
+      barebox:/ nv.dev.eth0.netmask=
+      barebox:/ nv.dev.eth0.gateway=
+      barebox:/ nv.dev.eth0.serverip=
+      barebox:/ nv -s
+
+*  To get an IP address from a DHCP server once, run the ``dhcp`` command:
+
+   .. code-block::
+
+      barebox:/ dhcp
+      eth0: 100Mbps full duplex link detected
+      eth0: DHCP client bound to address 192.168.3.162
+
+   For a DHCP server setup on the host, see |ref-setup-network-host|.

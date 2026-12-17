@@ -1,0 +1,37 @@
+Thermal Management
+------------------
+
+The |soc| has an internal temperature sensor for the SoC ("Temperature Monitor
+(TEMPMON)" in the |soc| Reference Manual). Two trip points are registered by the
+*imx_thermal* kernel driver:
+
+#. A passive trip point, set to 10 °C below the maximum allowed temperature of
+   the SoC.
+#. A critical trip point, set to 5 °C below the maximum allowed temperature of
+   the SoC.
+
+For instance, with the industrial temperature grade of the |soc|, the following
+trip points are registered:
+
+*  passive: 95 °C
+*  critical: 100 °C
+
+The thermal policy used in this BSP is *step_wise*. All other policies are
+disabled in the kernel configuration by default and need to be activated first.
+
+If the SoC temperature rises above the passive trip point, the maximum
+available CPU frequency is reduced step by step. If the temperature drops below
+the passive trip point again, the frequency throttling is released. If the SoC
+temperature reaches the critical trip point, the thermal management of the
+kernel shuts down the system. On the serial console, you can see:
+
+.. code-block::
+
+   thermal thermal_zone0: imx_thermal_zone: critical temperature reached
+   reboot: HARDWARE PROTECTION shutdown (Temperature too high)
+
+   [  OK  ] Stopped target Sound Card.
+   [  OK  ] Stopped target System Time Synchronized.
+   [  OK  ] Stopped target Network.
+            Stopping PHYTEC's Qt6 reference demo implementation...
+   [...]

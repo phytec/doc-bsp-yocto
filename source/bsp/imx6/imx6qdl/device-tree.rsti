@@ -1,0 +1,141 @@
+Switching Expansion Boards and Displays
+.......................................
+
+Disconnect all power before connecting an expansion board. After you have
+plugged in the board, the software support can be activated in the bootloader
+without recompiling and flashing the images. The example below shows how to
+enable the *imx6qdl-phytec-lcd-018-peb-av-02* expansion (PEB-AV-02 display
+expansion board) on the |sbc| using the barebox bootloader.
+
+The configuration of the currently selected expansion boards can be found in
+``/env/config-expansions`` in the barebox environment:
+
+.. code-block:: sh
+
+   #!/bin/sh
+
+   . /env/expansions/imx6qdl-mira-peb-eval-01
+   #. /env/expansions/imx6qdl-mira-enable-lvds
+   #. /env/expansions/imx6qdl-phytec-peb-wlbt-05
+
+   #use this expansion when a capacitive touchscreen is connected
+   #. /env/expansions/imx6qdl-phytec-lcd-018-peb-av-02
+
+   #use this expansion when a resisitive touchscreen is connected
+   #. /env/expansions/imx6qdl-phytec-lcd-018-peb-av-02-res
+
+   # imx6qdl-phytec-lcd: 7" display (AC158 / AC138)
+   #of_property -s -f "/panel-lcd" compatible "edt,etm0700g0edh6"
+
+   # imx6qdl-phytec-lcd: 7" display (AC104)
+   #of_property -s -f "/panel-lcd" compatible "edt,etm0700g0dh6"
+
+   # imx6qdl-phytec-lcd: 5.7" display (AC103)
+   #of_property -s -f "/panel-lcd" compatible "edt,etmv570g2dhu"
+
+   # imx6qdl-phytec-lcd: 4.3" display (AC102)
+   #of_property -s -f "/panel-lcd" compatible "edt,etm0430g0dh6"
+
+   # imx6qdl-phytec-lcd: 3.5" display (AC167 / AC101)
+   #of_property -s -f "/panel-lcd" compatible "edt,etm0350g0dh6"
+
+Only lines that do not start with ``#`` are evaluated during boot. Commenting or
+uncommenting lines selects the expansions to use. To enable an expansion board,
+edit the ``config-expansions`` file:
+
+.. code-block::
+
+   barebox:/ edit /env/config-expansions
+
+*  To enable *imx6qdl-phytec-lcd-018-peb-av-02*, comment or uncomment the lines
+   according to the expansion board used, e.g. for the PEB-AV-02 on the
+   |sbc|:
+
+   .. code-block:: sh
+
+      #!/bin/sh
+      . /env/expansions/imx6qdl-phytec-lcd-018-peb-av-02
+
+*  Exit the editor with **CTRL+D** and save the environment with ``saveenv``.
+
+``config-expansions`` is called by each boot source script (``/env/boot/*``)
+and is executed before every boot process. barebox modifies the device tree
+accordingly before booting. Which device tree nodes an expansion board needs can
+be found in the expansion configuration files, e.g.
+``/env/expansions/imx6qdl-phytec-lcd-018-peb-av-02``:
+
+.. code-block::
+
+   of_fixup_status /panel-lcd
+   of_fixup_status /display0
+   of_fixup_status /soc/bus@2100000/i2c@21a0000/touchscreen@38
+
+``of_fixup_status`` is a barebox command that enables the given device tree
+node.
+
+.. tip::
+
+   The |sbc| has an LVDS display connector. To enable this display connector
+   with a 10" display, uncomment ``#. /env/expansions/imx6qdl-mira-enable-lvds``
+   in ``/env/config-expansions``.
+
+.. tip::
+
+   barebox modifies the kernel device tree before booting: It sets the memory
+   size, adds the partitions of the NAND Flash and SPI NOR Flash, enables the
+   selected expansions and applies the overlays. Therefore, the device trees of
+   this BSP can only be used with the barebox bootloader of this BSP. Note that
+   barebox has its own device tree, which holds only the hardware needed for the
+   board bring-up. Make sure to change the right one.
+
+Handle the Different Displays
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+If you have chosen a display as an expansion, you have to select the matching
+display panel in the device tree.
+
+*  Here is the display selection in the ``config-expansions`` file of the
+   |sbc|:
+
+   .. code-block:: sh
+
+      # imx6qdl-phytec-lcd: 7" display (AC158 / AC138)
+      #of_property -s -f "/panel-lcd" compatible "edt,etm0700g0edh6"
+
+      # imx6qdl-phytec-lcd: 7" display (AC104)
+      #of_property -s -f "/panel-lcd" compatible "edt,etm0700g0dh6"
+
+      # imx6qdl-phytec-lcd: 5.7" display (AC103)
+      #of_property -s -f "/panel-lcd" compatible "edt,etmv570g2dhu"
+
+      # imx6qdl-phytec-lcd: 4.3" display (AC102)
+      #of_property -s -f "/panel-lcd" compatible "edt,etm0430g0dh6"
+
+      # imx6qdl-phytec-lcd: 3.5" display (AC167 / AC101)
+      #of_property -s -f "/panel-lcd" compatible "edt,etm0350g0dh6"
+
+*  Uncomment the ``of_property -s -f "/panel-lcd" ...`` line of the display you
+   would like to select.
+
+Besides the display panel, you have to choose the right touchscreen type. The
+|sbc| supports capacitive and resistive touchscreens.
+
+*  For a capacitive touchscreen, change the ``config-expansions`` file to:
+
+   .. code-block:: sh
+
+      #use this expansion when a capacitive touchscreen is connected
+      . /env/expansions/imx6qdl-phytec-lcd-018-peb-av-02
+
+      #use this expansion when a resisitive touchscreen is connected
+      #. /env/expansions/imx6qdl-phytec-lcd-018-peb-av-02-res
+
+*  For a resistive touchscreen, change it to:
+
+   .. code-block:: sh
+
+      #use this expansion when a capacitive touchscreen is connected
+      #. /env/expansions/imx6qdl-phytec-lcd-018-peb-av-02
+
+      #use this expansion when a resisitive touchscreen is connected
+      . /env/expansions/imx6qdl-phytec-lcd-018-peb-av-02-res
