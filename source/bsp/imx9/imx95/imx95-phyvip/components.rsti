@@ -1,0 +1,34 @@
+|soc|-|sbc| Components
+......................
+
+.. list-table::
+   :class: image-table
+   :align: center
+
+   *  -  .. figure:: images/phyVIP-Hailo-1631-1-top.jpg
+            :width: 100%
+            :align: center
+
+            **phyVIP (Hailo) Components (top)**
+
+      -  .. figure:: images/phyVIP-Hailo-1631-1-bottom.jpg
+            :width: 100%
+            :align: center
+
+            **phyVIP (Hailo) Components (bottom)**
+
+.. list-table::
+   :class: image-table
+   :align: center
+
+   *  -  .. figure:: /bsp/imx8/imx8mp-phyvip/images/phyVIP-PEB-B-006-1632-1-top.jpg
+            :width: 100%
+            :align: center
+
+            **phyVIP-ER PEB-B-006 expansion board Components (top)**
+
+      -  .. figure:: /bsp/imx8/imx8mp-phyvip/images/phyVIP-PEB-B-006-1632-1-bottom.jpg
+            :width: 100%
+            :align: center
+
+            **phyVIP-ER PEB-B-006 expansion board Components (bottom)**

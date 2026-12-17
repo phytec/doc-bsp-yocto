@@ -408,6 +408,14 @@ latex_documents = [
         False,
     ),
     (
+        'bsp/imx9/imx95/imx95-phyvip/head',
+        'imx95-phyvip-head.tex',
+        'phyFLEX-i.MX 95 phyVIP BSP Manual DRAFT',
+        'PHYTEC Messtechnik GmbH',
+        'manual',
+        False,
+    ),
+    (
         'bsp/am6x/am62l/head',
         'am62l-head.tex',
         'phyFLEX-AM62L BSP Manual DRAFT',
