@@ -11,7 +11,8 @@ can use the command lspci to see all PCIe devices recognized.
 
       target:~$ lspci -v
 
-*  You will receive:
+*  You will receive, for example (the output depends on the SoC and the
+   connected device):
 
    .. code-block::
 
@@ -52,7 +53,7 @@ the kernel configuration.
 *  In order to activate the driver, follow the instructions from our
    |yocto-ref-manual-kernel-and-bootloader-conf|.
 
-   -  The linux-imx is represented by: **virtual/kernel**
+   -  The |kernel-repo-name| kernel is represented by: **virtual/kernel**
 
 For some devices like the WLAN card, additional binary firmware blobs are
 needed. These firmware blobs have to be placed in ``/lib/firmware/`` before the
