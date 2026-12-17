@@ -48,7 +48,7 @@ saved on the SD card.
 
       target:~$ ls
       |yocto-imagename|-|yocto-machinename|.rootfs.partup
-      |yocto-imagename|-|yocto-machinename|.rootfs.|yocto-imageext|
+      |yocto-imagename|-|yocto-machinename|.|yocto-imageext|
 
 *  Show list of available MMC devices:
 
@@ -98,7 +98,7 @@ saved on the SD card.
       .. code-block:: console
          :substitutions:
 
-         target:~$ zstdcat |yocto-imagename|-|yocto-machinename|.rootfs.|yocto-imageext| | sudo dd of=/dev/|emmcdev| bs=1M conv=fsync status=progress
+         target:~$ zstdcat |yocto-imagename|-|yocto-machinename|.|yocto-imageext| | sudo dd of=/dev/|emmcdev| bs=1M conv=fsync status=progress
 
       Keep in mind that the root partition does not make use of the full space
       when flashing with ``dd``.
@@ -128,7 +128,7 @@ bootloader, kernel, device tree, device tree overlays, and root file system.
    .. code-block:: console
       :substitutions:
 
-      host:~$ unxz |yocto-imagename|-|yocto-machinename|.rootfs.|yocto-imageext|
+      host:~$ unxz |yocto-imagename|-|yocto-machinename|.|yocto-imageext|
 
 Flash eMMC via Network in Linux on Target
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

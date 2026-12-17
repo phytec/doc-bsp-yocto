@@ -100,7 +100,7 @@
 .. |yocto-codename| replace:: Walnascar
 .. |yocto-distro| replace:: ampliphy-vendor
 .. |yocto-imagename| replace:: phytec-qt6demo-image
-.. |yocto-imageext| replace:: wic.xz
+.. |yocto-imageext| replace:: rootfs.wic.xz
 .. use imx93 as default machinename
 .. |yocto-machinename| replace:: phyboard-segin-imx93-2
 .. use imx93 manifest as default manifestname
