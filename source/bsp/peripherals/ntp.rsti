@@ -1,0 +1,90 @@
+Network Time Protocol (NTP)
+...........................
+
+*timesyncd* is a time-synchronization client provided with systemd. Compared to
+other time synchronization clients, *timesyncd* provides only basic
+functionality to sync time and is easy to set up. When connected to the network,
+the system clock is retrieved from the configured NTP server. The
+``systemd-timesyncd`` service is enabled and active by default.
+
+*  To configure NTP, uncomment ``NTP``, set the NTP server IP address and
+   uncomment ``FallbackNTP`` in ``/etc/systemd/timesyncd.conf``:
+
+   .. code-block::
+
+      [Time]
+      NTP=<NTP server ip>
+      FallbackNTP=time1.google.com time2.google.com time3.google.com time4.google.com
+      #RootDistanceMaxSec=5
+      #PollIntervalMinSec=32
+      #PollIntervalMaxSec=2048
+      #ConnectionRetrySec=30
+      #SaveIntervalSec=60
+
+*  The setup can be verified with ``timedatectl show-timesync --all``:
+
+   .. code-block:: console
+
+      target:~$ timedatectl show-timesync --all
+      LinkNTPServers=
+      SystemNTPServers=192.168.3.10
+      FallbackNTPServers=time1.google.com time2.google.com time3.google.com time4.google.com
+      ServerName=192.168.3.10
+      ServerAddress=192.168.3.10
+      RootDistanceMaxUSec=5s
+      PollIntervalMinUSec=32s
+      PollIntervalMaxUSec=34min 8s
+      PollIntervalUSec=4min 16s
+      [...]
+
+*  The NTP function can be activated or deactivated with ``timedatectl``:
+
+   .. code-block:: console
+
+      target:~$ timedatectl set-ntp true
+
+*  Now, *timesyncd* should retrieve the time from the NTP server. This can be
+   checked with:
+
+   .. code-block:: console
+
+      target:~$ timedatectl status
+                     Local time: Fri 2021-03-26 15:07:50 UTC
+                 Universal time: Fri 2021-03-26 15:07:50 UTC
+                       RTC time: Fri 2021-03-26 15:07:51
+                      Time zone: Universal (UTC, +0000)
+      System clock synchronized: yes
+                    NTP service: active
+                RTC in local TZ: no
+
+The output shows the local time, UTC time and RTC time. Set the right timezone
+to get the right local time. ``timedatectl list-timezones`` lists all possible
+timezones:
+
+.. code-block:: console
+
+   target:~$ timedatectl list-timezones | grep Europe
+   Europe/Amsterdam
+   Europe/Andorra
+   [...]
+   target:~$ timedatectl set-timezone Europe/Berlin
+
+More verbose service information can be shown with
+``timedatectl timesync-status``:
+
+.. code-block:: console
+
+   target:~$ timedatectl timesync-status
+          Server: 192.168.3.10 (192.168.3.10)
+   Poll interval: 17min 4s (min: 32s; max 34min 8s)
+            Leap: normal
+         Version: 4
+         Stratum: 3
+       Reference: D4120312
+       Precision: 1us (-24)
+   Root distance: 1.205710s (max: 5s)
+          Offset: +3.635ms
+           Delay: 364us
+          Jitter: 2.009ms
+    Packet count: 4
+       Frequency: +7.974ppm
