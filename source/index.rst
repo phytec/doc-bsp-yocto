@@ -16,6 +16,7 @@ Welcome to the Documentation for our Yocto BSPs.
    :caption: Release Notes
 
    release-notes/am6x/index
+   release-notes/imx6/index
    release-notes/imx8/index
    release-notes/imx9/index
 
