@@ -14,7 +14,7 @@
 .. |link-boot-tools| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX95/BSP-Yocto-NXP-i.MX95-PD26.1.0/images/ampliphy-vendor/imx95-phyflex-libra-rdk-2/imx-boot-tools/
 .. |link-bsp-images| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX95/BSP-Yocto-NXP-i.MX95-PD26.1.0/images/ampliphy-vendor/imx95-phyflex-libra-rdk-2/
 .. _releasenotes: https://git.phytec.de/phy2octo/tree/releasenotes?h=imx95
-.. _`static-pdf-dl`: ../../../_static/imx95-libra-head.pdf
+.. _`static-pdf-dl`: ../../../../_static/imx95-libra-pd26.1.0_nxp.pdf
 
 .. General Substitutions
 .. |kit| replace:: **phyFLEX-i.MX 95 Libra Rapid Development Kit**
@@ -91,17 +91,17 @@
 .. |yocto-sdk-a-core| replace:: cortexa55-crypto
 
 .. Ref Substitutions
-.. |ref-bootswitch| replace:: :ref:`bootmode switch (S1) <imx95-libra-head-bootswitch>`
-.. |ref-bsp-images| replace:: :ref:`BSP Images <imx95-libra-head-images>`
-.. |ref-debugusbconnector| replace:: :ref:`(X14) <imx95-libra-head-components>`
-.. |ref-dt| replace:: :ref:`device tree <imx95-libra-head-device-tree>`
-.. |ref-supported-hardware| replace:: :ref:`Supported Hardware <imx95-libra-head-supported-hardware>`
-.. |ref-getting-started| replace:: :ref:`Getting Started <imx95-libra-head-getting-started>`
-.. |ref-network| replace:: :ref:`Network Environment Customization <imx95-libra-head-network>`
-.. |ref-setup-network-host| replace:: :ref:`Setup Network Host <imx95-libra-head-development>`
-.. |ref-usb-otg| replace:: :ref:`X18 (upper connector) <imx95-libra-head-components>`
-.. |ref-build-uboot| replace:: :ref:`Build U-Boot <imx95-libra-head-development-build-uboot>`
-.. |ref-format-sd| replace:: :ref:`Resizing ext4 Root Filesystem  <imx95-libra-head-format-sd>`
+.. |ref-bootswitch| replace:: :ref:`bootmode switch (S1) <imx95-libra-pd26.1.0_nxp-bootswitch>`
+.. |ref-bsp-images| replace:: :ref:`BSP Images <imx95-libra-pd26.1.0_nxp-images>`
+.. |ref-debugusbconnector| replace:: :ref:`(X14) <imx95-libra-pd26.1.0_nxp-components>`
+.. |ref-dt| replace:: :ref:`device tree <imx95-libra-pd26.1.0_nxp-device-tree>`
+.. |ref-supported-hardware| replace:: :ref:`Supported Hardware <imx95-libra-pd26.1.0_nxp-supported-hardware>`
+.. |ref-getting-started| replace:: :ref:`Getting Started <imx95-libra-pd26.1.0_nxp-getting-started>`
+.. |ref-network| replace:: :ref:`Network Environment Customization <imx95-libra-pd26.1.0_nxp-network>`
+.. |ref-setup-network-host| replace:: :ref:`Setup Network Host <imx95-libra-pd26.1.0_nxp-development>`
+.. |ref-usb-otg| replace:: :ref:`X18 (upper connector) <imx95-libra-pd26.1.0_nxp-components>`
+.. |ref-build-uboot| replace:: :ref:`Build U-Boot <imx95-libra-pd26.1.0_nxp-development-build-uboot>`
+.. |ref-format-sd| replace:: :ref:`Resizing ext4 Root Filesystem  <imx95-libra-pd26.1.0_nxp-format-sd>`
 
 .. IMX95 specific
 .. |gpu-model| replace:: MALI G310
@@ -110,10 +110,10 @@
    can be found here:
    :linux-phytec-imx:`tree/v6.18.20-2.0.0-phy7/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts#L196`.
 
-.. |ref-serial| replace:: :ref:`X27 <imx95-libra-head-components>`
-.. |ref-S5| replace:: :ref:`S5 <imx95-libra-head-components>`
+.. |ref-serial| replace:: :ref:`X27 <imx95-libra-pd26.1.0_nxp-components>`
+.. |ref-S5| replace:: :ref:`S5 <imx95-libra-pd26.1.0_nxp-components>`
 .. |ubootexternalenv| replace:: U-boot External Environment subsection of the
-   :ref:`device tree overlay section <imx95-libra-head-ubootexternalenv>`
+   :ref:`device tree overlay section <imx95-libra-pd26.1.0_nxp-ubootexternalenv>`
 
 .. |jtag-target-interface| replace:: S
 .. |jtag-soc-doc-link| replace:: https://kb.segger.com/NXP_i.MX_95
@@ -124,11 +124,11 @@
 .. |powerkey-input-dev| replace:: arm-scmi.0.auto
 .. |powerkey-keycode-property| replace:: linux,keycode
 
-.. _imx95-libra-head-bsp-manual:
+.. _imx95-libra-pd26.1.0_nxp-bsp-manual:
 
-======================
-|yocto-manifestname-y|
-======================
+====================
+|yocto-manifestname|
+====================
 
 .. sectnum::
 
@@ -147,7 +147,7 @@ Compatible BSPs      BSP Release Type Yocto Version    BSP Release Date BSP Stat
 
 .. include:: /bsp/intro.rsti
 
-.. _imx95-libra-head-supported-hardware:
+.. _imx95-libra-pd26.1.0_nxp-supported-hardware:
 
 Supported Hardware
 ------------------
@@ -162,14 +162,14 @@ the **Article Number** of your hardware, you can leave the **Machine
 Name** drop-down menu empty and only choose your **Article Number**. Now it
 should show you the necessary **Machine Name** for your specific hardware
 
-.. _imx95-libra-head-components:
+.. _imx95-libra-pd26.1.0_nxp-components:
 .. include:: components.rsti
 
 .. +---------------------------------------------------------------------------+
 .. Getting Started
 .. +---------------------------------------------------------------------------+
 
-.. _imx95-libra-head-getting-started:
+.. _imx95-libra-pd26.1.0_nxp-getting-started:
 .. include:: /bsp/getting-started.rsti
 
 First Start-up
@@ -178,23 +178,8 @@ First Start-up
 *  To boot from an SD card, the |ref-bootswitch| needs to be set to the
    following position:
 
-   .. list-table::
-      :header-rows: 1
-      :stub-columns: 1
-
-      *  -  PCB Revision
-
-         -  1618.2
-
-         -  1618.3 and later
-
-      *  -  SD card
-
-         -  .. image:: /bsp/images/dipswitch-tristate-4-mmpm.svg
-               :scale: 300%
-
-         -  .. image:: /bsp/images/dipswitch-tristate-4-ppmp.svg
-               :scale: 300%
+   .. image:: /bsp/images/dipswitch-tristate-4-mmpm.svg
+      :scale: 400%
 
 *  Insert the SD card
 *  Connect the target and the host with **USB-C** on |ref-debugusbconnector|
@@ -220,7 +205,7 @@ First Start-up
 .. include:: /bsp/building-bsp.rsti
    :start-after: .. nxp-eula-marker
 
-.. _imx95-libra-head-images:
+.. _imx95-libra-pd26.1.0_nxp-images:
 
 *  **u-boot.bin**: Binary compiled U-boot bootloader (U-Boot). Not the final
    Bootloader image!
@@ -261,7 +246,7 @@ Bootmode Switch (S1)
 The |sbc| features a boot switch with four individually switchable ports to
 select the |som| default bootsource.
 
-.. _imx95-libra-head-bootswitch:
+.. _imx95-libra-pd26.1.0_nxp-bootswitch:
 .. include:: bootmode-switch.rsti
 
 .. include:: /bsp/imx-common/installing-os.rsti
@@ -278,7 +263,7 @@ select the |som| default bootsource.
 .. DEVELOPMENT
 .. +---------------------------------------------------------------------------+
 
-.. _imx95-libra-head-development:
+.. _imx95-libra-pd26.1.0_nxp-development:
 
 Development
 ===========
@@ -302,7 +287,7 @@ You can build the SDK yourself with Yocto:
 .. include:: /bsp/imx-common/development/standalone_build_preface.rsti
    :start-after: .. install-sdk-marker
 
-.. _imx95-libra-head-development-build-uboot:
+.. _imx95-libra-pd26.1.0_nxp-development-build-uboot:
 .. include:: development/standalone_build_u-boot_imxmkimage.rsti
 .. include:: /bsp/imx-common/development/standalone_build_kernel_fit.rsti
 .. include:: /bsp/imx-common/development/uuu.rsti
@@ -314,7 +299,7 @@ You can build the SDK yourself with Yocto:
 
 .. include:: /bsp/development/development_manifests.rsti
 
-.. _imx95-libra-head-format-sd:
+.. _imx95-libra-pd26.1.0_nxp-format-sd:
 
 .. include:: /bsp/imx-common/development/format_sd-card.rsti
 
@@ -358,7 +343,7 @@ only the script method is supported.
 .. DEVICE TREE
 .. +---------------------------------------------------------------------------+
 
-.. _imx95-libra-head-device-tree:
+.. _imx95-libra-pd26.1.0_nxp-device-tree:
 .. include:: /bsp/device-tree.rsti
 
 .. code-block::
@@ -391,7 +376,7 @@ only the script method is supported.
    imx95-phyflex-libra-rdk-vm024-csi1.dtbo
    imx95-phyflex-libra-rdk-vm024-csi2.dtbo
 
-.. _imx95-libra-head-ubootexternalenv:
+.. _imx95-libra-pd26.1.0_nxp-ubootexternalenv:
 .. include:: /bsp/dt-overlays-ampliphy-boot.rsti
 
 .. +---------------------------------------------------------------------------+
@@ -424,7 +409,7 @@ resistors are enabled.
 The device tree representation for UART1 pinmuxing:
 :linux-phytec-imx:`tree/v6.18.20-2.0.0-phy7/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi#L299`
 
-.. _imx95-libra-head-network:
+.. _imx95-libra-pd26.1.0_nxp-network:
 
 Ethernet
 --------
@@ -437,7 +422,7 @@ only the Gigabit Ethernet ports are supported (Ethernet1 and Ethernet2).
 
 .. include:: peripherals/wireless-network.rsti
 
-.. include:: ../../peripherals/wireless-network.rsti
+.. include:: /bsp/peripherals/wireless-network.rsti
 
 .. include:: peripherals/fuse.rsti
 .. include:: /bsp/imx-common/peripherals/sd-card.rsti
@@ -639,6 +624,6 @@ Device tree description of LVDS-1 can be found here:
 .. | NXP Demos                                                                 |
 .. +---------------------------------------------------------------------------+
 
-.. include:: ../../imx-common/GoPoint/introduction.rsti
+.. include:: /bsp/imx-common/GoPoint/introduction.rsti
 
-.. include:: ../../imx-common/GoPoint/ML_Benchmark.rsti
+.. include:: /bsp/imx-common/GoPoint/ML_Benchmark.rsti

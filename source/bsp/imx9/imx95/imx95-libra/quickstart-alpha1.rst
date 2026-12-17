@@ -9,7 +9,7 @@
 .. _hardware-manual: https://www.phytec.de/cdocuments/?doc=yYCEOQ
 .. |bsp-manual| replace:: :ref:`phyCORE-i.MX 95 FPSC ALPHA1 BSP Manual <imx95-libra-alpha1-bsp-manual>`
 .. |link-bsp-images| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX95/BSP-Yocto-NXP-i.MX95-ALPHA1/images/ampliphy-vendor/imx95-libra-fpsc-1/
-.. _`static-pdf-dl`: ../../../_static/imx95-libra-quickstart-alpha1.pdf
+.. _`static-pdf-dl`: ../../../../_static/imx95-libra-quickstart-alpha1.pdf
 
 .. Yocto
 .. |yocto-codename| replace:: Scarthgap

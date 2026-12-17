@@ -1,20 +1,20 @@
 .. Download links
 .. |dlpage-bsp| replace:: our BSP
-.. _dlpage-bsp: https://www.phytec.de/bsp-download/?bsp=BSP-Yocto-NXP-i.MX95-ALPHA2
+.. _dlpage-bsp: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX95/BSP-Yocto-NXP-i.MX95-PD26.1.0/
 .. |dlpage-bsp-link| replace:: |dlpage-bsp|_
 .. |dlpage-product| replace:: https://www.phytec.de/produkte/system-on-modules/phyflex-imx-95x-fpsc/
 .. |dl-server| replace:: BSP downloads
 .. _dl-server: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX95/
 .. |dl-server-link| replace:: |dl-server|_
 .. |dl-sdk| replace:: SDK downloads
-.. _dl-sdk: none
+.. _dl-sdk: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX95/BSP-Yocto-NXP-i.MX95-PD26.1.0/sdk/ampliphy-vendor/
 .. |dl-sdk-link| replace:: |dl-sdk|_
-.. |link-image| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX95/BSP-Yocto-NXP-i.MX95-ALPHA2/images/ampliphy-vendor/imx95-phyflex-libra-rdk-2/phytec-qt6demo-image-imx95-phyflex-libra-rdk-2.rootfs.wic.xz
-.. |link-partup-package| replace:: none
-.. |link-boot-tools| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX95/BSP-Yocto-NXP-i.MX95-ALPHA2/images/ampliphy-vendor/imx95-phyflex-libra-rdk-2/imx-boot-tools/
-.. |link-bsp-images| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX95/BSP-Yocto-NXP-i.MX95-ALPHA2/images/ampliphy-vendor/imx95-phyflex-libra-rdk-2/
+.. |link-image| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX95/BSP-Yocto-NXP-i.MX95-PD26.1.0/images/ampliphy-vendor/imx95-phyflex-libra-rdk-2/phytec-qt6demo-image-imx95-phyflex-libra-rdk-2.rootfs.wic.xz
+.. |link-partup-package| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX95/BSP-Yocto-NXP-i.MX95-PD26.1.0/images/ampliphy-vendor/imx95-phyflex-libra-rdk-2/phytec-qt6demo-image-imx95-phyflex-libra-rdk-2.rootfs.partup
+.. |link-boot-tools| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX95/BSP-Yocto-NXP-i.MX95-PD26.1.0/images/ampliphy-vendor/imx95-phyflex-libra-rdk-2/imx-boot-tools/
+.. |link-bsp-images| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX95/BSP-Yocto-NXP-i.MX95-PD26.1.0/images/ampliphy-vendor/imx95-phyflex-libra-rdk-2/
 .. _releasenotes: https://git.phytec.de/phy2octo/tree/releasenotes?h=imx95
-.. _`static-pdf-dl`: ../../../_static/imx95-libra-alpha2.pdf
+.. _`static-pdf-dl`: ../../../../_static/imx95-libra-head.pdf
 
 .. General Substitutions
 .. |kit| replace:: **phyFLEX-i.MX 95 Libra Rapid Development Kit**
@@ -27,7 +27,7 @@
 .. |som| replace:: phyFLEX-|soc| FPSC
 .. |debug-uart| replace:: ttyLP3
 .. |serial-uart| replace:: ttyLP1
-.. |bluetooth-uart| replace:: UART3
+.. |bluetooth-uart| replace:: UART1
 .. |expansion-connector| replace:: X56
 .. |netboot-script| replace:: net_boot_fit.scr.uimg
 .. |can0-interface| replace:: fcan1
@@ -40,7 +40,7 @@
 .. |kernel-repo-name| replace:: linux-phytec-imx
 .. |kernel-repo-url| replace:: https://github.com/phytec/linux-phytec-imx
 .. |kernel-socname| replace:: imx95
-.. |kernel-tag| replace:: v6.12.34-2.1.0-phy9
+.. |kernel-tag| replace:: v6.18.20-2.0.0-phy7
 .. |emmcdev| replace:: mmcblk0
 .. |led-names| replace:: red:status, green:status and blue:status
 .. |led-example| replace:: red:status
@@ -59,11 +59,11 @@
 
 .. IMX95 specific
 .. |u-boot-socname-config| replace:: IMX95_PHYFLEX_LIBRA_RDK
-.. |u-boot-tag| replace:: v2025.04_2.1.0-phy8
+.. |u-boot-tag| replace:: v2026.04_2.0.0-phy4
 
 .. RAUC
-.. |rauc-manual| replace:: L-1006e.A6 RAUC Update & Device Management Manual
-.. _rauc-manual: https://www.phytec.de/cdocuments/?doc=F4DiM
+.. |rauc-manual| replace:: RAUC Update & Device Management Manual (wrynose)
+.. _rauc-manual: https://phytec.github.io/doc-bsp-yocto/rauc/wrynose.html
 
 .. Devicetree
 .. |dt-carrierboard| replace:: imx95-phyflex-libra-rdk
@@ -71,58 +71,64 @@
 .. |dtbo-peb-av-10| replace:: imx95-phyflex-libra-rdk-peb-av-10-ph128800t006-zhc01.dtbo
 
 .. IMX95 specific
-.. |dt-somnetwork| replace:: :linux-phytec-imx:`tree/v6.12.34-2.1.0-phy9/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi#L90`
+.. |dt-somnetwork| replace:: :linux-phytec-imx:`tree/v6.18.20-2.0.0-phy7/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi#L123`
 
 .. Yocto
-.. |yocto-bootenv-link| replace:: :yocto-bootenv:`walnascar`
+.. |yocto-bootenv-link| replace:: :yocto-bootenv:`wrynose`
 .. |yocto-bsp-name| replace:: BSP-Yocto-IMX95
 .. _yocto-bsp-name: `dl-server`_
-.. |yocto-codename| replace:: Walnascar
+.. |yocto-codename| replace:: Wrynose
 .. |yocto-distro| replace:: ampliphy-vendor
 .. |yocto-imagename| replace:: phytec-qt6demo-image
 .. |yocto-imageext| replace:: rootfs.wic.xz
 .. |yocto-machinename| replace:: imx95-phyflex-libra-rdk-2
-.. |yocto-manifestname| replace:: BSP-Yocto-NXP-i.MX95-ALPHA2
+.. |yocto-manifestname| replace:: BSP-Yocto-NXP-i.MX95-PD26.1.0
 .. |yocto-manifestname-master| replace:: BSP-Yocto-Ampliphy-i.MX95-master
 .. |yocto-manifestname-y| replace:: BSP-Yocto-NXP-i.MX95-PD26.1.y
-.. |yocto-ref-manual| replace:: :ref:`Yocto Reference Manual (walnascar) <yocto-man-walnascar>`
-.. |yocto-ref-manual-kernel-and-bootloader-conf| replace:: :ref:`Yocto Reference Manual <yocto-man-walnascar-kernel-and-bootloader-conf>`
-.. |yocto-sdk-rev| replace::  5.2.4
+.. |yocto-ref-manual| replace:: :ref:`Yocto Reference Manual (wrynose) <yocto-man-wrynose>`
+.. |yocto-ref-manual-kernel-and-bootloader-conf| replace:: :ref:`Yocto Reference Manual <yocto-man-wrynose-kernel-and-bootloader-conf>`
+.. |yocto-sdk-rev| replace::  6.0
 .. |yocto-sdk-a-core| replace:: cortexa55-crypto
 
 .. Ref Substitutions
-.. |ref-bootswitch| replace:: :ref:`bootmode switch (S1) <imx95-libra-alpha2-bootswitch>`
-.. |ref-bsp-images| replace:: :ref:`BSP Images <imx95-libra-alpha2-images>`
-.. |ref-debugusbconnector| replace:: :ref:`(X14) <imx95-libra-alpha2-components>`
-.. |ref-dt| replace:: :ref:`device tree <imx95-libra-alpha2-device-tree>`
-.. |ref-supported-hardware| replace:: :ref:`Supported Hardware <imx95-libra-alpha2-supported-hardware>`
-.. |ref-getting-started| replace:: :ref:`Getting Started <imx95-libra-alpha2-getting-started>`
-.. |ref-network| replace:: :ref:`Network Environment Customization <imx95-libra-alpha2-network>`
-.. |ref-setup-network-host| replace:: :ref:`Setup Network Host <imx95-libra-alpha2-development>`
-.. |ref-usb-otg| replace:: :ref:`X18 (upper connector) <imx95-libra-alpha2-components>`
-.. |ref-build-uboot| replace:: :ref:`Build U-Boot <imx95-libra-alpha2-development-build-uboot>`
-.. |ref-format-sd| replace:: :ref:`Resizing ext4 Root Filesystem  <imx95-libra-alpha2-format-sd>`
+.. |ref-bootswitch| replace:: :ref:`bootmode switch (S1) <imx95-libra-head-bootswitch>`
+.. |ref-bsp-images| replace:: :ref:`BSP Images <imx95-libra-head-images>`
+.. |ref-debugusbconnector| replace:: :ref:`(X14) <imx95-libra-head-components>`
+.. |ref-dt| replace:: :ref:`device tree <imx95-libra-head-device-tree>`
+.. |ref-supported-hardware| replace:: :ref:`Supported Hardware <imx95-libra-head-supported-hardware>`
+.. |ref-getting-started| replace:: :ref:`Getting Started <imx95-libra-head-getting-started>`
+.. |ref-network| replace:: :ref:`Network Environment Customization <imx95-libra-head-network>`
+.. |ref-setup-network-host| replace:: :ref:`Setup Network Host <imx95-libra-head-development>`
+.. |ref-usb-otg| replace:: :ref:`X18 (upper connector) <imx95-libra-head-components>`
+.. |ref-build-uboot| replace:: :ref:`Build U-Boot <imx95-libra-head-development-build-uboot>`
+.. |ref-format-sd| replace:: :ref:`Resizing ext4 Root Filesystem  <imx95-libra-head-format-sd>`
 
 .. IMX95 specific
 .. |gpu-model| replace:: MALI G310
 .. |sbc-network| replace::
    The device tree set up for the ethernet where the PHY is populated on the |sbc|
    can be found here:
-   :linux-phytec-imx:`tree/v6.12.34-2.1.0-phy9/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts#L196`.
+   :linux-phytec-imx:`tree/v6.18.20-2.0.0-phy7/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts#L196`.
 
-.. |ref-serial| replace:: :ref:`X27 <imx95-libra-alpha2-components>`
-.. |ref-S5| replace:: :ref:`S5 <imx95-libra-alpha2-components>`
+.. |ref-serial| replace:: :ref:`X27 <imx95-libra-head-components>`
+.. |ref-S5| replace:: :ref:`S5 <imx95-libra-head-components>`
 .. |ubootexternalenv| replace:: U-boot External Environment subsection of the
-   :ref:`device tree overlay section <imx95-libra-alpha2-ubootexternalenv>`
+   :ref:`device tree overlay section <imx95-libra-head-ubootexternalenv>`
 
 .. |jtag-target-interface| replace:: S
 .. |jtag-soc-doc-link| replace:: https://kb.segger.com/NXP_i.MX_95
 
-.. _imx95-libra-alpha2-bsp-manual:
+.. Powerkey specific
+.. |powerkey-driver| replace:: scmi_bbm
+.. |systemd-logind-conf-path-powerkey| replace:: ``/usr/lib/systemd/logind.conf.d/00-systemd-conf-imx.conf``
+.. |powerkey-input-dev| replace:: arm-scmi.0.auto
+.. |powerkey-keycode-property| replace:: linux,keycode
 
-====================
-|yocto-manifestname|
-====================
+.. _imx95-libra-head-bsp-manual:
+
+======================
+|yocto-manifestname-y|
+======================
 
 .. sectnum::
 
@@ -136,12 +142,12 @@ The table below shows the Compatible BSPs for this manual:
 Compatible BSPs      BSP Release Type Yocto Version    BSP Release Date BSP Status
 
 ==================== ================ ================ ================ ==========
-|yocto-manifestname| Alpha            |yocto-codename| 2026/03/06       Released
+|yocto-manifestname| Major            |yocto-codename| 2026-10-01       Released
 ==================== ================ ================ ================ ==========
 
 .. include:: /bsp/intro.rsti
 
-.. _imx95-libra-alpha2-supported-hardware:
+.. _imx95-libra-head-supported-hardware:
 
 Supported Hardware
 ------------------
@@ -156,14 +162,14 @@ the **Article Number** of your hardware, you can leave the **Machine
 Name** drop-down menu empty and only choose your **Article Number**. Now it
 should show you the necessary **Machine Name** for your specific hardware
 
-.. _imx95-libra-alpha2-components:
+.. _imx95-libra-head-components:
 .. include:: components.rsti
 
 .. +---------------------------------------------------------------------------+
 .. Getting Started
 .. +---------------------------------------------------------------------------+
 
-.. _imx95-libra-alpha2-getting-started:
+.. _imx95-libra-head-getting-started:
 .. include:: /bsp/getting-started.rsti
 
 First Start-up
@@ -172,8 +178,23 @@ First Start-up
 *  To boot from an SD card, the |ref-bootswitch| needs to be set to the
    following position:
 
-   .. image:: /bsp/images/dipswitch-tristate-4-mmpm.svg
-      :scale: 400%
+   .. list-table::
+      :header-rows: 1
+      :stub-columns: 1
+
+      *  -  PCB Revision
+
+         -  1618.2
+
+         -  1618.3 and later
+
+      *  -  SD card
+
+         -  .. image:: /bsp/images/dipswitch-tristate-4-mmpm.svg
+               :scale: 300%
+
+         -  .. image:: /bsp/images/dipswitch-tristate-4-ppmp.svg
+               :scale: 300%
 
 *  Insert the SD card
 *  Connect the target and the host with **USB-C** on |ref-debugusbconnector|
@@ -199,7 +220,7 @@ First Start-up
 .. include:: /bsp/building-bsp.rsti
    :start-after: .. nxp-eula-marker
 
-.. _imx95-libra-alpha2-images:
+.. _imx95-libra-head-images:
 
 *  **u-boot.bin**: Binary compiled U-boot bootloader (U-Boot). Not the final
    Bootloader image!
@@ -225,6 +246,7 @@ First Start-up
    imx95-phyflex-libra-rdk\*.dtbo**: Kernel device tree overlay files
 *  **phytec-qt6demo-image\*.tar.gz**: Root file system
 *  **phytec-qt6demo-image\*.rootfs.wic.xz**: compressed SD card image
+*  **\*.scr.uimg**: compiled bootscripts
 
 .. +---------------------------------------------------------------------------+
 .. INSTALLING THE OS
@@ -239,7 +261,7 @@ Bootmode Switch (S1)
 The |sbc| features a boot switch with four individually switchable ports to
 select the |som| default bootsource.
 
-.. _imx95-libra-alpha2-bootswitch:
+.. _imx95-libra-head-bootswitch:
 .. include:: bootmode-switch.rsti
 
 .. include:: /bsp/imx-common/installing-os.rsti
@@ -249,11 +271,14 @@ select the |som| default bootsource.
    :start-after: .. flash-emmc-from-sdcard-marker
    :end-before: .. flash-spi-nor-flash-marker
 
+.. include:: /bsp/imx-common/installing-os.rsti
+   :start-after: .. rauc-marker
+
 .. +---------------------------------------------------------------------------+
 .. DEVELOPMENT
 .. +---------------------------------------------------------------------------+
 
-.. _imx95-libra-alpha2-development:
+.. _imx95-libra-head-development:
 
 Development
 ===========
@@ -277,7 +302,7 @@ You can build the SDK yourself with Yocto:
 .. include:: /bsp/imx-common/development/standalone_build_preface.rsti
    :start-after: .. install-sdk-marker
 
-.. _imx95-libra-alpha2-development-build-uboot:
+.. _imx95-libra-head-development-build-uboot:
 .. include:: development/standalone_build_u-boot_imxmkimage.rsti
 .. include:: /bsp/imx-common/development/standalone_build_kernel_fit.rsti
 .. include:: /bsp/imx-common/development/uuu.rsti
@@ -289,7 +314,7 @@ You can build the SDK yourself with Yocto:
 
 .. include:: /bsp/development/development_manifests.rsti
 
-.. _imx95-libra-alpha2-format-sd:
+.. _imx95-libra-head-format-sd:
 
 .. include:: /bsp/imx-common/development/format_sd-card.rsti
 
@@ -333,36 +358,40 @@ only the script method is supported.
 .. DEVICE TREE
 .. +---------------------------------------------------------------------------+
 
-.. _imx95-libra-alpha2-device-tree:
+.. _imx95-libra-head-device-tree:
 .. include:: /bsp/device-tree.rsti
 
 .. code-block::
-   :substitutions:
 
+   imx95-phyflex-fpsc-g-som-temperature.dtbo
    imx95-phyflex-libra-rdk-bluetooth-88w8987.dtbo
    imx95-phyflex-libra-rdk-lvds-ph128800t006-zhc01.dtbo
    imx95-phyflex-libra-rdk-neoisp.dtbo
+   imx95-phyflex-libra-rdk-peb-av-10.dtbo
+   imx95-phyflex-libra-rdk-peb-av-10-ph128800t006-zhc01.dtbo
+   imx95-phyflex-libra-rdk-sfp.dtbo
    imx95-phyflex-libra-rdk-vm016-csi1.dtbo
-   imx95-phyflex-libra-rdk-vm016-fpdlink-port0-csi1.dtbo
-   imx95-phyflex-libra-rdk-vm016-fpdlink-port1-csi1.dtbo
    imx95-phyflex-libra-rdk-vm016-csi2.dtbo
+   imx95-phyflex-libra-rdk-vm016-fpdlink-port0-csi1.dtbo
    imx95-phyflex-libra-rdk-vm016-fpdlink-port0-csi2.dtbo
+   imx95-phyflex-libra-rdk-vm016-fpdlink-port1-csi1.dtbo
    imx95-phyflex-libra-rdk-vm016-fpdlink-port1-csi2.dtbo
    imx95-phyflex-libra-rdk-vm017-csi1.dtbo
-   imx95-phyflex-libra-rdk-vm017-fpdlink-port0-csi1.dtbo
-   imx95-phyflex-libra-rdk-vm017-fpdlink-port1-csi1.dtbo
    imx95-phyflex-libra-rdk-vm017-csi2.dtbo
+   imx95-phyflex-libra-rdk-vm017-fpdlink-port0-csi1.dtbo
    imx95-phyflex-libra-rdk-vm017-fpdlink-port0-csi2.dtbo
+   imx95-phyflex-libra-rdk-vm017-fpdlink-port1-csi1.dtbo
    imx95-phyflex-libra-rdk-vm017-fpdlink-port1-csi2.dtbo
    imx95-phyflex-libra-rdk-vm020-csi1.dtbo
-   imx95-phyflex-libra-rdk-vm020-fpdlink-port0-csi1.dtbo
-   imx95-phyflex-libra-rdk-vm020-fpdlink-port1-csi1.dtbo
    imx95-phyflex-libra-rdk-vm020-csi2.dtbo
+   imx95-phyflex-libra-rdk-vm020-fpdlink-port0-csi1.dtbo
    imx95-phyflex-libra-rdk-vm020-fpdlink-port0-csi2.dtbo
+   imx95-phyflex-libra-rdk-vm020-fpdlink-port1-csi1.dtbo
    imx95-phyflex-libra-rdk-vm020-fpdlink-port1-csi2.dtbo
-   imx95-phyflex-fpsc-g-som-temperature.dtbo
+   imx95-phyflex-libra-rdk-vm024-csi1.dtbo
+   imx95-phyflex-libra-rdk-vm024-csi2.dtbo
 
-.. _imx95-libra-alpha2-ubootexternalenv:
+.. _imx95-libra-head-ubootexternalenv:
 .. include:: /bsp/dt-overlays-ampliphy-boot.rsti
 
 .. +---------------------------------------------------------------------------+
@@ -393,30 +422,31 @@ internal pull resistors are activated or not. In this case, the internal
 resistors are enabled.
 
 The device tree representation for UART1 pinmuxing:
-:linux-phytec-imx:`tree/v6.12.34-2.1.0-phy9/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi#L264`
+:linux-phytec-imx:`tree/v6.18.20-2.0.0-phy7/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi#L299`
 
-.. _imx95-libra-alpha2-network:
+.. _imx95-libra-head-network:
 
 Ethernet
 --------
 
-|sbc|-|soc| provides three ethernet interfaces. A gigabit Ethernet is provided
+|sbc|-|soc| provides three ethernet interfaces. Gigabit Ethernet is provided
 by our module and board. Additionally there is a 10Gbit Ethernet. Currently
-only the one Gigabit Ethernet ports are supported (Ethernet1 and Ethernet2).
+only the Gigabit Ethernet ports are supported (Ethernet1 and Ethernet2).
 
 .. include:: /bsp/peripherals/network.rsti
 
 .. include:: peripherals/wireless-network.rsti
 
-.. include:: ../../peripherals/wireless-network.rsti
+.. include:: /bsp/peripherals/wireless-network.rsti
 
+.. include:: peripherals/fuse.rsti
 .. include:: /bsp/imx-common/peripherals/sd-card.rsti
 
 DT configuration for the MMC (SD card slot) interface can be found here:
-:linux-phytec-imx:`tree/v6.12.34-2.1.0-phy9/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi#L697`
+:linux-phytec-imx:`tree/v6.18.20-2.0.0-phy7/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi#L738`
 
 DT configuration for the eMMC interface can be found here:
-:linux-phytec-imx:`tree/v6.12.34-2.1.0-phy9/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi#L684`
+:linux-phytec-imx:`tree/v6.18.20-2.0.0-phy7/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi#L725`
 
 .. include:: /bsp/peripherals/emmc.rsti
 
@@ -425,10 +455,10 @@ DT configuration for the eMMC interface can be found here:
 .. include:: /bsp/imx-common/peripherals/i2c-bus.rsti
 
 General I²C bus configuration from SoM (e.g. |dt-som|.dtsi):
-:linux-phytec-imx:`tree/v6.12.34-2.1.0-phy9/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi#L146`
+:linux-phytec-imx:`tree/v6.18.20-2.0.0-phy7/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi#L179`
 
 General I²C bus configuration from carrierboard (e.g. |dt-carrierboard|.dts)
-:linux-phytec-imx:`tree/v6.12.34-2.1.0-phy9/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts#L242`
+:linux-phytec-imx:`tree/v6.18.20-2.0.0-phy7/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts#L248`
 
 .. include:: /bsp/peripherals/leds.rsti
 
@@ -445,7 +475,7 @@ documentation: https://www.kernel.org/doc/html/latest/networking/can.html
 .. include:: /bsp/peripherals/canfd.rsti
 
 Device Tree CAN configuration of |dt-carrierboard|.dts:
-:linux-phytec-imx:`blob/v6.12.34-2.1.0-phy6/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts#L208`
+:linux-phytec-imx:`tree/v6.18.20-2.0.0-phy7/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts#L213`
 
 RS232/RS485
 -----------
@@ -476,7 +506,7 @@ On the |som| SoM:
    *  Purpose: Available for user applications
 
 Device Tree Reference for SoM EEPROMs:
-:linux-phytec-imx:`tree/v6.12.34-2.1.0-phy9/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi#L181`
+:linux-phytec-imx:`tree/v6.18.20-2.0.0-phy7/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi#L215`
 
 And on the |sbc| carrier board:
 
@@ -493,32 +523,54 @@ And on the |sbc| carrier board:
    *  Purpose: Available for user applications
 
 Device Tree Reference for Carrier Board:
-:linux-phytec-imx:`tree/v6.12.34-2.1.0-phy9/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts#L339`
+:linux-phytec-imx:`tree/v6.18.20-2.0.0-phy7/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts#L357`
+
+.. include:: /bsp/imx-common/peripherals/eeprom.rsti
 
 .. include:: /bsp/peripherals/rtc.rsti
 
 DT representation for I²C RTCs:
-:linux-phytec-imx:`tree/v6.12.34-2.1.0-phy9/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi#L197`
+:linux-phytec-imx:`tree/v6.18.20-2.0.0-phy7/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi#L232`
 
 And the additions on the carrierboard:
-:linux-phytec-imx:`tree/v6.12.34-2.1.0-phy9/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts#L436`
+:linux-phytec-imx:`tree/v6.18.20-2.0.0-phy7/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts#L454`
 
-USB Host Controller
--------------------
+USB
+---
 
-The USB controller of the |soc| SoC provides a low-cost connectivity solution
-for numerous consumer portable devices by providing a mechanism for data
-transfer between USB devices with a line/bus speed of up to 4 Gbit/s (SuperSpeed
-'SS'). The USB subsystem has two independent USB controller cores. Both cores
-are capable of acting as a USB peripheral device or a USB host. Each is
-connected to a USB 3.0 PHY.
+The |kit| has two USB 2.0 type A ports (X16) that are configured as USB host
+interface and one USB-C 3.0 DRP (Dual Role Port) (X18) that can act
+as device or host. In Linux, the USB-C port will switch the role automatically
+depending on what is plugged into the port. In U-Boot, the port will be
+initialized as device or as host depending on the command that is used.
+
+DT representation for USB-A Host Ports:
+:linux-phytec-imx:`tree/v6.18.20-2.0.0-phy7/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts#L519`
+
+DT representation for USB-C DRP:
+:linux-phytec-imx:`tree/v6.18.20-2.0.0-phy7/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts#L524`
+
+USB-Host
+........
 
 .. include:: /bsp/peripherals/usb-host.rsti
 
-DT representation for USB Host:
-:linux-phytec-imx:`tree/v6.12.34-2.1.0-phy9/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts#L538`
-
 .. include:: /bsp/peripherals/usb-device.rsti
+
+.. include:: /bsp/peripherals/usb-device-uboot.rsti
+
+Audio
+-----
+
+The |sbc| supports audio playback via the TI TLV320AIC3007 audio codec on the
+PEB-AV-10 expansion board. On the AV-Connector there is a 3.5mm headset jack
+with OMTP-standard and an 8-pin header. The 8-pin header contains a mono
+speaker, headphones, and line in signals.
+
+.. include:: /bsp/peripherals/audio.rsti
+
+Device Tree Audio configuration:
+:linux-phytec-imx:`tree/v6.18.20-2.0.0-phy7/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk-peb-av-10.dtsi#L50`
 
 .. include:: /bsp/peripherals/video.rsti
 
@@ -535,85 +587,11 @@ DT representation for USB Host:
    brightness level 0.
 
 Device tree description of LVDS-1 can be found here:
-:linux-phytec-imx:`tree/v6.12.34-2.1.0-phy9/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk-lvds.dtsi#L30`
+:linux-phytec-imx:`tree/v6.18.20-2.0.0-phy7/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk-lvds.dtsi#L30`
 
 .. include:: /bsp/imx8/peripherals/pm.rsti
 
-Thermal Management
-------------------
-
-U-Boot
-......
-
-There is no Thermal Management support in the second ALPHA release for the
-i.MX95 in U-Boot.
-
-Kernel
-......
-
-The Linux kernel has integrated thermal management that is capable of monitoring
-SoC temperatures, reducing the CPU frequency, driving fans, advising other
-drivers to reduce the power consumption of devices, and – worst-case – shutting
-down the system gracefully
-(https://www.kernel.org/doc/Documentation/thermal/sysfs-api.txt).
-
-This section describes how the thermal management kernel API is used for the
-|soc| SoC platform.
-
-There are nine temperature sensors on the SoM that are readable from Linux.
-The |socfamily| has two internal temperature sensors for the SoC.
-Three internal sensors for the PMICs and four I²C temperature sensors located
-close to DRAM, eMMC, ethernet PHY and PMIC.
-
-*  The current temperatures of the system can be read in milli celsius over
-
-   .. code-block:: console
-
-      target:~$ cat /sys/class/hwmon/hwmon*/temp*_input
-
-*  You will get, for example:
-
-   .. code-block::
-
-      48590
-      48510
-      105000
-      105000
-      105000
-      43562
-      43812
-      43062
-      44875
-
-.. note::
-
-   The PMIC temperature sensors return only the last triggered threshold values and not the
-   actual temperature values. The thresholds are 110°C, 125°C, 140°C and 155°C.
-   All temperatures lower than 110°C are shown as 105°C as seen in the example.
-
-There are two trip points registered in the device tree. These may
-differ depending on the CPU variant. A distinction is made between Commercial,
-Industrial and Extended Industrial. For the ALPHA1 i.MX95 release there is only the
-Automotive/Extended Industrial temperature range available.
-
-=================== ===================
-trip point          Extended Industrial
-=================== ===================
-passive (warning)   105°C
-critical (shutdown) 125°C
-=================== ===================
-
-(see kernel sysfs folder ``/sys/class/thermal/thermal_zone0/``)
-
-The kernel thermal management uses these trip points to trigger events and
-change the cooling behavior. The following thermal policies (also named thermal
-governors) are available in the kernel: Step Wise and Power Allocator. The
-default policy used in the BSP is step_wise.
-
-.. tip::
-
-   If the value of the SoC temperature in the sysfs file temp reaches
-   *trip_point_1* (critical), the board immediately shuts down to avoid any heat damage.
+.. include:: peripherals/tm.rsti
 
 .. include:: /bsp/peripherals/pwm-fan.rsti
 
@@ -628,6 +606,8 @@ default policy used in the BSP is step_wise.
    :start-after: .. gpu-platform-specific-marker
 
 .. include:: /bsp/peripherals/watchdog.rsti
+
+.. include:: /bsp/imx-common/peripherals/power-key.rsti
 
 .. include:: /bsp/peripherals/jtag.rsti
    :end-before: .. jtag-basic-functions-marker
@@ -659,6 +639,6 @@ default policy used in the BSP is step_wise.
 .. | NXP Demos                                                                 |
 .. +---------------------------------------------------------------------------+
 
-.. include:: ../../imx-common/GoPoint/introduction.rsti
+.. include:: /bsp/imx-common/GoPoint/introduction.rsti
 
-.. include:: ../../imx-common/GoPoint/ML_Benchmark.rsti
+.. include:: /bsp/imx-common/GoPoint/ML_Benchmark.rsti

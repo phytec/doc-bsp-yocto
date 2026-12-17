@@ -14,7 +14,7 @@
 .. |link-boot-tools| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX95/BSP-Yocto-NXP-i.MX95-ALPHA1/images/ampliphy-vendor/imx95-libra-fpsc-1/imx-boot-tools/
 .. |link-bsp-images| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX95/BSP-Yocto-NXP-i.MX95-ALPHA1/images/ampliphy-vendor/imx95-libra-fpsc-1/
 .. _releasenotes: https://git.phytec.de/phy2octo/tree/releasenotes?h=imx95
-.. _`static-pdf-dl`: ../../../_static/imx95-libra-alpha1.pdf
+.. _`static-pdf-dl`: ../../../../_static/imx95-libra-alpha1.pdf
 
 .. General Substitutions
 .. |kit| replace:: **phyCORE-i.MX 95 FPSC Kit**
@@ -692,6 +692,6 @@ default policy used in the BSP is step_wise.
 .. | NXP Demos                                                                 |
 .. +---------------------------------------------------------------------------+
 
-.. include:: ../../imx-common/GoPoint/introduction.rsti
+.. include:: /bsp/imx-common/GoPoint/introduction.rsti
 
-.. include:: ../../imx-common/GoPoint/ML_Benchmark.rsti
+.. include:: /bsp/imx-common/GoPoint/ML_Benchmark.rsti

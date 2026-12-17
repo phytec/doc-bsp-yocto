@@ -1,4 +1,4 @@
-.. include:: ../../peripherals/fuse.rsti
+.. include:: /bsp/peripherals/fuse.rsti
 
 To find out the bank and word index for a fuse for burning in U-Boot, use the
 following formulae

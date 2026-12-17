@@ -368,7 +368,7 @@ latex_documents = [
         False,
     ),
     (
-        'bsp/imx9/imx95-libra/head',
+        'bsp/imx9/imx95/imx95-libra/head',
         'imx95-libra-head.tex',
         'phyCORE-i.MX 95 FPSC BSP Manual DRAFT',
         'PHYTEC Messtechnik GmbH',
@@ -376,7 +376,7 @@ latex_documents = [
         False,
     ),
     (
-        'bsp/imx9/imx95-libra/pd26.1.0_nxp',
+        'bsp/imx9/imx95/imx95-libra/pd26.1.0_nxp',
         'imx95-libra-pd26.1.0_nxp.tex',
         'phyFLEX-i.MX 95 FPSC BSP Manual PD26.1.0 NXP',
         'PHYTEC Messtechnik GmbH',
@@ -384,7 +384,7 @@ latex_documents = [
         False,
     ),
     (
-        'bsp/imx9/imx95-libra/alpha2',
+        'bsp/imx9/imx95/imx95-libra/alpha2',
         'imx95-libra-alpha2.tex',
         'phyFLEX-i.MX 95 FPSC BSP Manual ALPHA2',
         'PHYTEC Messtechnik GmbH',
@@ -392,7 +392,7 @@ latex_documents = [
         False,
     ),
     (
-        'bsp/imx9/imx95-libra/quickstart-alpha1',
+        'bsp/imx9/imx95/imx95-libra/quickstart-alpha1',
         'imx95-libra-quickstart-alpha1.tex',
         'phyCORE-i.MX 95 FPSC Quickstart Guide ALPHA1',
         'PHYTEC Messtechnik GmbH',
@@ -400,7 +400,7 @@ latex_documents = [
         False,
     ),
     (
-        'bsp/imx9/imx95-libra/alpha1',
+        'bsp/imx9/imx95/imx95-libra/alpha1',
         'imx95-libra-alpha1.tex',
         'phyCORE-i.MX 95 FPSC BSP Manual ALPHA1',
         'PHYTEC Messtechnik GmbH',
