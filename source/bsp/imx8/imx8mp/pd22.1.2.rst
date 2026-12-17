@@ -1951,17 +1951,16 @@ Write the bootloader to the e.MMC boot partitions:
 .. code-block:: console
    :substitutions:
 
-   target:~$ dd if=/tmp/<bootloader> of=/dev/|emmcdev|boot0
-   target:~$ dd if=/tmp/<bootloader> of=/dev/|emmcdev|boot1
+   target:~$ dd if=/tmp/<bootloader> of=/dev/|emmcdev|boot0 bs=1k seek=|bootloader-offset-boot-part|
+   target:~$ dd if=/tmp/<bootloader> of=/dev/|emmcdev|boot1 bs=1k seek=|bootloader-offset-boot-part|
 
 The following table is for the offset of the |soc| SoC:
 
-===== ======================= =========== ==============
-SoC   Offset User Area        Offset Boot eMMC Device
-                              Partition
-===== ======================= =========== ==============
-|soc| |bootloader-offset| kiB 0 kiB       /dev/|emmcdev|
-===== ======================= =========== ==============
+===== ======================= ================================= ============
+SoC   Offset User Area        Offset Boot Partition             eMMC Device
+===== ======================= ================================= ============
+|soc| |bootloader-offset| kiB |bootloader-offset-boot-part| kiB /dev/|emmcdev|
+===== ======================= ================================= ============
 
 After that set the boot partition from user space using the mmc tool:
 

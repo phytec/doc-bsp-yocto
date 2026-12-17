@@ -47,6 +47,7 @@
 .. |u-boot-a72-defconfig| replace:: phycore_am68x_a72_defconfig
 .. |u-boot-r5-defconfig| replace:: phycore_am68x_r5_defconfig
 .. |bootloader-offset| replace:: 32
+.. |bootloader-offset-boot-part| replace:: 0
 .. |u-boot-mmc-flash-offset| replace:: 0x40
 .. |u-boot-emmc-devno| replace:: 0
 .. |u-boot-recipe-path| replace:: meta-phytec/recipes-bsp/u-boot/u-boot-phytec-ti_*.bb
