@@ -61,6 +61,7 @@
 
 .. Devicetree
 .. |dt-carrierboard| replace:: imx95-libra-rdk-fpsc
+.. |dt-vendor-dir| replace:: ``arch/arm64/boot/dts/freescale/``
 .. |dt-som| replace:: imx95-phycore-fpsc
 
 .. IMX95 specific

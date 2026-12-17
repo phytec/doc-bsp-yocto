@@ -65,6 +65,7 @@
 
 .. Devicetree
 .. |dt-carrierboard| replace:: k3-am62l3-phyflex-libra-rdk
+.. |dt-vendor-dir| replace:: ``arch/arm64/boot/dts/ti/``
 .. |dt-som| replace:: k3-am62l-phyflex-fpsc-g-som
 
 .. AM62L specific

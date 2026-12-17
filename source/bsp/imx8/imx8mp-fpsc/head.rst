@@ -67,6 +67,7 @@
 
 .. Devicetree
 .. |dt-carrierboard| replace:: imx8mp-phyflex-libra-rdk
+.. |dt-vendor-dir| replace:: ``arch/arm64/boot/dts/freescale/``
 .. |dt-som| replace:: imx8mp-phyflex-fpsc-g-som
 
 .. IMX8(MP) specific

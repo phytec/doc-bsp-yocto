@@ -69,6 +69,7 @@
 
 .. Devicetree
 .. |dt-carrierboard| replace:: imx93-phyflex-libra-rdk
+.. |dt-vendor-dir| replace:: ``arch/arm64/boot/dts/freescale/``
 .. |dt-som| replace:: imx93-phyflex-fpsc-g-som
 
 .. IMX93 specific

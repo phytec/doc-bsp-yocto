@@ -68,6 +68,7 @@
 
 .. Devicetree
 .. |dt-carrierboard| replace:: imx8mm-phyboard-polis-rdk
+.. |dt-vendor-dir| replace:: ``arch/arm64/boot/dts/freescale/``
 .. |dt-som| replace:: imx8mm-phycore-som
 .. |dtbo-rpmsg| replace:: imx8mm-phycore-rpmsg.dtbo
 

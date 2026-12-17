@@ -57,6 +57,7 @@
 
 .. Devicetree
 .. |dt-carrierboard| replace:: imx93-phyboard-segin
+.. |dt-vendor-dir| replace:: ``arch/arm64/boot/dts/freescale/``
 .. |dt-som| replace:: imx93-phycore-som
 .. |dtbo-rpmsg| replace:: ``imx93-phycore-rpmsg.dtbo``
 

@@ -80,6 +80,8 @@
 .. |dt-carrierboard| replace::
 .. name of the devicetree file represnting the som without the file ending
 .. |dt-som| replace::
+.. code-formatted path to the vendor devicetree directory, e.g. arch/arm64/boot/dts/freescale/
+.. |dt-vendor-dir| replace::
 .. link to the devicetree file and line containing the SOM's ethernet node
 .. |dt-somnetwork| replace::
 

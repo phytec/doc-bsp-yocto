@@ -65,6 +65,7 @@
 
 .. Devicetree
 .. |dt-carrierboard| replace:: k3-am68-phyboard-izar
+.. |dt-vendor-dir| replace:: ``arch/arm64/boot/dts/ti/``
 .. |dt-som| replace:: k3-am68-phycore-som
 
 .. AM68x specific

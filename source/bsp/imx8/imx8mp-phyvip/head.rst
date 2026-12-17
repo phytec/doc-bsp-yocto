@@ -64,6 +64,7 @@
 
 .. Devicetree
 .. |dt-carrierboard| replace:: imx8mp-phyflex-phyvip
+.. |dt-vendor-dir| replace:: ``arch/arm64/boot/dts/freescale/``
 .. |dt-expansionboard| replace:: imx8mp-phyflex-phyvip-peb-b-006
 .. |dt-som| replace:: imx8mp-phyflex-fpsc-g-som
 
