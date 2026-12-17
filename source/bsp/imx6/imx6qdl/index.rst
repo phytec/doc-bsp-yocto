@@ -5,3 +5,4 @@ phyCORE-i.MX 6
    :maxdepth: 1
 
    head
+   pd26.1.0
