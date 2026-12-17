@@ -278,7 +278,7 @@ You can build the SDK yourself with Yocto:
    :start-after: .. install-sdk-marker
 
 .. _imx95-libra-alpha2-development-build-uboot:
-.. include:: development/standalone_build_u-boot_imxmkimage.rsti
+.. include:: ../development/standalone_build_u-boot_imxmkimage.rsti
 .. include:: /bsp/imx-common/development/standalone_build_kernel_fit.rsti
 .. include:: /bsp/imx-common/development/uuu.rsti
    :end-before: .. uuu-flash-spinor-marker
@@ -622,7 +622,7 @@ default policy used in the BSP is step_wise.
 .. include:: /bsp/peripherals/gpu.rsti
    :end-before: .. gpu-platform-specific-marker
 
-.. include:: peripherals/gpu.rsti
+.. include:: ../peripherals/gpu.rsti
 
 .. include:: /bsp/peripherals/gpu.rsti
    :start-after: .. gpu-platform-specific-marker

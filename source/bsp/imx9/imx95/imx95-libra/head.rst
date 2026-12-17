@@ -303,7 +303,7 @@ You can build the SDK yourself with Yocto:
    :start-after: .. install-sdk-marker
 
 .. _imx95-libra-head-development-build-uboot:
-.. include:: development/standalone_build_u-boot_imxmkimage.rsti
+.. include:: ../development/standalone_build_u-boot_imxmkimage.rsti
 .. include:: /bsp/imx-common/development/standalone_build_kernel_fit.rsti
 .. include:: /bsp/imx-common/development/uuu.rsti
    :end-before: .. uuu-flash-spinor-marker
@@ -439,7 +439,7 @@ only the Gigabit Ethernet ports are supported (Ethernet1 and Ethernet2).
 
 .. include:: /bsp/peripherals/wireless-network.rsti
 
-.. include:: peripherals/fuse.rsti
+.. include:: ../peripherals/fuse.rsti
 .. include:: /bsp/imx-common/peripherals/sd-card.rsti
 
 DT configuration for the MMC (SD card slot) interface can be found here:
@@ -591,7 +591,7 @@ Device tree description of LVDS-1 can be found here:
 
 .. include:: /bsp/imx8/peripherals/pm.rsti
 
-.. include:: peripherals/tm.rsti
+.. include:: ../peripherals/tm.rsti
 
 .. include:: /bsp/peripherals/pwm-fan.rsti
 
@@ -600,7 +600,7 @@ Device tree description of LVDS-1 can be found here:
 .. include:: /bsp/peripherals/gpu.rsti
    :end-before: .. gpu-platform-specific-marker
 
-.. include:: peripherals/gpu.rsti
+.. include:: ../peripherals/gpu.rsti
 
 .. include:: /bsp/peripherals/gpu.rsti
    :start-after: .. gpu-platform-specific-marker
