@@ -7,12 +7,16 @@ some sections of this manual require executing commands on a personal computer
 (host). Any and all of these commands are assumed to be executed on a Linux
 Operating System.
 
+.. intro-prompt-note-marker
+
 .. note::
 
    This document contains code examples that describe the communication with the
    board over the serial shell. The code examples lines begin with ``host:~$``,
    ``target:~$`` or ``u-boot=>``. This describes where the commands are to be
    executed. Only after these keywords must the actual command be copied.
+
+.. intro-phytec-documentation-marker
 
 PHYTEC Documentation
 ====================

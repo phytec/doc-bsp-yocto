@@ -5,6 +5,8 @@ called, type for playback devices:
 
    target:~$ aplay -L
 
+.. audio_recording_devices_start_label
+
 Or type for recording devices:
 
 .. code-block:: console

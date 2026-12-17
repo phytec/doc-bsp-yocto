@@ -10,12 +10,16 @@ one RTC, there might be more than one RTC device file.
 
       target:~$ cat /sys/class/rtc/rtc*/name
 
+   .. rtc_name_example_start_label
+
 *  You will get, for example:
 
    .. code-block::
 
       rtc-rv3028 0-0052
       snvs_rtc 30370000.snvs:snvs-rtc-lp
+
+.. rtc_name_example_end_label
 
 .. tip::
 

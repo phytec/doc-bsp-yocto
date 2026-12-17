@@ -45,6 +45,8 @@ To write 32 bytes to offset 0x100 to EEPROM from memory (loadaddr) execute:
 
    u-boot=> i2c write $loadaddr <addr> 0x100 0x20
 
+.. eeprom-linux-marker
+
 EEPROM reading and writing in Linux
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -71,6 +73,8 @@ To fill the EEPROM with zeros leaving out the EEPROM data use:
 .. code-block:: console
 
    target:~$ dd if=/dev/zero of=<eeprom-sysfs-path> seek=1 bs=256
+
+.. eeprom-som-detection-marker
 
 EEPROM SoM Detection
 ....................
