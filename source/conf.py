@@ -128,7 +128,7 @@ latex_elements = {
 
 latex_documents = [
     (
-        'bsp/imx8/imx8mp-pollux/head',
+        'bsp/imx8/imx8mp/imx8mp-pollux/head',
         'imx8mp-head.tex',
         'phyCORE-i.MX 8M Plus BSP Manual DRAFT',
         'PHYTEC Messtechnik GmbH',
@@ -136,7 +136,7 @@ latex_documents = [
         False,
     ),
     (
-        'bsp/imx8/imx8mp-pollux/mainline-head',
+        'bsp/imx8/imx8mp/imx8mp-pollux/mainline-head',
         'imx8mp-mainline-head.tex',
         'phyCORE-i.MX 8M Plus BSP Manual DRAFT',
         'PHYTEC Messtechnik GmbH',
@@ -144,7 +144,7 @@ latex_documents = [
         False,
     ),
     (
-        'bsp/imx8/imx8mp-pollux/pd26.1.0_nxp',
+        'bsp/imx8/imx8mp/imx8mp-pollux/pd26.1.0_nxp',
         'imx8mp-pd26.1.0_nxp.tex',
         'phyCORE-i.MX 8M Plus BSP Manual PD26.1.0 NXP',
         'PHYTEC Messtechnik GmbH',
@@ -152,7 +152,7 @@ latex_documents = [
         False,
     ),
     (
-        'bsp/imx8/imx8mp-pollux/pd24.1.1_nxp',
+        'bsp/imx8/imx8mp/imx8mp-pollux/pd24.1.1_nxp',
         'imx8mp-pd24.1.1_nxp.tex',
         'phyCORE-i.MX 8M Plus BSP Manual PD24.1.1 NXP',
         'PHYTEC Messtechnik GmbH',
@@ -160,7 +160,7 @@ latex_documents = [
         False,
     ),
     (
-        'bsp/imx8/imx8mp-pollux/pd24.1.0_nxp',
+        'bsp/imx8/imx8mp/imx8mp-pollux/pd24.1.0_nxp',
         'imx8mp-pd24.1.0_nxp.tex',
         'phyCORE-i.MX 8M Plus BSP Manual PD24.1.0 NXP',
         'PHYTEC Messtechnik GmbH',
@@ -168,7 +168,7 @@ latex_documents = [
         False,
     ),
     (
-        'bsp/imx8/imx8mp-pollux/pd24.1.2',
+        'bsp/imx8/imx8mp/imx8mp-pollux/pd24.1.2',
         'imx8mp-pd24.1.2.tex',
         'phyCORE-i.MX 8M Plus BSP Manual PD24.1.2',
         'PHYTEC Messtechnik GmbH',
@@ -176,7 +176,7 @@ latex_documents = [
         False,
     ),
     (
-        'bsp/imx8/imx8mp-pollux/pd24.1.1',
+        'bsp/imx8/imx8mp/imx8mp-pollux/pd24.1.1',
         'imx8mp-pd24.1.1.tex',
         'phyCORE-i.MX 8M Plus BSP Manual PD24.1.1',
         'PHYTEC Messtechnik GmbH',
@@ -184,7 +184,7 @@ latex_documents = [
         False,
     ),
     (
-        'bsp/imx8/imx8mp-pollux/pd23.1.0',
+        'bsp/imx8/imx8mp/imx8mp-pollux/pd23.1.0',
         'imx8mp-pd23.1.0.tex',
         'phyCORE-i.MX 8M Plus BSP Manual PD23.1.0',
         'PHYTEC Messtechnik GmbH',
@@ -192,7 +192,7 @@ latex_documents = [
         False,
     ),
     (
-        'bsp/imx8/imx8mp-pollux/pd22.1.2',
+        'bsp/imx8/imx8mp/imx8mp-pollux/pd22.1.2',
         'imx8mp-pd22.1.2.tex',
         'phyCORE-i.MX 8M Plus BSP Manual PD22.1.2',
         'PHYTEC Messtechnik GmbH',
@@ -200,7 +200,7 @@ latex_documents = [
         False,
     ),
     (
-        'bsp/imx8/imx8mp-pollux/pd22.1.1',
+        'bsp/imx8/imx8mp/imx8mp-pollux/pd22.1.1',
         'imx8mp-pd22.1.1.tex',
         'phyCORE-i.MX 8M Plus BSP Manual PD22.1.1',
         'PHYTEC Messtechnik GmbH',
@@ -208,7 +208,7 @@ latex_documents = [
         False,
     ),
     (
-        'bsp/imx8/imx8mp-libra/head',
+        'bsp/imx8/imx8mp/imx8mp-libra/head',
         'imx8mp-libra-head.tex',
         'phyFLEX-i.MX 8M Plus FPSC BSP Manual DRAFT',
         'PHYTEC Messtechnik GmbH',
@@ -216,7 +216,7 @@ latex_documents = [
         False,
     ),
     (
-        'bsp/imx8/imx8mp-libra/pd26.1.0_nxp',
+        'bsp/imx8/imx8mp/imx8mp-libra/pd26.1.0_nxp',
         'imx8mp-libra-pd26.1.0_nxp.tex',
         'phyFLEX-i.MX 8M Plus FPSC BSP Manual',
         'PHYTEC Messtechnik GmbH',
@@ -224,7 +224,7 @@ latex_documents = [
         False,
     ),
     (
-        'bsp/imx8/imx8mp-libra/alpha1',
+        'bsp/imx8/imx8mp/imx8mp-libra/alpha1',
         'imx8mp-libra-alpha1.tex',
         'phyCORE-i.MX 8M Plus FPSC ALPHA1 Manual',
         'PHYTEC Messtechnik GmbH',
@@ -232,7 +232,7 @@ latex_documents = [
         False,
     ),
     (
-        'bsp/imx8/imx8mp-libra/quickstart-alpha1',
+        'bsp/imx8/imx8mp/imx8mp-libra/quickstart-alpha1',
         'imx8mp-libra-quickstart-alpha1.tex',
         'phyCORE-i.MX 8M Plus FPSC Quickstart Guide ALPHA1',
         'PHYTEC Messtechnik GmbH',
@@ -240,7 +240,7 @@ latex_documents = [
         False,
     ),
     (
-        'bsp/imx8/imx8mp-phyvip/head',
+        'bsp/imx8/imx8mp/imx8mp-phyvip/head',
         'imx8mp-phyvip-head.tex',
         'phyVIP-i.MX 8M Plus BSP Manual DRAFT',
         'PHYTEC Messtechnik GmbH',

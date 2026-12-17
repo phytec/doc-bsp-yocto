@@ -14,7 +14,7 @@
 .. |link-boot-tools| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX8MP/BSP-Yocto-NXP-i.MX8MP-PD26.1.0/images/ampliphy-vendor/phyboard-pollux-imx8mp-3/imx-boot-tools/
 .. |link-bsp-images| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX8MP/BSP-Yocto-NXP-i.MX8MP-PD26.1.0/images/ampliphy-vendor/phyboard-pollux-imx8mp-3/
 .. _releasenotes: https://git.phytec.de/phy2octo/tree/releasenotes?h=imx8mp
-.. _`static-pdf-dl`: ../../../_static/imx8mp-head.pdf
+.. _`static-pdf-dl`: ../../../../_static/imx8mp-head.pdf
 
 .. General Substitutions
 .. |kit| replace:: **phyCORE-i.MX8M Plus Kit**
@@ -149,7 +149,7 @@ Compatible BSPs      BSP Release Type Yocto Version    BSP Release Date BSP Stat
 |yocto-manifestname| Major            |yocto-codename| 2026/06/08       Released
 ==================== ================ ================ ================ ==============
 
-.. include:: ../../intro.rsti
+.. include:: /bsp/intro.rsti
 
 .. _imx8mp-head-supported-hardware:
 
@@ -262,7 +262,7 @@ select the |som| default bootsource.
 Development
 ===========
 
-.. include:: ../../imx-common/development/standalone_build_preface.rsti
+.. include:: /bsp/imx-common/development/standalone_build_preface.rsti
 
 .. warning::
    Using the SDK on older host distributions (e.g., Ubuntu 20.04 LTS) with Scarthgap NXP-based BSPs
@@ -279,10 +279,10 @@ Development
    without requiring any modifications.
 
 .. _imx8mp-head-development-build-uboot:
-.. include:: ../../imx-common/development/standalone_build_u-boot_binman.rsti
+.. include:: /bsp/imx-common/development/standalone_build_u-boot_binman.rsti
 .. include:: development/uboot-standalone-fixed-ram-config.rsti
 .. include:: /bsp/imx-common/development/standalone_build_kernel_fit.rsti
-.. include:: ../../imx-common/development/uuu.rsti
+.. include:: /bsp/imx-common/development/uuu.rsti
 
 .. include:: /bsp/development/host_network_setup.rsti
 .. include:: /bsp/imx-common/development/netboot_fit.rsti
@@ -484,7 +484,7 @@ DT configuration for the eMMC interface can be found here:
 
 .. include:: peripherals/emmc.rsti
 
-.. include:: ../peripherals/spi-master.rsti
+.. include:: /bsp/imx8/peripherals/spi-master.rsti
 
 The definition of the SPI master node in the device tree can be found here:
 
@@ -519,13 +519,13 @@ Overwriting reserved spaces will result in boot issues.
 
    If you deleted reserved EEPROM spaces, please contact our support!
 
-.. include:: ../peripherals/eeprom.rsti
+.. include:: /bsp/imx8/peripherals/eeprom.rsti
 
 DT representation, e.g. in |som| file imx8mp-phycore-som.dtsi can be
 found in our PHYTEC git:
 :linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phycore-som.dtsi#L210`
 
-.. include:: ../../peripherals/rtc.rsti
+.. include:: /bsp/peripherals/rtc.rsti
 
 DT representation for I²C RTCs:
 :linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phycore-som.dtsi#L217`
@@ -607,23 +607,23 @@ The device tree of LVDS-0 on PEB-AV-10 can be found here:
 
 .. include:: /bsp/peripherals/gpu.rsti
 
-.. include:: ../peripherals/pm.rsti
+.. include:: /bsp/imx8/peripherals/pm.rsti
 
-.. include:: ../peripherals/tm.rsti
+.. include:: /bsp/imx8/peripherals/tm.rsti
    :end-before: .. tm-gpio-fan-marker
 
 .. include:: /bsp/peripherals/watchdog.rsti
 
 .. include:: /bsp/imx-common/peripherals/power-key.rsti
 
-.. include:: ../peripherals/npu.rsti
+.. include:: /bsp/imx8/peripherals/npu.rsti
 
-.. include:: ../peripherals/isp.rsti
+.. include:: /bsp/imx8/peripherals/isp.rsti
 
-.. include:: ../peripherals/ocotp-ctrl.rsti
+.. include:: /bsp/imx8/peripherals/ocotp-ctrl.rsti
 
 .. +---------------------------------------------------------------------------+
 .. i.MX 8M Plus M7 Core
 .. +---------------------------------------------------------------------------+
 
-.. include:: ../mcu.rsti
+.. include:: /bsp/imx8/mcu.rsti

@@ -13,7 +13,7 @@
 .. |link-partup-package| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX8MP/BSP-Yocto-Ampliphy-i.MX8MP-PD24.1.2/images/ampliphy-xwayland/phyboard-pollux-imx8mp-3/phytec-qt6demo-image-phyboard-pollux-imx8mp-3.rootfs.partup
 .. |link-boot-tools| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX8MP/BSP-Yocto-Ampliphy-i.MX8MP-PD24.1.2/images/ampliphy-xwayland/phyboard-pollux-imx8mp-3/
 .. _releasenotes: https://git.phytec.de/phy2octo/tree/releasenotes?h=imx8mp
-.. _`static-pdf-dl`: ../../../_static/imx8mp-mainline-head.pdf
+.. _`static-pdf-dl`: ../../../../_static/imx8mp-mainline-head.pdf
 
 .. General Substitutions
 .. |kit| replace:: **phyCORE-i.MX8M Plus Kit**
@@ -132,7 +132,7 @@ Compatible BSPs  BSP Release Type Yocto Version BSP Release Date  BSP Status
 ..
 ================ ================ ============= ================= ==========
 
-.. include:: ../../intro.rsti
+.. include:: /bsp/intro.rsti
 
 .. _imx8mp-mainline-head-supported-hardware:
 
@@ -158,7 +158,7 @@ should show you the necessary **Machine Name** for your specific hardware
 
 .. _imx8mp-mainline-head-getting-started:
 
-.. include:: ../../getting-started.rsti
+.. include:: /bsp/getting-started.rsti
 
 First Start-up
 --------------
@@ -998,7 +998,7 @@ DT configuration for the eMMC interface can be found here:
 
 .. include:: peripherals/emmc.rsti
 
-.. include:: ../peripherals/spi-master.rsti
+.. include:: /bsp/imx8/peripherals/spi-master.rsti
    :end-before: .. peripherals-spi-nor-flash-marker
 
 The definition of the SPI master node in the device tree can be found here:
@@ -1033,7 +1033,7 @@ Overwriting reserved spaces will result in boot issues.
 
    If you deleted reserved EEPROM spaces, please contact our support!
 
-.. include:: ../peripherals/eeprom.rsti
+.. include:: /bsp/imx8/peripherals/eeprom.rsti
 
 DT representation, e.g. in |som| file imx8mp-phycore-som.dtsi can be
 found in our PHYTEC git:
@@ -1109,7 +1109,7 @@ To set the time and date from the RTC use:
    target:~$ date
    Wed Mar  2 10:45:01 UTC 2022
 
-.. include:: ../../peripherals/rtc.rsti
+.. include:: /bsp/peripherals/rtc.rsti
    :start-after: .. rtc_parameter_start_label
 
 DT representation for I²C RTCs:
@@ -1329,7 +1329,7 @@ example, has 4 ARM Cores which can be turned on and off individually at runtime.
 
       target:~$ echo 1 > /sys/devices/system/cpu/cpu3/online
 
-.. include:: ../peripherals/tm.rsti
+.. include:: /bsp/imx8/peripherals/tm.rsti
    :end-before: .. tm-gpio-fan-marker
 
 .. include:: /bsp/peripherals/watchdog.rsti
@@ -1356,4 +1356,4 @@ file by executing this command:
 
    target:~$ systemd-analyze cat-config systemd/logind.conf
 
-.. include:: ../peripherals/ocotp-ctrl.rsti
+.. include:: /bsp/imx8/peripherals/ocotp-ctrl.rsti

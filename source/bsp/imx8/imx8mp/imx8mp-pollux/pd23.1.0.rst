@@ -13,7 +13,7 @@
 .. |link-partup-package| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX8MP/BSP-Yocto-NXP-i.MX8MP-PD23.1.0/images/ampliphy-vendor-xwayland/phyboard-pollux-imx8mp-3/phytec-qt6demo-image-phyboard-pollux-imx8mp-3.partup
 .. |link-boot-tools| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX8MP/BSP-Yocto-NXP-i.MX8MP-PD23.1.0/images/ampliphy-vendor-xwayland/phyboard-pollux-imx8mp-3/imx-boot-tools/
 .. _releasenotes: https://git.phytec.de/phy2octo/tree/releasenotes?h=imx8mp
-.. _`static-pdf-dl`: ../../../_static/imx8mp-pd23.1.0.pdf
+.. _`static-pdf-dl`: ../../../../_static/imx8mp-pd23.1.0.pdf
 
 .. IMX8(MP) specific
 .. _overlaycallback: https://git.phytec.de/u-boot-imx/tree/board/phytec/phycore_imx8mp/phycore-imx8mp.c?h=v2022.04_2.2.2-phy5#n149
@@ -150,7 +150,7 @@ Compatible BSPs      BSP Release Type Yocto Version    BSP Release Date BSP Stat
 |yocto-manifestname| Major            |yocto-codename| 2023/12/12       Released
 ==================== ================ ================ ================ ==========
 
-.. include:: ../../intro.rsti
+.. include:: /bsp/intro.rsti
 
 .. _imx8mp-pd23.1.0-supported-hardware:
 
@@ -1226,7 +1226,7 @@ Available overlays for |yocto-machinename|.conf are:
    imx8mp-vm017-csi2-fpdlink.dtbo
 
 .. _imx8mp-pd23.1.0-ubootexternalenv:
-.. include:: ../dt-overlays.rsti
+.. include:: /bsp/imx8/dt-overlays.rsti
 
 .. +---------------------------------------------------------------------------+
 .. ACCESSING PERIPHERALS
@@ -1534,7 +1534,7 @@ DT configuration for the eMMC interface can be found here:
 
 .. include:: peripherals/emmc.rsti
 
-.. include:: ../peripherals/spi-master.rsti
+.. include:: /bsp/imx8/peripherals/spi-master.rsti
 
 The definition of the SPI master node in the device tree can be found here:
 
@@ -1656,7 +1656,7 @@ address: 0x59) can be accessed via the sysfs interface in Linux. The first
 256 bytes of the main EEPROM and the ID-page are used for board detection and
 must not be overwritten. Overwriting reserved spaces will result in boot issue.
 
-.. include:: ../peripherals/eeprom.rsti
+.. include:: /bsp/imx8/peripherals/eeprom.rsti
 
 Rescue EEPROM Data
 ..................
@@ -1934,9 +1934,9 @@ Device tree description of LVDS-1 and HDMI can be found here:
 The device tree of LVDS-0 on PEB-AV-10 can be found here:
 :imx-dt:`overlays/imx8mp-phyboard-pollux-peb-av-010.dtso?h=v5.15.71_2.2.2-phy3#n133`
 
-.. include:: ../peripherals/pm.rsti
+.. include:: /bsp/imx8/peripherals/pm.rsti
 
-.. include:: ../peripherals/tm.rsti
+.. include:: /bsp/imx8/peripherals/tm.rsti
 
 The device tree description of GPIO Fan can be found here:
 :imx-dt:`imx8mp-phyboard-pollux-rdk.dts?h=v5.15.71_2.2.2-phy3#n33`
@@ -1945,11 +1945,11 @@ The device tree description of GPIO Fan can be found here:
 
 .. include:: /bsp/imx-common/peripherals/power-key.rsti
 
-.. include:: ../peripherals/npu.rsti
+.. include:: /bsp/imx8/peripherals/npu.rsti
 
-.. include:: ../peripherals/isp.rsti
+.. include:: /bsp/imx8/peripherals/isp.rsti
 
-.. include:: ../peripherals/ocotp-ctrl.rsti
+.. include:: /bsp/imx8/peripherals/ocotp-ctrl.rsti
 
 .. +---------------------------------------------------------------------------+
 .. i.MX 8M Plus M7 Core

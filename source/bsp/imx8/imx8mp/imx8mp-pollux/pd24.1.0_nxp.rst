@@ -14,7 +14,7 @@
 .. |link-boot-tools| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX8MP/BSP-Yocto-NXP-i.MX8MP-PD24.1.0/images/ampliphy-vendor-xwayland/phyboard-pollux-imx8mp-3/imx-boot-tools/
 .. |link-bsp-images| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX8MP/BSP-Yocto-NXP-i.MX8MP-PD24.1.0/images/ampliphy-vendor-xwayland/phyboard-pollux-imx8mp-3/
 .. _releasenotes: https://git.phytec.de/phy2octo/tree/releasenotes?h=imx8mp
-.. _`static-pdf-dl`: ../../../_static/imx8mp-pd24.1.0_nxp.pdf
+.. _`static-pdf-dl`: ../../../../_static/imx8mp-pd24.1.0_nxp.pdf
 
 .. General Substitutions
 .. |kit| replace:: **phyCORE-i.MX8M Plus Kit**
@@ -152,7 +152,7 @@ Compatible BSPs      BSP Release Type Yocto Version    BSP Release Date  BSP Sta
 |yocto-manifestname| Major            |yocto-codename| 2024/11/06        Released
 ==================== ================ ================ ================= ==========
 
-.. include:: ../../intro.rsti
+.. include:: /bsp/intro.rsti
 
 .. _imx8mp-pd24.1.0_nxp-supported-hardware:
 
@@ -255,7 +255,7 @@ select the |som| default bootsource.
 
 .. include:: /bsp/imx-common/installing-os.rsti
 
-.. include:: ../efi.rsti
+.. include:: /bsp/imx8/efi.rsti
 .. include:: /bsp/installing-distro-efi.rsti
 
 .. +---------------------------------------------------------------------------+
@@ -283,7 +283,7 @@ To revert to the old style of booting, you may do
    By default, booting via this command will return an error as kernel and
    device tree are missing in the boot partition.
 
-.. include:: ../../imx-common/development/standalone_build_preface.rsti
+.. include:: /bsp/imx-common/development/standalone_build_preface.rsti
 
 .. warning::
    Using the SDK on older host distributions (e.g., Ubuntu 20.04 LTS) with Scarthgap NXP-based BSPs
@@ -300,10 +300,10 @@ To revert to the old style of booting, you may do
    without requiring any modifications.
 
 .. _imx8mp-pd24.1.0_nxp-development-build-uboot:
-.. include:: ../../imx-common/development/standalone_build_u-boot_binman.rsti
+.. include:: /bsp/imx-common/development/standalone_build_u-boot_binman.rsti
 .. include:: development/uboot-standalone-fixed-ram-config.rsti
 .. include:: /bsp/imx-common/development/standalone_build_kernel_fit.rsti
-.. include:: ../../imx-common/development/uuu.rsti
+.. include:: /bsp/imx-common/development/uuu.rsti
 
 .. include:: /bsp/development/host_network_setup.rsti
 
@@ -423,7 +423,7 @@ Booting from an Embedded Board
    imx8mp-vm017-csi2-fpdlink.dtbo
 
 .. _imx8mp-pd24.1.0_nxp-ubootexternalenv:
-.. include:: ../../dt-overlays.rsti
+.. include:: /bsp/dt-overlays.rsti
 
 .. +---------------------------------------------------------------------------+
 .. ACCESSING PERIPHERALS
@@ -557,13 +557,13 @@ mode, Access Point (AP) mode using WEP, WPA, WPA2 encryption, and more. More
 information about the module can be found at
 https://connectivity-staging.s3.us-east-2.amazonaws.com/2019-09/CS-DS-SterlingLWB%20v7_2.pdf
 
-.. include:: ../../peripherals/wireless-network.rsti
+.. include:: /bsp/peripherals/wireless-network.rsti
    :end-before: .. bluetooth_chapter_start_label
 
 Bluetooth is supported on |sbc| with the PEB-WLBT-05 expansion card. How this
 can be activated is described in the WLAN/Bluetooth section.
 
-.. include:: ../../peripherals/wireless-network.rsti
+.. include:: /bsp/peripherals/wireless-network.rsti
    :start-after: .. bluetooth_chapter_start_label
 
 .. note::
@@ -585,7 +585,7 @@ DT configuration for the eMMC interface can be found here:
 
 .. include:: peripherals/emmc.rsti
 
-.. include:: ../peripherals/spi-master.rsti
+.. include:: /bsp/imx8/peripherals/spi-master.rsti
 
 The definition of the SPI master node in the device tree can be found here:
 
@@ -620,13 +620,13 @@ Overwriting reserved spaces will result in boot issues.
 
    If you deleted reserved EEPROM spaces, please contact our support!
 
-.. include:: ../peripherals/eeprom.rsti
+.. include:: /bsp/imx8/peripherals/eeprom.rsti
 
 DT representation, e.g. in |som| file imx8mp-phycore-som.dtsi can be
 found in our PHYTEC git:
 :linux-phytec-imx:`tree/v6.6.23-2.0.0-phy10/arch/arm64/boot/dts/freescale/imx8mp-phycore-som.dtsi#L201`
 
-.. include:: ../../peripherals/rtc.rsti
+.. include:: /bsp/peripherals/rtc.rsti
 
 DT representation for I²C RTCs:
 :linux-phytec-imx:`tree/v6.6.23-2.0.0-phy10/arch/arm64/boot/dts/freescale/imx8mp-phycore-som.dtsi#L208`
@@ -794,9 +794,9 @@ The device tree of LVDS-0 on PEB-AV-10 can be found here:
 
 .. include:: /bsp/peripherals/gpu.rsti
 
-.. include:: ../peripherals/pm.rsti
+.. include:: /bsp/imx8/peripherals/pm.rsti
 
-.. include:: ../peripherals/tm.rsti
+.. include:: /bsp/imx8/peripherals/tm.rsti
 
 The device tree description of GPIO Fan can be found here:
 :linux-phytec-imx:`tree/v6.6.23-2.0.0-phy10/arch/arm64/boot/dts/freescale/imx8mp-phyboard-pollux-rdk.dts#L35`
@@ -805,11 +805,11 @@ The device tree description of GPIO Fan can be found here:
 
 .. include:: /bsp/imx-common/peripherals/power-key.rsti
 
-.. include:: ../peripherals/npu.rsti
+.. include:: /bsp/imx8/peripherals/npu.rsti
 
-.. include:: ../peripherals/isp.rsti
+.. include:: /bsp/imx8/peripherals/isp.rsti
 
-.. include:: ../peripherals/ocotp-ctrl.rsti
+.. include:: /bsp/imx8/peripherals/ocotp-ctrl.rsti
 
 .. +---------------------------------------------------------------------------+
 .. i.MX 8M Plus M7 Core

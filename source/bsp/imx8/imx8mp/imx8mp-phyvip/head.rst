@@ -1,34 +1,33 @@
 .. Download links
 .. |dlpage-bsp| replace:: our BSP
-.. _dlpage-bsp: https://www.phytec.de/bsp-download/?bsp=BSP-Yocto-NXP-i.MX8MP-PD26.1.0
+.. _dlpage-bsp: https://www.phytec.de/bsp-download/?bsp=BSP-Yocto-NXP-i.MX8MP-PD26.1.1
 .. |dlpage-bsp-link| replace:: |dlpage-bsp|_
-.. |dlpage-product| replace:: https://www.phytec.de/produkte/system-on-modules/phyflex-imx-8m-plus-fpsc/#downloads
+.. |dlpage-product| replace:: https://www.phytec.eu/en/produkte/embedded-vision/phyvip-vision-integration-platform-imx-8m-plus/#downloads
 .. |dl-server| replace:: BSP downloads
 .. _dl-server: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX8MP/
 .. |dl-server-link| replace:: |dl-server|_
 .. |dl-sdk| replace:: SDK downloads
-.. _dl-sdk: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX8MP/BSP-Yocto-NXP-i.MX8MP-PD26.1.0/sdk/ampliphy-vendor/
+.. _dl-sdk: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX8MP/BSP-Yocto-NXP-i.MX8MP-PD26.1.1/sdk/ampliphy-vendor/
 .. |dl-sdk-link| replace:: |dl-sdk|_
-.. |link-image| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX8MP/BSP-Yocto-NXP-i.MX8MP-PD26.1.0/images/ampliphy-vendor/imx8mp-phyflex-libra-rdk-2/phytec-qt6demo-image-imx8mp-phyflex-libra-rdk-2.rootfs.wic.xz
-.. |link-partup-package| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX8MP/BSP-Yocto-NXP-i.MX8MP-PD26.1.0/images/ampliphy-vendor/imx8mp-phyflex-libra-rdk-2/phytec-qt6demo-image-imx8mp-phyflex-libra-rdk-2.rootfs.partup
-.. |link-boot-tools| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX8MP/BSP-Yocto-NXP-i.MX8MP-PD26.1.0/images/ampliphy-vendor/imx8mp-phyflex-libra-rdk-2/imx-boot-tools/
-.. |link-bsp-images| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX8MP/BSP-Yocto-NXP-i.MX8MP-PD26.1.0/images/ampliphy-vendor/imx8mp-phyflex-libra-rdk-2/
+.. |link-image| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX8MP/BSP-Yocto-NXP-i.MX8MP-PD26.1.1/images/ampliphy-vendor/imx8mp-phyflex-phyvip-1/phytec-vision-image-imx8mp-phyflex-phyvip-1.rootfs.wic.xz
+.. |link-partup-package| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX8MP/BSP-Yocto-NXP-i.MX8MP-PD26.1.1/images/ampliphy-vendor/imx8mp-phyflex-phyvip-1/phytec-vision-image-imx8mp-phyflex-phyvip-1.rootfs.partup
+.. |link-boot-tools| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX8MP/BSP-Yocto-NXP-i.MX8MP-PD26.1.1/images/ampliphy-vendor/imx8mp-phyflex-phyvip-1/imx-boot-tools/
+.. |link-bsp-images| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-i.MX8MP/BSP-Yocto-NXP-i.MX8MP-PD26.1.1/images/ampliphy-vendor/imx8mp-phyflex-phyvip-1/
 .. _releasenotes: https://git.phytec.de/phy2octo/tree/releasenotes?h=imx8mp
-.. _`static-pdf-dl`: ../../../_static/imx8mp-libra-pd26.1.0_nxp.pdf
+.. _`static-pdf-dl`: ../../../../_static/imx8mp-phyvip-head.pdf
 
 .. IMX8(MP) specific
 
 .. General Substitutions
-.. |kit| replace:: **phyFLEX-i.MX 8M Plus Libra Rapid Development Kit**
+.. |kit| replace:: **phyVIP-i.MX 8M Plus Vision Integration Platform**
 .. |kit-ram-size| replace:: 2GiB
-.. |sbc| replace:: phyFLEX Libra
+.. |sbc| replace:: phyVIP
 .. |soc| replace:: i.MX 8M Plus
 .. |socfamily| replace:: i.MX 8
 .. |som| replace:: phyFLEX-|soc| FPSC Gamma
 .. |debug-uart| replace:: ttymxc3
 .. |serial-uart| replace:: ttymxc1
-.. |bluetooth-uart| replace:: UART1
-.. |expansion-connector| replace:: X6
+.. |bluetooth-uart| replace:: UART2
 .. |netboot-script| replace:: net_boot_fit.scr.uimg
 .. |can0-interface| replace:: fcan1
 .. |can-network-file| replace:: 11-can.network
@@ -40,13 +39,11 @@
 .. |kernel-repo-name| replace:: linux-phytec-imx
 .. |kernel-repo-url| replace:: https://github.com/phytec/linux-phytec-imx
 .. |kernel-socname| replace:: imx8mp
-.. |kernel-tag| replace:: v6.12.49-2.2.0-phy11
+.. |kernel-tag| replace:: v6.12.49-2.2.0-phy
 .. |emmcdev| replace:: mmcblk2
-.. |led-names| replace:: red:status, green:status and blue:status
-.. |led-example| replace:: red\\:status
 
 .. Bootloader
-.. |u-boot-defconfig| replace:: imx8mp-phyflex-libra-rdk_defconfig
+.. |u-boot-defconfig| replace:: imx8mp-phyflex-phyvip_defconfig
 .. |bootloader-offset| replace:: 32
 .. |bootloader-offset-boot-part| replace:: 0
 .. |u-boot-mmc-flash-offset| replace:: 0x40
@@ -59,20 +56,19 @@
 
 .. IMX8(MP) specific
 .. |u-boot-socname-config| replace:: IMX8MP_PHYFLEX_LIBRA_RDK
-.. |u-boot-tag| replace:: v2025.04-2.2.0-phy9
+.. |u-boot-tag| replace:: v2025.04-2.2.0-phy
 
 .. RAUC
 .. |rauc-manual| replace:: L-1006e.A6 RAUC Update & Device Management Manual
 .. _rauc-manual: https://www.phytec.de/cdocuments/?doc=F4DiM
 
 .. Devicetree
-.. |dt-carrierboard| replace:: imx8mp-phyflex-libra-rdk
+.. |dt-carrierboard| replace:: imx8mp-phyflex-phyvip
+.. |dt-expansionboard| replace:: imx8mp-phyflex-phyvip-peb-b-006
 .. |dt-som| replace:: imx8mp-phyflex-fpsc-g-som
 
 .. IMX8(MP) specific
-.. |dt-somnetwork| replace:: :linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-fpsc-g-som.dtsi#L94`
-.. |dt-gpio-expander1| replace:: :linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-libra-rdk.dts#L178`
-.. |dt-gpio-expander2| replace:: :linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-libra-rdk.dts#L202`
+.. |dt-somnetwork| replace:: :linux-phytec-imx:`tree/v6.12.49-2.2.0-phy/arch/arm64/boot/dts/freescale/imx8mp-phyflex-fpsc-g-som.dtsi#L94`
 
 .. Yocto
 .. |yocto-bootenv-link| replace:: :yocto-bootenv:`walnascar`
@@ -80,10 +76,10 @@
 .. _yocto-bsp-name: `dl-server`_
 .. |yocto-codename| replace:: Walnascar
 .. |yocto-distro| replace:: ampliphy-vendor
-.. |yocto-imagename| replace:: phytec-qt6demo-image
+.. |yocto-imagename| replace:: phytec-vision-image
 .. |yocto-imageext| replace:: rootfs.wic.xz
-.. |yocto-machinename| replace:: imx8mp-phyflex-libra-rdk-2
-.. |yocto-manifestname| replace:: BSP-Yocto-NXP-i.MX8MP-PD26.1.0
+.. |yocto-machinename| replace:: imx8mp-phyflex-phyvip-1
+.. |yocto-manifestname| replace:: BSP-Yocto-NXP-i.MX8MP-PD26.1.1
 .. |yocto-manifestname-master| replace:: BSP-Yocto-Ampliphy-i.MX8MP-master
 .. |yocto-manifestname-y| replace:: BSP-Yocto-NXP-i.MX8MP-PD26.1.y
 .. |yocto-ref-manual| replace:: :ref:`Yocto Reference Manual (walnascar) <yocto-man-master>`
@@ -92,36 +88,34 @@
 .. |yocto-sdk-a-core| replace:: cortexa53-crypto
 
 .. Ref Substitutions
-.. |ref-bootswitch| replace:: :ref:`bootmode switch (S1) <imx8mp-libra-pd26.1.0_nxp-bootswitch>`
-.. |ref-bsp-images| replace:: :ref:`BSP Images <imx8mp-libra-pd26.1.0_nxp-images>`
-.. |ref-debugusbconnector| replace:: :ref:`(X14) <imx8mp-libra-pd26.1.0_nxp-components>`
-.. |ref-dt| replace:: :ref:`device tree <imx8mp-libra-pd26.1.0_nxp-device-tree>`
-.. |ref-supported-hardware| replace:: :ref:`Supported Hardware <imx8mp-libra-pd26.1.0_nxp-supported-hardware>`
-.. |ref-getting-started| replace:: :ref:`Getting Started <imx8mp-libra-pd26.1.0_nxp-getting-started>`
-.. |ref-network| replace:: :ref:`Network Environment Customization <imx8mp-libra-pd26.1.0_nxp-network>`
-.. |ref-setup-network-host| replace:: :ref:`Setup Network Host <imx8mp-libra-pd26.1.0_nxp-development>`
-.. |ref-usb-otg| replace:: :ref:`X18 <imx8mp-libra-pd26.1.0_nxp-components>`
-.. |ref-build-uboot| replace:: :ref:`Build U-Boot <imx8mp-libra-pd26.1.0_nxp-development-build-uboot>`
-.. |ref-format-sd| replace:: :ref:`Resizing ext4 Root Filesystem  <imx8mp-libra-pd26.1.0_nxp-format-sd>`
+.. |ref-bootswitch| replace:: :ref:`bootmode switch (S1) <imx8mp-phyvip-head-bootswitch>`
+.. |ref-bsp-images| replace:: :ref:`BSP Images <imx8mp-phyvip-head-images>`
+.. |ref-debugusbconnector| replace:: :ref:`(X8) <imx8mp-phyvip-head-components>`
+.. |ref-boardconnector1| replace:: :ref:`(CON1) <imx8mp-phyvip-head-components>`
+.. |ref-boardconnector2| replace:: :ref:`(CON2) <imx8mp-phyvip-head-components>`
+.. |ref-bootmodeconnector| replace:: :ref:`(X12) <imx8mp-phyvip-head-components>`
+.. |ref-dt| replace:: :ref:`device tree <imx8mp-phyvip-head-device-tree>`
+.. |ref-supported-hardware| replace:: :ref:`Supported Hardware <imx8mp-phyvip-head-supported-hardware>`
+.. |ref-getting-started| replace:: :ref:`Getting Started <imx8mp-phyvip-head-getting-started>`
+.. |ref-network| replace:: :ref:`Network Environment Customization <imx8mp-phyvip-head-network>`
+.. |ref-setup-network-host| replace:: :ref:`Setup Network Host <imx8mp-phyvip-head-development>`
+.. |ref-build-uboot| replace:: :ref:`Build U-Boot <imx8mp-phyvip-head-development-build-uboot>`
+.. |ref-format-sd| replace:: :ref:`Resizing ext4 Root Filesystem  <imx8mp-phyvip-head-format-sd>`
 
 .. IMX8(MP) specific
 .. |gpu-model| replace:: Vivante GC7000UL
-.. |sbc-network| replace::
-   The device tree set up for EQOS Ethernet IP core where the PHY is populated
-   on the |sbc| can be found here:
-   :linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-libra-rdk.dts#L94`.
+.. |sbc-network| replace:: \
 
-.. |ref-serial| replace:: :ref:`X27 <imx8mp-libra-pd26.1.0_nxp-components>`
-.. |ref-S5| replace:: :ref:`S5 <imx8mp-libra-pd26.1.0_nxp-components>`
+.. |ref-serial| replace:: :ref:`X12 <imx8mp-phyvip-head-components>`
 .. |ubootexternalenv| replace:: U-boot External Environment subsection of the
-   :ref:`device tree overlay section <imx8mp-libra-pd26.1.0_nxp-ubootexternalenv>`
+   :ref:`device tree overlay section <imx8mp-phyvip-head-ubootexternalenv>`
 .. |weston-hdmi-mode| replace:: preferred
 
 .. M-Core specific
 .. |mcore| replace:: M7 Core
 .. |mcore-zephyr-docs| replace:: https://docs.zephyrproject.org/latest/boards/phytec/mimx8mp_phyboard_pollux/doc/index.html
 .. |mcore-jtag-dev| replace:: MIMX8ML8_M7
-.. |mcore-sdk-version| replace:: 2.13.0
+.. |mcore-sdk-version| replace:: v2.15.0-phy
 
 .. Powerkey specific
 .. |powerkey-driver| replace:: snvs_pwrkey
@@ -129,11 +123,23 @@
 .. |powerkey-input-dev| replace:: 30370000.snvs\:snvs-powerkey
 .. |powerkey-keycode-property| replace:: linux,keycode
 
-.. _bsp-man-imx8mp-libra-pd26.1.0:
+.. Internal NPU (eIQ) specific
+.. |tflite-version| replace:: 2.19.0
+.. |eiq-doc| replace:: i.MX Machine Learning User's Guide
+.. _eiq-doc: https://www.nxp.com/docs/en/user-guide/UG10166.pdf
+.. |eiq-doc-link| replace:: |eiq-doc|_
 
-====================
-|yocto-manifestname|
-====================
+.. Hailo NPU specific
+.. |hailort-version| replace:: v4.24.0
+.. |hailort-doc| replace:: HailoRT documentation
+.. _hailort-doc: https://hailo.ai/developer-zone/documentation/hailort-v4-24-0/
+.. |hailort-doc-link| replace:: |hailort-doc|_
+
+.. _bsp-man-imx8mp-phyvip-head:
+
+======================
+|yocto-manifestname-y|
+======================
 
 .. sectnum::
 
@@ -147,12 +153,12 @@ The table below shows the Compatible BSPs for this manual:
 Compatible BSPs      BSP Release Type Yocto Version    BSP Release Date BSP Status
 
 ==================== ================ ================ ================ ==============
-|yocto-manifestname| Major            |yocto-codename| 2026/06/08       Released
+|yocto-manifestname| Minor            |yocto-codename| 2026 q3          In Development
 ==================== ================ ================ ================ ==============
 
 .. include:: /bsp/intro.rsti
 
-.. _imx8mp-libra-pd26.1.0_nxp-supported-hardware:
+.. _imx8mp-phyvip-head-supported-hardware:
 
 Supported Hardware
 ------------------
@@ -167,14 +173,14 @@ the **Article Number** of your hardware, you can leave the **Machine
 Name** drop-down menu empty and only choose your **Article Number**. Now it
 should show you the necessary **Machine Name** for your specific hardware
 
-.. _imx8mp-libra-pd26.1.0_nxp-components:
+.. _imx8mp-phyvip-head-components:
 .. include:: components.rsti
 
 .. +---------------------------------------------------------------------------+
 .. Getting Started
 .. +---------------------------------------------------------------------------+
 
-.. _imx8mp-libra-pd26.1.0_nxp-getting-started:
+.. _imx8mp-phyvip-head-getting-started:
 .. include:: /bsp/getting-started.rsti
 
 First Start-up
@@ -183,12 +189,12 @@ First Start-up
 *  To boot from an SD card, the |ref-bootswitch| needs to be set to the following
    position:
 
-   .. image:: /bsp/images/dipswitch-tristate-4-m000.svg
+   .. image:: /bsp/images/dipswitch-1-1.svg
       :scale: 400%
 
 *  Insert the SD card
-*  Connect the target and the host with **USB-C** on |ref-debugusbconnector|
-   debug USB
+*  Connect the target and the host with **USB to TTL serial adapter (1.8V)** on
+   |ref-debugusbconnector| debug UART port
 *  Power up the board
 
 .. +---------------------------------------------------------------------------+
@@ -210,7 +216,7 @@ First Start-up
 .. include:: /bsp/building-bsp.rsti
    :start-after: .. nxp-eula-marker
 
-.. _imx8mp-libra-pd26.1.0_nxp-images:
+.. _imx8mp-phyvip-head-images:
 
 *  **u-boot.bin**: Binary compiled U-boot bootloader (U-Boot). Not the final
    Bootloader image!
@@ -226,10 +232,10 @@ First Start-up
 *  **fitImage-its\*.its**
 *  **Image**: Linux kernel image
 *  **Image.config**: Kernel configuration
-*  **imx8mp-phyflex-libra-rdk*.dtb**: Kernel device tree file
-*  **imx8mp-phyflex-libra*.dtbo**: Kernel device tree overlay files
-*  **phytec-qt6demo-image\*.tar.gz**: Root file system
-*  **phytec-qt6demo-image\*.rootfs.wic.xz**: compressed SD card image
+*  **imx8mp-phyflex-phyvip*.dtb**: Kernel device tree file
+*  **imx8mp-phyflex*.dtbo**: Kernel device tree overlay files
+*  **phytec-vision-image\*.tar.gz**: Root file system
+*  **phytec-vision-image\*.rootfs.wic.xz**: compressed SD card image
 *  **\*.scr.uimg**: compiled bootscripts
 
 .. +---------------------------------------------------------------------------+
@@ -244,12 +250,12 @@ Bootmode Switch (S1)
 
 .. tip::
 
-   Hardware revision baseboard: 1618.2
+   Hardware revision baseboard: 1631.1 (Hailo), 1645.0 (Kinara)
 
-The |sbc| features a boot switch with four individually switchable ports to
-select the |som| default bootsource.
+The |sbc| features a boot switch with a single port to select the |som| default
+bootsource.
 
-.. _imx8mp-libra-pd26.1.0_nxp-bootswitch:
+.. _imx8mp-phyvip-head-bootswitch:
 .. include:: bootmode-switch.rsti
 
 .. include:: /bsp/imx-common/installing-os.rsti
@@ -259,7 +265,7 @@ select the |som| default bootsource.
 .. DEVELOPMENT
 .. +---------------------------------------------------------------------------+
 
-.. _imx8mp-libra-pd26.1.0_nxp-development:
+.. _imx8mp-phyvip-head-development:
 
 Development
 ===========
@@ -280,12 +286,10 @@ Development
    Note, SDK issue has not been observed on newer distributions, such as Ubuntu 22.04, which appear to work
    without requiring any modifications.
 
-.. _imx8mp-libra-pd26.1.0_nxp-development-build-uboot:
+.. _imx8mp-phyvip-head-development-build-uboot:
 .. include:: /bsp//imx-common/development/standalone_build_u-boot_binman.rsti
    :end-before: .. build-uboot-fixed-ram-size-marker
 .. include:: /bsp/imx-common/development/standalone_build_kernel_fit.rsti
-.. include:: /bsp/imx-common/development/uuu.rsti
-   :end-before: .. uuu-flash-spinor-marker
 
 .. include:: /bsp/development/host_network_setup.rsti
 .. include:: /bsp/imx-common/development/netboot_fit.rsti
@@ -294,7 +298,7 @@ Development
 
 .. include:: /bsp/imx-common/development/master_manifest.rsti
 
-.. _imx8mp-libra-pd26.1.0_nxp-format-sd:
+.. _imx8mp-phyvip-head-format-sd:
 
 .. include:: /bsp/imx-common/development/format_sd-card.rsti
 
@@ -342,37 +346,37 @@ the efi, rauc and script bootmethods are supported.
 .. DEVICE TREE
 .. +---------------------------------------------------------------------------+
 
-.. _imx8mp-libra-pd26.1.0_nxp-device-tree:
+.. _imx8mp-phyvip-head-device-tree:
 .. include:: /bsp/device-tree.rsti
 
 .. code-block::
    :substitutions:
 
-   imx8mp-phyflex-libra-rdk-lvds-etml1010g3dra.dtbo
-   imx8mp-phyflex-libra-rdk-lvds-peb-av-10.dtbo
-   imx8mp-phyflex-libra-rdk-lvds-ph128800t006-zhc01.dtbo
-   imx8mp-phyflex-libra-rdk-vm016-csi1.dtbo
-   imx8mp-phyflex-libra-rdk-vm016-csi1-fpdlink-port0.dtbo
-   imx8mp-phyflex-libra-rdk-vm016-csi1-fpdlink-port1.dtbo
-   imx8mp-phyflex-libra-rdk-vm016-csi2.dtbo
-   imx8mp-phyflex-libra-rdk-vm016-csi2-fpdlink-port0.dtbo
-   imx8mp-phyflex-libra-rdk-vm016-csi2-fpdlink-port1.dtbo
-   imx8mp-phyflex-libra-rdk-vm017-csi1.dtbo
-   imx8mp-phyflex-libra-rdk-vm017-csi1-fpdlink-port0.dtbo
-   imx8mp-phyflex-libra-rdk-vm017-csi1-fpdlink-port1.dtbo
-   imx8mp-phyflex-libra-rdk-vm017-csi2.dtbo
-   imx8mp-phyflex-libra-rdk-vm017-csi2-fpdlink-port0.dtbo
-   imx8mp-phyflex-libra-rdk-vm017-csi2-fpdlink-port1.dtbo
-   imx8mp-phyflex-libra-rdk-vm020-csi1.dtbo
-   imx8mp-phyflex-libra-rdk-vm020-csi1-fpdlink-port0.dtbo
-   imx8mp-phyflex-libra-rdk-vm020-csi1-fpdlink-port1.dtbo
-   imx8mp-phyflex-libra-rdk-vm020-csi2.dtbo
-   imx8mp-phyflex-libra-rdk-vm020-csi2-fpdlink-port0.dtbo
-   imx8mp-phyflex-libra-rdk-vm020-csi2-fpdlink-port1.dtbo
-   imx8mp-phyflex-libra-rdk-vm024-csi1.dtbo
-   imx8mp-phyflex-libra-rdk-vm024-csi2.dtbo
+   imx8mp-phyflex-phyvip.dtb
+   imx8mp-phyflex-phyvip-peb-b-006.dtbo
+   imx8mp-phyflex-phyvip-temperature.dtbo
+   imx8mp-phyflex-vm016-csi1.dtbo
+   imx8mp-phyflex-vm016-csi1-fpdlink-port0.dtbo
+   imx8mp-phyflex-vm016-csi1-fpdlink-port1.dtbo
+   imx8mp-phyflex-vm016-csi2.dtbo
+   imx8mp-phyflex-vm016-csi2-fpdlink-port0.dtbo
+   imx8mp-phyflex-vm016-csi2-fpdlink-port1.dtbo
+   imx8mp-phyflex-vm017-csi1.dtbo
+   imx8mp-phyflex-vm017-csi1-fpdlink-port0.dtbo
+   imx8mp-phyflex-vm017-csi1-fpdlink-port1.dtbo
+   imx8mp-phyflex-vm017-csi2.dtbo
+   imx8mp-phyflex-vm017-csi2-fpdlink-port0.dtbo
+   imx8mp-phyflex-vm017-csi2-fpdlink-port1.dtbo
+   imx8mp-phyflex-vm020-csi1.dtbo
+   imx8mp-phyflex-vm020-csi1-fpdlink-port0.dtbo
+   imx8mp-phyflex-vm020-csi1-fpdlink-port1.dtbo
+   imx8mp-phyflex-vm020-csi2.dtbo
+   imx8mp-phyflex-vm020-csi2-fpdlink-port0.dtbo
+   imx8mp-phyflex-vm020-csi2-fpdlink-port1.dtbo
+   imx8mp-phyflex-vm024-csi1.dtbo
+   imx8mp-phyflex-vm024-csi2.dtbo
 
-.. _imx8mp-libra-pd26.1.0_nxp-ubootexternalenv:
+.. _imx8mp-phyvip-head-ubootexternalenv:
 .. include:: /bsp/dt-overlays-ampliphy-boot.rsti
    :end-before: .. extension-support-marker
 
@@ -409,117 +413,84 @@ resistors are activated or not. In this case, the internal resistors are
 disabled.
 
 The device tree representation for UART3 pinmuxing:
-:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-fpsc-g-som.dtsi#L612`
+:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy/arch/arm64/boot/dts/freescale/imx8mp-phyflex-fpsc-g-som.dtsi#L612`
 
-RS232
------
+RS232/RS485
+-----------
 
-The FPSC Standard supports 3 UART units. On the |sbc|, TTL level signals
-of UART3 (the standard console) and UART2 are routed to a FT4232H UART
-to USB converter expansion. This USB is brought out at USB-C connector X14.
-UART1 is connected to a multi-protocol transceiver for RS-232 and RS-485,
-available at pin header connector |ref-serial| at the RS-232 level,
-or at the RS-485 level. The muxing of the used transceivers is done by switch
-|ref-S5| on the baseboard. Presently, RS485 is not working and will be fixed
-in 1618.4 SoM revision.
-For more information about the correct setup please refer to the |som|/|sbc|
-Hardware Manual section UARTs. The switch |ref-S5| need to be set correctly.
+The FPSC Standard supports 3 UART units. On the |sbc|-|soc|, TTL level signals
+of UART3 (the standard console) are routed to a connector |ref-debugusbconnector|.
 
-*  Display the current settings of a terminal in a human-readable format:
+.. warning::
+   The TTL level signals of |ref-debugusbconnector| are 1.8V compatible and not
+   3.3V tolerant. Please use a USB to TTL serial adapter with 1.8V logic level
+   only!
 
-   .. code-block:: console
+UART2 interface is used for the onboard Bluetooth module and thus not available
+for external use.
 
-      target:~$ stty -a
+UART1 interface is thus the only one brought out to |sbc| board connector
+|ref-boardconnector1| and can be used for general purpose RS232 or RS485 communication.
 
-*  By default crtscts is enabled, as hardware flow control is not
-   functioning, need to configure UART interface with stty. This will be
-   fixed in 1618.4 SoM revision. For example:
+.. note::
+   With the |sbc| default expansion board PEB-B-006, UART1 is connected to a
+   RS-485 transceiver chip capable of translating the UART1 signals to RS-485 differential signals available at the connector |ref-serial|.
 
-   .. code-block:: console
-      :substitutions:
+.. include:: /bsp/peripherals/rs232.rsti
+.. include:: /bsp/peripherals/rs485.rsti
+.. include:: /bsp/peripherals/rs485-halfduplex.rsti
+.. include:: /bsp/peripherals/rs485-fullduplex.rsti
 
-      target:~$ stty -F /dev/|serial-uart| 115200 -crtscts raw -echo
+The device tree representation for RS485 with default expansion board PEB-B-006:
+:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy/arch/arm64/boot/dts/freescale/imx8mp-phyflex-phyvip-peb-b-006.dtso#L170`
 
-*  With a simple echo and cat, basic communication can be tested. Example:
-
-   .. code-block:: console
-      :substitutions:
-
-      target:~$ echo 123 > /dev/|serial-uart|
-
-   .. code-block:: console
-
-      host:~$ cat /dev/ttyUSB2
-
-The device tree representation for RS232:
-:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-libra-rdk.dts#L299`
-
-.. _imx8mp-libra-pd26.1.0_nxp-network:
+.. _imx8mp-phyvip-head-network:
 
 Ethernet
 --------
 
-|sbc|-|soc| provides two ethernet interfaces. A gigabit Ethernet is provided by our
-module and board.
+|sbc|-|soc| provides two Ethernet interfaces. However, with the default expansion
+board PEB-B-006, only one gigabit Ethernet interface is available.
 
 .. include:: /bsp/peripherals/network.rsti
-   :end-before: .. kernel-network-environment-marker
 
-Secondary Ethernet Interface Configuration in U-Boot
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-By default, U-Boot utilizes the Ethernet PHY located on the module. To use the network connection
-provided by the PHY on the carrier board, configuration changes are required.
-
-To enable the secondary Ethernet interface in U-Boot, the active Ethernet connection must be
-adjusted. The IP address configuration in U-Boot may also need modification.
-
-Configure the development host with IP address 192.168.4.10 and netmask 255.255.255.0. The target
-device must then be configured as follows:
-
-.. code-block::
-
-    u-boot=> setenv ethact eth2
-    u-boot=> setenv ipaddr 192.168.4.11
-
-.. include:: /bsp/peripherals/network.rsti
-   :start-after: .. kernel-network-environment-marker
+.. include:: peripherals/wireless-network.rsti
+.. include:: /bsp/peripherals/wireless-network.rsti
+   :end-before: .. no-bluetooth-marker
 
 .. include:: /bsp/imx-common/peripherals/sd-card.rsti
 
 DT configuration for the MMC (SD card slot) interface can be found here:
-:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-fpsc-g-som.dtsi#L821`
+:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy/arch/arm64/boot/dts/freescale/imx8mp-phyflex-fpsc-g-som.dtsi#L821`
 and
-:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-libra-rdk.dts#L345`
+:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy/arch/arm64/boot/dts/freescale/imx8mp-phyflex-phyvip.dts#L187`
 
 DT configuration for the e.MMC interface can be found here:
-:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-fpsc-g-som.dtsi#L831`
+:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy/arch/arm64/boot/dts/freescale/imx8mp-phyflex-fpsc-g-som.dtsi#L831`
 
 .. include:: ../imx8mp-pollux/peripherals/emmc.rsti
 
-.. include:: ../peripherals/spi-master.rsti
+.. include:: /bsp/imx8/peripherals/spi-master.rsti
   :end-before: .. peripherals-spi-nor-flash-marker
 
-.. include:: ../peripherals/spi-nor-flash-no-boot.rsti
+.. note::
+   With the |sbc|-|soc| default expansion board PEB-B-006, the ECSPI interfaces
+   are not brought out to any connector and thus not available externally.
 
-The definition of the SPI master node in the device tree can be found here:
+The ECSPI2 interface is used for the onboard TPM2.0 chip. The definition of the
+SPI master node in the device tree can be found here:
 
-:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-libra-rdk.dts#L136`
+:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy/arch/arm64/boot/dts/freescale/imx8mp-phyflex-phyvip.dts#L49`
 
-.. include:: peripherals/gpios.rsti
-
-.. include:: /bsp/peripherals/leds.rsti
-
-Device tree configuration for the User I/O configuration can be found here:
-:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-libra-rdk.dts#L219`
+.. include:: /bsp/imx-common/peripherals/gpios.rsti
 
 .. include:: /bsp/imx-common/peripherals/i2c-bus.rsti
 
 General I²C bus configuration from SoM (e.g. |dt-som|.dtsi):
-:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-fpsc-g-som.dtsi#L205`
+:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy/arch/arm64/boot/dts/freescale/imx8mp-phyflex-fpsc-g-som.dtsi#L205`
 
 General I²C bus configuration from carrierboard (e.g. |dt-carrierboard|.dts)
-:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-libra-rdk.dts#L158`
+:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy/arch/arm64/boot/dts/freescale/imx8mp-phyflex-phyvip.dts#L63`
 
 EEPROM
 ------
@@ -542,7 +513,7 @@ On the |som| SoM:
    *  Purpose: Available for user applications
 
 Device Tree Reference for SoM EEPROMs:
-:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-fpsc-g-som.dtsi#L293`
+:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy/arch/arm64/boot/dts/freescale/imx8mp-phyflex-fpsc-g-som.dtsi#L293`
 
 And on the |sbc| carrier board:
 
@@ -552,24 +523,21 @@ And on the |sbc| carrier board:
    *  Address: 0x51
    *  Purpose: Reserved for carrier board identification
 
-*  User EEPROM
-
-   *  Bus: I2C-2
-   *  Address: 0x52
-   *  Purpose: Available for user applications
-
 Device Tree Reference for Carrier Board:
-:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-libra-rdk.dts#L162`
+:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy/arch/arm64/boot/dts/freescale/imx8mp-phyflex-phyvip.dts#L67`
 
 .. include:: /bsp/imx-common/peripherals/eeprom.rsti
 
 .. include:: /bsp/peripherals/rtc.rsti
+   :end-before: .. rtc_wakealarm_start_label
+.. include:: /bsp/peripherals/rtc.rsti
+   :start-after: .. rtc_parameter_start_label
 
 DT representation for I²C RTCs:
-:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-fpsc-g-som.dtsi#L318`
+:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy/arch/arm64/boot/dts/freescale/imx8mp-phyflex-fpsc-g-som.dtsi#L318`
 
-And the addions on the carrierboard:
-:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-libra-rdk.dts#L287`
+And the addions on the expansion board:
+:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy/arch/arm64/boot/dts/freescale/imx8mp-phyflex-phyvip-peb-b-006.dtso#L150`
 
 USB Host Controller
 -------------------
@@ -577,14 +545,12 @@ USB Host Controller
 The USB controller of the |soc| SoC provides a low-cost connectivity solution
 for numerous consumer portable devices by providing a mechanism for data
 transfer between USB devices with a line/bus speed of up to 4 Gbit/s (SuperSpeed
-'SS'). The USB subsystem has two independent USB controller cores. Both cores
-are capable of acting as a USB peripheral device or a USB host. Each is
-connected to a USB 3.0 PHY.
+'SS'). The USB subsystem has two independent USB controller cores.
 
 .. include:: /bsp/peripherals/usb-host.rsti
 
 DT representation for USB Host:
-:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-libra-rdk.dts#L327`
+:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy/arch/arm64/boot/dts/freescale/imx8mp-phyflex-phyvip-peb-b-006.dtso#L193`
 
 CAN FD
 ------
@@ -596,31 +562,32 @@ device, with some additional features special to CAN. More information can be
 found in the Linux Kernel
 documentation: https://www.kernel.org/doc/html/latest/networking/can.html
 
-.. note::
-
-   The switches S6 and S7 are switching the 120 Ohm bus termination resistors.
-   For proper functionality of the CAN FD interface, the bus needs to be
-   terminated. If no external bus termination resistors are mounted, the
-   switches S6 (for CAN FD1) and S7 (for CAN FD2) need to be set to ON.
-
 .. include:: /bsp/peripherals/canfd.rsti
 
 Device Tree CAN configuration of |dt-som|.dtsi:
-:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-fpsc-g-som.dtsi#L121`
+:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy/arch/arm64/boot/dts/freescale/imx8mp-phyflex-fpsc-g-som.dtsi#L121`
 
-and of |dt-carrierboard|.dts:
-:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-libra-rdk.dts#L126`
+and of |dt-expansionboard|.dtso:
+:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy/arch/arm64/boot/dts/freescale/imx8mp-phyflex-phyvip-peb-b-006.dtso#L85`
 
-.. include:: /bsp/peripherals/video.rsti
+Audio
+-----
+
+Playback devices supported for |sbc|-|soc| are HDMI and the TI TLV320AIC3007
+audio codec on the default PEB-B-006 expansion board. The connector X16 on the
+PEB-B-006 provides mono-speaker output, while the X17 connector provides input
+for the microphone. The PEB-B-006 also features a Class-D amplifier output on
+the X18 connector.
+
+.. note::
+   For more details refer to the |sbc|-|soc| Hardware Manual and the Schematics.
+
+.. include:: /bsp/peripherals/audio.rsti
+
+Device Tree Audio configuration:
+:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy/arch/arm64/boot/dts/freescale/imx8mp-phyflex-phyvip-peb-b-006.dtso#L51`
 
 .. include:: peripherals/display.rsti
-
-.. include:: /bsp/peripherals/qt6.rsti
-
-.. include:: /bsp/imx-common/peripherals/display.rsti
-
-Device tree description of LVDS-0 can be found here:
-:linux-phytec-imx:`tree/v6.12.49-2.2.0-phy/arch/arm64/boot/dts/freescale/imx8mp-phyflex-libra-rdk.dts#L253`
 
 .. include:: /bsp/peripherals/gpu.rsti
 
@@ -630,9 +597,13 @@ Device tree description of LVDS-0 can be found here:
 .. include:: /bsp/imx8/peripherals/tm.rsti
    :end-before: .. tm-gpio-fan-marker
 
+.. include:: /bsp/peripherals/tpm.rsti
+
 .. include:: /bsp/peripherals/watchdog.rsti
 
 .. include:: /bsp/imx-common/peripherals/power-key.rsti
+
+.. include:: peripherals/npu.rsti
 
 .. include:: /bsp/imx8/peripherals/isp.rsti
 
