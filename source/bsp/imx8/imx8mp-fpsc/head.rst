@@ -579,7 +579,7 @@ Device Tree Reference for Carrier Board:
 DT representation for I²C RTCs:
 :linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-fpsc-g-som.dtsi#L318`
 
-And the addions on the carrierboard:
+And the additions on the carrierboard:
 :linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-libra-rdk.dts#L287`
 
 USB Host Controller

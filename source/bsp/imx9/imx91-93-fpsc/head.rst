@@ -434,7 +434,7 @@ General I²C bus configuration from carrierboard (e.g. |dt-carrierboard|.dts)
 DT representation for I²C RTCs:
 :linux-phytec-imx:`blob/v6.12.34-2.1.0-phy9/arch/arm64/boot/dts/freescale/imx93-phyflex-fpsc-g-som.dtsi#L291`
 
-And the addions on the carrierboard:
+And the additions on the carrierboard:
 :linux-phytec-imx:`blob/v6.12.34-2.1.0-phy9/arch/arm64/boot/dts/freescale/imx93-phyflex-libra-rdk.dts#L384`
 
 CAN FD
