@@ -1238,6 +1238,25 @@ Ethernet
 |sbc|-|soc| provides one Gigabit Ethernet interface.
 
 .. include:: /bsp/peripherals/network.rsti
+   :end-before: .. uboot-multiple-network-interfaces-marker
+
+.. tip::
+
+   Variables like nfsroot and netargs can be overwritten by the U-boot External
+   Environment. For netboot, the external environment will be loaded from tftp.
+   For example, to locally set the nfsroot variable in a ``bootenv.txt`` file,
+   locate the tftproot directory:
+
+   .. code-block::
+
+      nfsroot=/home/user/nfssrc
+
+   There is no need to store the info on the target. Please note that this does
+   not work for variables like ipaddr or serveraddr as they need to be already
+   set when the external environment is being loaded.
+
+.. include:: /bsp/peripherals/network.rsti
+   :start-after: .. uboot-multiple-network-interfaces-marker
 
 WLAN/Bluetooth
 --------------
