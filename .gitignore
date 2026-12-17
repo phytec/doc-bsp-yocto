@@ -13,6 +13,7 @@ storage/
 build/
 .vscode/
 *.mo
+/plan.md
 
 # Even though translation messages are part of the repository, they are added
 # here to avoid confusion with contributors that see changes in those files.
