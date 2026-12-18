@@ -414,7 +414,7 @@ DT configuration for the e.MMC interface can be found here:
 
 .. include:: /bsp/peripherals/emmc.rsti
 
-.. include:: gpios.rsti
+.. include:: peripherals/gpios.rsti
 
 .. include:: /bsp/peripherals/leds.rsti
 
@@ -517,9 +517,9 @@ DT representation for USB Host:
 
 .. include:: /bsp/peripherals/video.rsti
 
-.. include:: display.rsti
+.. include:: peripherals/display.rsti
 
-.. include:: /bsp/qt6.rsti
+.. include:: /bsp/peripherals/qt6.rsti
 
 .. include:: /bsp/imx-common/peripherals/display.rsti
 

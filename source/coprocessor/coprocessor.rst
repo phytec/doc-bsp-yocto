@@ -335,7 +335,7 @@ before the application processor boots up, for example for applications that
 need to have a fast response time on startup.
 
 Here is the manual for the i.MX8MP for example:
-`Running the M7 Core <https://phytec.github.io/doc-bsp-yocto/bsp/imx8/imx8mp/head.html#running-mcore-examples>`_
+`Running the M7 Core <https://phytec.github.io/doc-bsp-yocto/bsp/imx8/imx8mp/imx8mp-pollux/head.html#running-mcore-examples>`_
 
 .. _starting-coprocessor-via-debug-probe:
 

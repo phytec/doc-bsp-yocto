@@ -454,7 +454,7 @@ Ethernet
 
 .. include:: /bsp/peripherals/network.rsti
 
-.. include:: wireless-network.rsti
+.. include:: peripherals/wireless-network.rsti
 
 .. include:: ../../peripherals/wireless-network.rsti
 
@@ -712,9 +712,9 @@ Device Tree Audio configuration:
 
 .. include:: /bsp/peripherals/video.rsti
 
-.. include:: display.rsti
+.. include:: peripherals/display.rsti
 
-.. include:: /bsp/qt6.rsti
+.. include:: /bsp/peripherals/qt6.rsti
 
 .. include:: /bsp/imx-common/peripherals/display.rsti
 

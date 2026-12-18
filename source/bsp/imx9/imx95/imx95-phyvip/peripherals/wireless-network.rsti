@@ -1,0 +1,12 @@
+WLAN/Bluetooth
+--------------
+
+WLAN and Bluetooth on the |sbc| are provided by the BDE-BW335P1 module. This
+module supports Wi-Fi 6 with 2,4 and 5 GHz bandwidth and Bluetooth Low Energy
+5.4.
+More information about the module can be found at
+https://www.bdecomm.com/en/show_info.asp?id=467
+
+.. note::
+   The following WLAN chapter assumes wireless network interface name is
+   ``wlan0``.

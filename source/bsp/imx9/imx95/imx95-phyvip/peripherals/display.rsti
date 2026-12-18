@@ -1,0 +1,18 @@
+Display
+-------
+
+.. supported-display-interfaces-marker-start
+
+The |sbc|-ER extensionboard PEB-B-006 supports one display output. It has one
+Micro-HDMI port that is connected via a LVDS-to-HDMI converter and supports one
+display with up to 1920x1080@60Hz.
+The following table shows the required extensions and devicetree overlays for
+the different interfaces.
+
+========== ======================== ======================================
+Interface  Expansion                devicetree overlay
+========== ======================== ======================================
+Micro-HDMI |sbc|-ER (PEB-B-006)     imx95-phyflex-phyvip-peb-b-006.dtbo
+========== ======================== ======================================
+
+.. supported-display-interfaces-marker-end

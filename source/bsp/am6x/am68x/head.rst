@@ -424,6 +424,25 @@ module and board.
    | ETH0 = end1
 
 .. include:: /bsp/peripherals/network.rsti
+   :end-before: .. uboot-multiple-network-interfaces-marker
+
+.. tip::
+
+   Variables like nfsroot and netargs can be overwritten by the U-boot External
+   Environment. For netboot, the external environment will be loaded from tftp.
+   For example, to locally set the nfsroot variable in a ``bootenv.txt`` file,
+   locate the tftproot directory:
+
+   .. code-block::
+
+      nfsroot=/home/user/nfssrc
+
+   There is no need to store the info on the target. Please note that this does
+   not work for variables like ipaddr or serveraddr as they need to be already
+   set when the external environment is being loaded.
+
+.. include:: /bsp/peripherals/network.rsti
+   :start-after: .. uboot-multiple-network-interfaces-marker
    :end-before: .. kernel-network-environment-marker
 
 Secondary Ethernet Interface Configuration in U-Boot
@@ -456,7 +475,7 @@ and
 DT configuration for the e.MMC interface can be found here:
 :linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am68-phycore-som.dtsi#L395`
 
-.. include:: emmc.rsti
+.. include:: peripherals/emmc.rsti
 
 .. include:: ../peripherals/spi-master.rsti
   :end-before: .. peripherals-spi-nor-flash-marker
@@ -467,7 +486,7 @@ The definition of the SPI master node in the device tree can be found here:
 
 :linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am68-phyboard-izar.dts#L385`
 
-.. include:: gpios.rsti
+.. include:: peripherals/gpios.rsti
 
 .. include:: /bsp/peripherals/leds.rsti
 
@@ -592,9 +611,9 @@ the camera needs to be initialized, e.g. a VM-016 on CSI1 (x55):
 
 .. include:: /bsp/peripherals/video.rsti
 
-.. include:: display.rsti
+.. include:: peripherals/display.rsti
 
-.. include:: /bsp/qt5.rsti
+.. include:: /bsp/peripherals/qt5.rsti
 
 .. include:: /bsp/peripherals/display.rsti
 
