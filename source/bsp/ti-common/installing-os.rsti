@@ -170,7 +170,7 @@ Flash e.MMC from USB in Linux
 
 These steps will show how to flash the e.MMC on Linux with a USB stick. You only
 need a complete image saved on the USB stick and a bootable WIC image. (e.g.
-|yocto-imagename|-|yocto-machinename|.|yocto-imageext|). Set the
+|yocto-imagename|-|yocto-machinename|.\ |yocto-imageext|). Set the
 |ref-bootswitch| to SD card.
 
 *  Insert and mount the USB stick:

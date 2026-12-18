@@ -21,8 +21,8 @@ Gparted
 
       host:~$ dmesg | tail
       ...
-      [30436.175412] sd 4:0:0:0: [sdb] 62453760 512-byte logical blocks: (32.0 GB/29.8 GiB)
-      [30436.179846]  sdb: sdb1 sdb2
+      [30436.175412] sd 4:0:0:0: [sde] 62453760 512-byte logical blocks: (32.0 GB/29.8 GiB)
+      [30436.179846]  sde: sde1 sde2
       ...
 
 *  Unmount all SD card partitions.
@@ -41,7 +41,7 @@ Expand rootfs
    Running gparted on host systems which are using resize2fs version 1.46.6 and older
    (e.g. Ubuntu 22.04) are not able to expand the ext4 partition created with Yocto
    Mickledore and newer.
-   This is due to a new default option in resize2fs which causes a incompatibility.
+   This is due to a new default option in resize2fs which causes an incompatibility.
    See `release notes <https://e2fsprogs.sourceforge.net/e2fsprogs-release.html#1.47.0>`_.
 
 *  Choose your SD card device at the drop-down menu on the top right
@@ -60,13 +60,15 @@ Expand rootfs
 
 *  To apply your changes, press the green tick.
 *  Now you can mount the root partition and copy e.g. the
-   |yocto-imagename|-|yocto-machinename|.wic image to it. Then unmount it again:
+   |yocto-imagename|-|yocto-machinename|.\ |yocto-imageext| image to it. Then
+   unmount it again:
 
    .. code-block:: console
       :substitutions:
 
-      host:~$ sudo cp |yocto-imagename|-|yocto-machinename|.wic /mnt/ ; sync
-      host:~$ umount /mnt
+      host:~$ sudo mount /dev/sde2 /mnt
+      host:~$ sudo cp |yocto-imagename|-|yocto-machinename|.|yocto-imageext| /mnt/ ; sync
+      host:~$ sudo umount /mnt
 
 Create the Third Partition
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -88,11 +90,12 @@ Create the Third Partition
 .. image:: /bsp/imx-common/images/gparted8.png
 
 *  Now you can mount the new partition and copy e.g.
-   |yocto-imagename|-|yocto-machinename|.wic image to it. Then unmount it again:
+   |yocto-imagename|-|yocto-machinename|.\ |yocto-imageext| image to it. Then
+   unmount it again:
 
    .. code-block:: console
       :substitutions:
 
       host:~$ sudo mount /dev/sde3 /mnt
-      host:~$ sudo cp |yocto-imagename|-|yocto-machinename|.wic /mnt/ ; sync
-      host:~$ umount /mnt
+      host:~$ sudo cp |yocto-imagename|-|yocto-machinename|.|yocto-imageext| /mnt/ ; sync
+      host:~$ sudo umount /mnt
