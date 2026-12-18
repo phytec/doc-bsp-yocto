@@ -965,7 +965,7 @@ Flashing U-boot Image to eMMC via UUU-Tool
       BOOT_PARTITION_ENABLE: 0x0
       PARTITION_ACCESS: 0x0
 
-   or check :ref:`Disable booting from eMMC boot partitions <emmc-disable-boot-part>`
+   or check `Disable booting from eMMC boot partitions <#emmc-disable-boot-part>`__
    from Linux.
 
    This way the bootloader is still flashed to eMMC BOOT partitions but it is
