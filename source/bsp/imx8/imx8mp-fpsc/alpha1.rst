@@ -67,6 +67,7 @@
 
 .. Devicetree
 .. |dt-carrierboard| replace:: imx8mp-libra-rdk-fpsc
+.. |dt-vendor-dir| replace:: ``arch/arm64/boot/dts/freescale/``
 .. |dt-som| replace:: imx8mp-phycore-fpsc
 
 .. IMX8(MP) specific
@@ -624,7 +625,7 @@ Device Tree Reference for Carrier Board:
 DT representation for I²C RTCs:
 :linux-phytec-imx:`tree/v6.6.52-2.2.0-phy20/arch/arm64/boot/dts/freescale/imx8mp-phycore-fpsc.dtsi#L293`
 
-And the addions on the carrierboard:
+And the additions on the carrierboard:
 :linux-phytec-imx:`tree/v6.6.52-2.2.0-phy20/arch/arm64/boot/dts/freescale/imx8mp-libra-rdk-fpsc.dts#L252`
 
 USB Host Controller

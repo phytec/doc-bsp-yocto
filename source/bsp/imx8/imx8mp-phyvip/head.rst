@@ -64,6 +64,7 @@
 
 .. Devicetree
 .. |dt-carrierboard| replace:: imx8mp-phyflex-phyvip
+.. |dt-vendor-dir| replace:: ``arch/arm64/boot/dts/freescale/``
 .. |dt-expansionboard| replace:: imx8mp-phyflex-phyvip-peb-b-006
 .. |dt-som| replace:: imx8mp-phyflex-fpsc-g-som
 
@@ -536,7 +537,7 @@ Device Tree Reference for Carrier Board:
 DT representation for I²C RTCs:
 :linux-phytec-imx:`tree/v6.12.49-2.2.0-phy/arch/arm64/boot/dts/freescale/imx8mp-phyflex-fpsc-g-som.dtsi#L318`
 
-And the addions on the expansion board:
+And the additions on the expansion board:
 :linux-phytec-imx:`tree/v6.12.49-2.2.0-phy/arch/arm64/boot/dts/freescale/imx8mp-phyflex-phyvip-peb-b-006.dtso#L150`
 
 USB Host Controller

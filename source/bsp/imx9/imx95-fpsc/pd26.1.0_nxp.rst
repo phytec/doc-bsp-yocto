@@ -65,6 +65,7 @@
 
 .. Devicetree
 .. |dt-carrierboard| replace:: imx95-phyflex-libra-rdk
+.. |dt-vendor-dir| replace:: ``arch/arm64/boot/dts/freescale/``
 .. |dt-som| replace:: imx95-phyflex-fpsc-g-som
 .. |dtbo-peb-av-10| replace:: imx95-phyflex-libra-rdk-peb-av-10-ph128800t006-zhc01.dtbo
 

@@ -61,6 +61,7 @@
 
 .. Devicetree
 .. |dt-carrierboard| replace:: imx95-libra-rdk-fpsc
+.. |dt-vendor-dir| replace:: ``arch/arm64/boot/dts/freescale/``
 .. |dt-som| replace:: imx95-phycore-fpsc
 
 .. IMX95 specific
@@ -533,7 +534,7 @@ Device Tree Reference for Carrier Board:
 DT representation for I²C RTCs:
 :linux-phytec-imx:`tree/v6.6.52-2.2.0-phy13/arch/arm64/boot/dts/freescale/imx95-phycore-fpsc.dtsi#L139`
 
-And the addions on the carrierboard:
+And the additions on the carrierboard:
 :linux-phytec-imx:`tree/v6.6.52-2.2.0-phy13/arch/arm64/boot/dts/freescale/imx95-libra-rdk-fpsc.dts#L292`
 
 USB Host Controller

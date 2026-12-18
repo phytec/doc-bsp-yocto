@@ -65,6 +65,7 @@
 
 .. Devicetree
 .. |dt-carrierboard| replace:: k3-am68-phyboard-izar-rdk
+.. |dt-vendor-dir| replace:: ``arch/arm64/boot/dts/ti/``
 .. |dt-som| replace:: k3-am68-phycore-som
 
 .. AM68x specific
@@ -499,7 +500,7 @@ Device Tree Reference for Carrier Board:
 DT representation for I²C RTCs:
 :linux-phytec-ti:`tree/v6.1.80-09.02.00.009-phy/arch/arm64/boot/dts/ti/k3-am68-phycore-som.dtsi#L473`
 
-And the addions on the carrierboard:
+And the additions on the carrierboard:
 :linux-phytec-ti:`tree/v6.1.80-09.02.00.009-phy/arch/arm64/boot/dts/ti/k3-am68-phyboard-izar-rdk.dts#L305`
 
 USB Host Controller

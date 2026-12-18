@@ -35,7 +35,7 @@ Device Tree Structure
    may be mounted or missing on SoM or baseboard (e.g SPI flash or PEB-AV-10)
 
 From the root directory of the Linux Kernel our devicetree files for |socfamily|
-platforms can be found in ``arch/arm64/boot/dts/freescale/``.
+platforms can be found in |dt-vendor-dir|.
 
 Device Tree Overlay
 ...................
@@ -46,7 +46,7 @@ expansion board. They are instead of being added to the device tree as an extra
 include, now applied as an overlay. They also may only contain setting the
 status of a node depending on if it is mounted or not. The device tree overlays
 are placed next to the other device tree files in our Linux kernel repository in
-the folder ``arch/arm64/boot/dts/freescale/``.
+the folder |dt-vendor-dir|.
 
 Available overlays for |yocto-machinename|.conf are:
 

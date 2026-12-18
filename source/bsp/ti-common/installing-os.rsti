@@ -20,8 +20,8 @@ e.MMC and the |ref-bootswitch| is set to **e.MMC**.
 
       target:~$ blkid
 
-   can be run to inspect whether the current setup is affected. If ``mmcblk2p1``
-   and ``mmcblk1p1`` have an identical UUID, the setup is affected.
+   can be run to inspect whether the current setup is affected. If ``mmcblk1p1``
+   and ``mmcblk0p1`` have an identical UUID, the setup is affected.
 
 Flash e.MMC from Network
 ........................

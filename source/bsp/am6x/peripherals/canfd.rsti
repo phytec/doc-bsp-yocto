@@ -4,8 +4,8 @@
 
       target:~$ ip link
 
-   to see the state of the interfaces. The two CAN interfaces should show up as
-   main_mcan0 and main_mcan1.
+   to see the state of the interfaces. The CAN interfaces show up as
+   main_mcan0, main_mcan1 and so on.
 
 *  To get information on main_mcan0, such as bit rate and error counters, type:
 
@@ -89,8 +89,3 @@ To generate random CAN traffic for testing purposes, use cangen:
 
 ``cansend --help`` and ``candump --help`` provide help messages for further information
 on options and usage.
-
-.. warning::
-
-   The mcp2518fd SPI to CANfd supports only baudrates starting from 125kB/s.
-   Slower rates can be selected but may not work correctly.

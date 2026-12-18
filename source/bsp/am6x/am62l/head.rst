@@ -1,18 +1,18 @@
 .. Download links
 .. |dlpage-bsp| replace:: our BSP
-.. _dlpage-bsp: https://www.phytec.de/bsp-download/?bsp=BSP-Yocto-Ampliphy-AM62Lx-ALPHA2
+.. _dlpage-bsp: https://www.phytec.de/bsp-download/?bsp=BSP-Yocto-Ampliphy-AM62Lx-PD26.1.0
 .. |dlpage-bsp-link| replace:: |dlpage-bsp|_
 .. |dlpage-product| replace:: https://www.phytec.de/produkte/system-on-modules/phyflex-am62lx-fpsc/#downloads/
 .. |dl-server| replace:: BSP downloads
 .. _dl-server: https://download.phytec.de/Software/Linux/BSP-Yocto-AM62Lx/
 .. |dl-server-link| replace:: |dl-server|_
 .. |dl-sdk| replace:: SDK downloads
-.. _dl-sdk: https://download.phytec.de/Software/Linux/BSP-Yocto-AM62Lx/BSP-Yocto-Ampliphy-AM62Lx-ALPHA2/sdk/ampliphy-vendor/
+.. _dl-sdk: https://download.phytec.de/Software/Linux/BSP-Yocto-AM62Lx/BSP-Yocto-Ampliphy-AM62Lx-PD26.1.0/sdk/ampliphy-vendor/
 .. |dl-sdk-link| replace:: |dl-sdk|_
-.. |link-image| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-AM62Lx/BSP-Yocto-Ampliphy-AM62Lx-ALPHA2/images/ampliphy-vendor/am62lxx-libra-fpsc-1/phytec-qt6demo-image-am62lxx-libra-fpsc-1.rootfs.wic.xz
-.. |link-partup-package| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-AM62Lx/BSP-Yocto-Ampliphy-AM62Lx-ALPHA2/images/ampliphy-vendor/am62lxx-libra-fpsc-1/phytec-qt6demo-image-am62lxx-libra-fpsc-1.rootfs.partup
-.. |link-boot-tools| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-AM62Lx/BSP-Yocto-Ampliphy-AM62Lx-ALPHA2/images/ampliphy-vendor/am62lxx-libra-fpsc-1/
-.. |link-bsp-images| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-AM62Lx/BSP-Yocto-Ampliphy-AM62Lx-ALPHA2/images/ampliphy-vendor/am62lxx-libra-fpsc-1/
+.. |link-image| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-AM62Lx/BSP-Yocto-Ampliphy-AM62Lx-PD26.1.0/images/ampliphy-vendor/am62lxx-phyflex-libra-rdk-3/phytec-qt6demo-image-am62lxx-phyflex-libra-rdk-3.rootfs.wic.xz
+.. |link-partup-package| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-AM62Lx/BSP-Yocto-Ampliphy-AM62Lx-PD26.1.0/images/ampliphy-vendor/am62lxx-phyflex-libra-rdk-3/phytec-qt6demo-image-am62lxx-phyflex-libra-rdk-3.rootfs.partup
+.. |link-boot-tools| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-AM62Lx/BSP-Yocto-Ampliphy-AM62Lx-PD26.1.0/images/ampliphy-vendor/am62lxx-phyflex-libra-rdk-3/
+.. |link-bsp-images| replace:: https://download.phytec.de/Software/Linux/BSP-Yocto-AM62Lx/BSP-Yocto-Ampliphy-AM62Lx-PD26.1.0/images/ampliphy-vendor/am62lxx-phyflex-libra-rdk-3/
 .. _releasenotes: https://git.phytec.de/phy2octo/tree/releasenotes?h=am62lx
 .. _`static-pdf-dl`: ../../../_static/am62l-fpsc-head.pdf
 
@@ -33,18 +33,18 @@
 
 .. Linux Kernel
 .. |kernel-defconfig| replace:: phytec_ti_defconfig
-.. |kernel-primary-ethernet| replace:: end0
+.. |kernel-primary-ethernet| replace:: end1
 .. |kernel-recipe-path| replace:: meta-phytec/recipes-kernel/linux/linux-phytec-ti_*.bb
 .. |kernel-repo-name| replace:: linux-phytec-ti
 .. |kernel-repo-url| replace:: https://github.com/phytec/linux-phytec-ti
-.. |kernel-socname| replace:: am62l-fpsc
-.. |kernel-tag| replace:: v6.12.35-11.01.05-phy
+.. |kernel-socname| replace:: am62lx
+.. |kernel-tag| replace:: v6.18.59-12.02.00.04-phy5
 .. |emmcdev| replace:: mmcblk0
-.. |led-names| replace:: led-1, led-2 and led-3
-.. |led-example| replace:: led-1
+.. |led-names| replace:: blue, green and red
+.. |led-example| replace:: red:
 
 .. Bootloader
-.. |u-boot-defconfig| replace:: phycore_am62lx_defconfig
+.. |u-boot-defconfig| replace:: am62lx_phyflex_fpsc_g_defconfig
 .. |bootloader-offset| replace:: 32
 .. |bootloader-offset-boot-part| replace:: 0
 .. |u-boot-mmc-flash-offset| replace:: 0x40
@@ -56,37 +56,38 @@
 .. |sdcarddev-uboot| replace:: mmc 1
 
 .. AM62L specific
-.. |u-boot-socname-config| replace:: AM62L_LIBRA
-.. |u-boot-tag| replace:: 11.01.02
+.. |u-boot-socname-config| replace:: PHYFLEX_AM62LX
+.. |u-boot-tag| replace:: v2026.01-12.02.00.04-phy3
 
 .. RAUC
 .. |rauc-manual| replace:: L-1006e.A6 RAUC Update & Device Management Manual
 .. _rauc-manual: https://www.phytec.de/cdocuments/?doc=F4DiM
 
 .. Devicetree
-.. |dt-carrierboard| replace:: k3-am62l3-libra-rdk-fpsc
-.. |dt-som| replace:: k3-am62l-phyflex-fpsc
+.. |dt-carrierboard| replace:: k3-am62l3-phyflex-libra-rdk
+.. |dt-vendor-dir| replace:: ``arch/arm64/boot/dts/ti/``
+.. |dt-som| replace:: k3-am62l-phyflex-fpsc-g-som
 
 .. AM62L specific
-.. |dt-somnetwork| replace:: :linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am62l-phycore-fpsc.dtsi#L148`
-   `
-.. |dt-gpio-expander| replace:: :linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am62l3-libra-rdk-fpsc.dts#L274`
+.. |dt-somnetwork| replace:: :linux-phytec-ti:`tree/v6.18.59-12.02.00.04-phy/arch/arm64/boot/dts/ti/k3-am62l-phyflex-fpsc-g-som.dtsi#L165`
+.. |dt-gpio-expander| replace:: :linux-phytec-ti:`tree/v6.18.59-12.02.00.04-phy/arch/arm64/boot/dts/ti/k3-am62l3-phyflex-libra-rdk.dts#L329` (gpio_expander1)
+   and :linux-phytec-ti:`tree/v6.18.59-12.02.00.04-phy/arch/arm64/boot/dts/ti/k3-am62l3-phyflex-libra-rdk.dts#L364` (gpio_expander2)
 
 .. Yocto
-.. |yocto-bootenv-link| replace:: :yocto-bootenv:`scarthgap`
+.. |yocto-bootenv-link| replace:: :yocto-bootenv:`wrynose`
 .. |yocto-bsp-name| replace:: BSP-Yocto-AM62Lx-FPSC
 .. _yocto-bsp-name: `dl-server`_
-.. |yocto-codename| replace:: Scarthgap
+.. |yocto-codename| replace:: Wrynose
 .. |yocto-distro| replace:: ampliphy-vendor
 .. |yocto-imagename| replace:: phytec-qt6demo-image
 .. |yocto-imageext| replace:: rootfs.wic.xz
-.. |yocto-machinename| replace:: am62lxx-libra-fpsc-1
-.. |yocto-manifestname| replace:: BSP-Yocto-Ampliphy-AM62Lx-ALPHA2
+.. |yocto-machinename| replace:: am62lxx-phyflex-libra-rdk-3
+.. |yocto-manifestname| replace:: BSP-Yocto-Ampliphy-AM62Lx-PD26.1.0
 .. |yocto-manifestname-master| replace:: BSP-Yocto-Ampliphy-AM62Lx-master
 .. |yocto-manifestname-y| replace:: BSP-Yocto-Ampliphy-AM62Lx-PD26.1.y
-.. |yocto-ref-manual| replace:: :ref:`Yocto Reference Manual (scarthgap) <yocto-man-scarthgap>`
-.. |yocto-ref-manual-kernel-and-bootloader-conf| replace:: :ref:`Yocto Reference Manual <yocto-man-scarthgap-kernel-and-bootloader-conf>`
-.. |yocto-sdk-rev| replace::  BSP-Yocto-Ampliphy-AM62Lx-ALPHA2
+.. |yocto-ref-manual| replace:: :ref:`Yocto Reference Manual (wrynose) <yocto-man-wrynose>`
+.. |yocto-ref-manual-kernel-and-bootloader-conf| replace:: :ref:`Yocto Reference Manual <yocto-man-wrynose-kernel-and-bootloader-conf>`
+.. |yocto-sdk-rev| replace:: 6.0.5
 .. |yocto-sdk-a-core| replace:: aarch64
 
 .. Ref Substitutions
@@ -103,9 +104,9 @@
 
 .. AM62L specific
 .. |sbc-network| replace::
-   The device tree set up for EQOS Ethernet IP core where the PHY is populated
+   The device tree setup for the CPSW3G port where the PHY is populated
    on the |sbc| can be found here:
-   :linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am62l3-libra-rdk-fpsc.dts#L213`.
+   :linux-phytec-ti:`tree/v6.18.59-12.02.00.04-phy/arch/arm64/boot/dts/ti/k3-am62l3-phyflex-libra-rdk.dts#L305`.
 
 .. |ref-serial| replace:: :ref:`X27 <am62l-fpsc-head-components>`
 .. |ref-S5| replace:: :ref:`S5 <am62l-fpsc-head-components>`
@@ -129,12 +130,12 @@
 
 The table below shows the Compatible BSPs for this manual:
 
-==================== ================ ================ ================= ==========
+==================== ================ ================ ================= ==============
 Compatible BSPs      BSP Release Type Yocto Version    BSP Release Date  BSP Status
 
-==================== ================ ================ ================= ==========
-|yocto-manifestname| Alpha            |yocto-codename| 2025/07/10        Released
-==================== ================ ================ ================= ==========
+==================== ================ ================ ================= ==============
+|yocto-manifestname| Major            |yocto-codename| 2026/12/31        In Development
+==================== ================ ================ ================= ==============
 
 .. include:: /bsp/intro.rsti
 
@@ -167,8 +168,23 @@ First Start-up
 *  To boot from an SD card, the |ref-bootswitch| needs to be set to the following
    position:
 
-   .. image:: /bsp/images/dipswitch-4-1000.svg
-      :scale: 400%
+   .. list-table::
+      :header-rows: 1
+      :stub-columns: 1
+
+      *  -  PCB Revision
+
+         -  1618.1a
+
+         -  1618.3 and later
+
+      *  -  SD card
+
+         -  .. image:: /bsp/images/dipswitch-4-1000.svg
+               :scale: 400%
+
+         -  .. image:: /bsp/images/dipswitch-tristate-4-mpmp.svg
+               :scale: 300%
 
 *  Insert the SD card
 *  Connect the target and the host with **USB-C** on |ref-debugusbconnector|
@@ -188,15 +204,16 @@ First Start-up
 
 *  **u-boot.img**: U-Boot bootloader image
 *  **oftree**: Default kernel device tree
-*  **ti-boot3.bin**: First stage bootloader (R5 SPL)
-*  **tispl.bin**: Secondary program loader (SPL)
+*  **tiboot3.bin**: First boot stage loaded by the ROM (TF-A BL1, DDR
+   initialization)
+*  **tispl.bin**: Second boot stage (TIFS, TF-A BL31, OP-TEE, U-Boot SPL)
 *  **bl1.bin**: ARM Trusted Firmware binary
 *  **bl31.bin**: ARM Trusted Firmware binary
 *  **fitImage**: Linux kernel FIT image
 *  **fitImage-its\*.its**
 *  **Image**: Linux kernel image
 *  **Image.config**: Kernel configuration
-*  **k3-am62l32-libra-fpsc*.dtb**: Kernel device tree file
+*  **k3-am62l3-phyflex-libra-rdk*.dtb**: Kernel device tree file
 *  **phytec-qt6demo-image\*.tar.gz**: Root file system
 *  **phytec-qt6demo-image\*.rootfs.wic.xz**: compressed SD card image
 
@@ -212,10 +229,12 @@ Bootmode Switch (S1)
 
 .. tip::
 
-   Hardware revision baseboard: 1618.1
+   Hardware revision baseboard: 1618.3 (previous revision: 1618.1a)
 
 The |sbc| features a boot switch with four individually switchable ports to
-select the |som| default bootsource.
+select the |som| default bootsource. From PCB revision 1618.3 the boot switch
+is a tri-state switch; the previous revision 1618.1a used a two-position
+switch.
 
 .. _am62l-fpsc-head-bootswitch:
 .. include:: bootmode-switch.rsti
@@ -256,23 +275,19 @@ Get the needed binaries
 .......................
 
 To build the bootloader, you need to **copy** these **files** to your |u-boot-repo-name|
-**build directory** and rename them to fit with *mkimage* script:
+**build directory**:
 
-*  **ARM Trusted firmware binaries**:
+*  **Required binaries**:
       * bl1.bin
       * bl31.bin
-      * binary blobs
+      * TI firmware
+      * tee.bin
 
 If you already built our BSP with Yocto, you can get the
-bl1.bin, bl31.bin and binary blobs from the directory mentioned
+bl1.bin, bl31.bin, TI firmware and tee.bin from the directory mentioned
 here: |ref-bsp-images|
 
 Or you can download the files here: |link-boot-tools|
-
-.. warning::
-
-   Make sure you rename the files you need so that they are compatible with the
-   *mkimage tool*.
 
 Build the bootloader
 ....................
@@ -283,7 +298,7 @@ Build tiboot3.bin, tispl.bin and u-boot.img:
       :substitutions:
 
       host:~/|u-boot-repo-name|$ make |u-boot-defconfig|
-      host:~/|u-boot-repo-name|$ make BL1=/path/to/bl1.bin BL31=/path/to/bl31.bin BINMAN_INDIRS=/path/to/binary_blobs
+      host:~/|u-boot-repo-name|$ make BL1=/path/to/bl1.bin BL31=/path/to/bl31.bin TEE=/path/to/tee.bin BINMAN_INDIRS=/path/to/firmware
 
 .. include:: /bsp/ti-common/development/standalone_build_u-boot_binman.rsti
    :start-after: .. get-binaries-marker
@@ -294,8 +309,6 @@ Build tiboot3.bin, tispl.bin and u-boot.img:
 .. include:: /bsp/ti-common/development/netboot.rsti
 
 .. include:: /bsp/development/development_manifests.rsti
-
-.. include:: /bsp/development/master_manifest.rsti
 
 .. _am62l-fpsc-head-format-sd:
 
@@ -311,7 +324,7 @@ Build tiboot3.bin, tispl.bin and u-boot.img:
 .. code-block::
    :substitutions:
 
-   k3-am62l3-libra-fpsc-lvds-ac209.dtbo
+   k3-am62l3-phyflex-libra-lvds-ac209.dtbo
 
 .. _am62l-fpsc-head-ubootexternalenv:
 .. include:: /bsp/dt-overlays.rsti
@@ -325,11 +338,11 @@ Build tiboot3.bin, tispl.bin and u-boot.img:
 .. include:: /bsp/peripherals/pin-muxing.rsti
 
 The following is an example of the pin muxing of the UART0 device in
-|dt-carrierboard|.dtsi:
+|dt-carrierboard|.dts:
 
 .. code-block::
 
-   main_uart0_pins_default: main-uart0-default-pins {
+   uart0_pins_default: uart0-default-pins {
       pinctrl-single,pins = <
          AM62LX_IOPAD(0x01b4, PIN_INPUT, 0)      /* (D13) UART0_RXD */
          AM62LX_IOPAD(0x01b8, PIN_OUTPUT, 0)     /* (C13) UART0_TXD */
@@ -345,7 +358,7 @@ for the pad, i.e. which peripheral signal is connected to it. In this case, 0
 corresponds to the default mux option for UART0.
 
 The device tree representation for UART0 pinmuxing:
-:linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am62l3-libra-rdk-fpsc.dts#L150`
+:linux-phytec-ti:`tree/v6.18.59-12.02.00.04-phy/arch/arm64/boot/dts/ti/k3-am62l3-phyflex-libra-rdk.dts#L260`
 
 RS232
 -----
@@ -378,7 +391,7 @@ Hardware Manual section UARTs. The switch |ref-S5| need to be set correctly.
       host:~$ cat /dev/ttyUSB2
 
 The device tree representation for RS232:
-:linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am62l3-libra-rdk-fpsc.dts#L327`
+:linux-phytec-ti:`tree/v6.18.59-12.02.00.04-phy/arch/arm64/boot/dts/ti/k3-am62l3-phyflex-libra-rdk.dts#L541`
 
 .. _am62l-fpsc-head-network:
 
@@ -388,14 +401,8 @@ Network
 |sbc|-|soc| provides two ethernet interfaces. A gigabit Ethernet is provided by our
 module and board.
 
-.. warning::
-
-   The naming convention of the Ethernet interfaces in the hardware (ETH0
-   and ETH1) do not align with the network interfaces (end0 and end1) in
-   Linux. So, be aware of these differences:
-
-   | ETH1 = end0
-   | ETH0 = end1
+The Ethernet interfaces ETH1 and ETH2 on the |sbc| correspond to the
+network interfaces end1 and end2 in Linux.
 
 .. include:: /bsp/peripherals/network.rsti
    :end-before: .. kernel-network-environment-marker
@@ -423,12 +430,12 @@ device must then be configured as follows:
 .. include:: /bsp/peripherals/sd-card.rsti
 
 DT configuration for the MMC (SD card slot) interface can be found here:
-:linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am62l-phycore-fpsc.dtsi#L272`
+:linux-phytec-ti:`tree/v6.18.59-12.02.00.04-phy/arch/arm64/boot/dts/ti/k3-am62l-phyflex-fpsc-g-som.dtsi#L200`
 and
-:linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am62l3-libra-rdk-fpsc.dts#L355`
+:linux-phytec-ti:`tree/v6.18.59-12.02.00.04-phy/arch/arm64/boot/dts/ti/k3-am62l3-phyflex-libra-rdk.dts#L484`
 
 DT configuration for the e.MMC interface can be found here:
-:linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am62l-phycore-fpsc.dtsi#L263`
+:linux-phytec-ti:`tree/v6.18.59-12.02.00.04-phy/arch/arm64/boot/dts/ti/k3-am62l-phyflex-fpsc-g-som.dtsi#L189`
 
 .. include:: emmc.rsti
 
@@ -506,7 +513,7 @@ DT configuration for the e.MMC interface can be found here:
 
 The definition of the SPI master node in the device tree can be found here:
 
-:linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am62l3-libra-rdk-fpsc.dts#L335`
+:linux-phytec-ti:`tree/v6.18.59-12.02.00.04-phy/arch/arm64/boot/dts/ti/k3-am62l3-phyflex-libra-rdk.dts#L464`
 
 .. include:: gpios.rsti
 
@@ -530,22 +537,23 @@ ADC_IN7        10
 .. note::
    On AM62L, only ADC_IN0 to ADC_IN3 are available for use. ADC_IN4 to ADC_IN7
    are not connected internally. This limitation also applies to the
-   current/voltage sensing functionality.
+   current/voltage sensing functionality. The external SPI ADC is connected to
+   all 8 channels.
 
 .. include:: /bsp/peripherals/current_voltage_sensing_libra.rsti
 
 .. include:: /bsp/peripherals/leds.rsti
 
 Device tree configuration for the User I/O configuration can be found here:
-:linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am62l3-libra-rdk-fpsc.dts#L251`
+:linux-phytec-ti:`tree/v6.18.59-12.02.00.04-phy/arch/arm64/boot/dts/ti/k3-am62l3-phyflex-libra-rdk.dts#L408`
 
 .. include:: /bsp/peripherals/i2c-bus.rsti
 
 General I²C bus configuration from SoM (e.g. |dt-som|.dtsi):
-:linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am62l-phycore-fpsc.dtsi#L172`
+:linux-phytec-ti:`tree/v6.18.59-12.02.00.04-phy/arch/arm64/boot/dts/ti/k3-am62l-phyflex-fpsc-g-som.dtsi#L205`
 
 General I²C bus configuration from carrierboard (e.g. |dt-carrierboard|.dts)
-:linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am62l3-libra-rdk-fpsc.dts#L233`
+:linux-phytec-ti:`tree/v6.18.59-12.02.00.04-phy/arch/arm64/boot/dts/ti/k3-am62l3-phyflex-libra-rdk.dts#L324`
 
 EEPROM
 ------
@@ -562,7 +570,7 @@ On the |som| SoM:
    *  Purpose: Factory configuration for board identification
 
 Device Tree Reference for SoM EEPROMs:
-:linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am62l-phycore-fpsc.dtsi#L249`
+:linux-phytec-ti:`tree/v6.18.59-12.02.00.04-phy/arch/arm64/boot/dts/ti/k3-am62l-phyflex-fpsc-g-som.dtsi#L283`
 
 And on the |sbc| carrier board:
 
@@ -573,17 +581,21 @@ And on the |sbc| carrier board:
    *  Purpose: Reserved for carrier board identification
 
 Device Tree Reference for Carrier Board:
-:linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am62l3-libra-rdk-fpsc.dts#L238`
+:linux-phytec-ti:`tree/v6.18.59-12.02.00.04-phy/arch/arm64/boot/dts/ti/k3-am62l3-phyflex-libra-rdk.dts#L351`
 
 .. include:: /bsp/peripherals/eeprom.rsti
 
 .. include:: /bsp/peripherals/rtc.rsti
+   :end-before: .. rtc_wakealarm_start_label
+
+.. include:: /bsp/peripherals/rtc.rsti
+   :start-after: .. rtc_parameter_start_label
 
 DT representation for I²C RTCs:
-:linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am62l-phycore-fpsc.dtsi#L257`
+:linux-phytec-ti:`tree/v6.18.59-12.02.00.04-phy/arch/arm64/boot/dts/ti/k3-am62l-phyflex-fpsc-g-som.dtsi#L291`
 
-And the addions on the carrierboard:
-:linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am62l3-libra-rdk-fpsc.dts#L228`
+And the additions on the carrierboard:
+:linux-phytec-ti:`tree/v6.18.59-12.02.00.04-phy/arch/arm64/boot/dts/ti/k3-am62l3-phyflex-libra-rdk.dts#L319`
 
 USB Host Controller
 -------------------
@@ -598,12 +610,12 @@ connected to a USB 2.0 PHY.
 .. include:: /bsp/peripherals/usb-host.rsti
 
 DT representation for USB Host:
-:linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am62l3-libra-rdk-fpsc.dts#L382`
+:linux-phytec-ti:`tree/v6.18.59-12.02.00.04-phy/arch/arm64/boot/dts/ti/k3-am62l3-phyflex-libra-rdk.dts#L569`
 
 CAN FD
 ------
 
-The |sbc| has two CAN interfaces supporting CAN FD. They are supported by the
+The |sbc| has three CAN interfaces supporting CAN FD. They are supported by the
 Linux standard CAN framework which builds upon then the Linux network layer.
 Using this framework, the CAN interfaces behave like an ordinary Linux network
 device, with some additional features special to CAN. More information can be
@@ -612,15 +624,16 @@ documentation: https://www.kernel.org/doc/html/latest/networking/can.html
 
 .. note::
 
-   The switches S6 and S7 are switching the 120 Ohm bus termination resistors.
+   The switches S6, S7 and S8 are switching the 120 Ohm bus termination resistors.
    For proper functionality of the CAN FD interface, the bus needs to be
    terminated. If no external bus termination resistors are mounted, the
-   switches S6 (for CAN FD1) and S7 (for CAN FD2) need to be set to ON.
+   switches S6 (for CAN FD1), S7 (for CAN FD2) and S8 (for CAN FD3) need to be
+   set to ON.
 
 .. include:: ../peripherals/canfd.rsti
 
 Device Tree CAN configuration of |dt-carrierboard|.dts:
-:linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am62l3-libra-rdk-fpsc.dts#L306`
+:linux-phytec-ti:`tree/v6.18.59-12.02.00.04-phy/arch/arm64/boot/dts/ti/k3-am62l3-phyflex-libra-rdk.dts#L443`
 
 .. include:: /bsp/peripherals/video.rsti
 
@@ -631,7 +644,7 @@ Device Tree CAN configuration of |dt-carrierboard|.dts:
 .. include:: /bsp/peripherals/display.rsti
 
 Device tree description of LVDS-0 can be found here:
-:linux-phytec-ti:`tree/v6.12.35-11.01.05-phy/arch/arm64/boot/dts/ti/k3-am62l3-libra-fpsc-lvds-ac209.dtso#L16`
+:linux-phytec-ti:`tree/v6.18.59-12.02.00.04-phy/arch/arm64/boot/dts/ti/k3-am62l3-phyflex-libra-lvds-ac209.dtso#L16`
 
 .. include:: /bsp/am6x/peripherals/pm.rsti
 
