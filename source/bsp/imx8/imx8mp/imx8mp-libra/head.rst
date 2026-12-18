@@ -506,7 +506,7 @@ and
 DT configuration for the e.MMC interface can be found here:
 :linux-phytec-imx:`tree/v6.12.49-2.2.0-phy11/arch/arm64/boot/dts/freescale/imx8mp-phyflex-fpsc-g-som.dtsi#L831`
 
-.. include:: ../imx8mp-pollux/peripherals/emmc.rsti
+.. include:: ../peripherals/emmc.rsti
 
 .. include:: /bsp/imx8/peripherals/spi-master.rsti
   :end-before: .. peripherals-spi-nor-flash-marker

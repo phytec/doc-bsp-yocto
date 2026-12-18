@@ -570,7 +570,7 @@ DT configuration for the MMC (SD card slot) interface can be found here:
 DT configuration for the eMMC interface can be found here:
 :linux-phytec-imx:`tree/v6.6.52-2.2.2-phy10/arch/arm64/boot/dts/freescale/imx8mp-phycore-som.dtsi#L214`
 
-.. include:: peripherals/emmc.rsti
+.. include:: ../peripherals/emmc.rsti
 
 .. include:: /bsp/imx8/peripherals/spi-master.rsti
 
