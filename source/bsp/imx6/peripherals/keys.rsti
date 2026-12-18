@@ -1,0 +1,25 @@
+Keys
+----
+
+With *gpio-keys*, the Linux kernel can interpret GPIO signals as virtual
+keyboard events. Some carrier boards have buttons that can be used with the
+*gpio-keys* driver. Pushing a button triggers an interrupt, which causes the
+system to handle the corresponding keyboard event. To display the key events in
+ASCII format, use ``evtest``.
+
+*  To show the available input devices, run:
+
+   .. code-block:: console
+
+      target:~$ evtest
+      No device specified, trying to scan all of /dev/input/event*
+      Available devices:
+      /dev/input/event0:      gpio-keys
+      Select the device event number [0-0]:
+
+*  Select the input device *gpio-keys*.
+*  Listening to the device with ``cat`` prints the raw output:
+
+   .. code-block:: console
+
+      target:~$ cat /dev/input/event0

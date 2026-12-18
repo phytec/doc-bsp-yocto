@@ -7,6 +7,8 @@ programmed with only a U-Boot by default. You can get all sources from the
 |dl-server-link| page. This chapter explains how to flash a BSP image
 to SD card and how to start the board.
 
+.. getting-started-intro-marker
+
 There are several ways to flash an image to SD card or even e.MMC. Most notably
 using simple, sequential writing with the Linux command line tool ``dd``. An
 alternative way is to use PHYTEC's system initialization program called
@@ -128,10 +130,14 @@ and make sure to place the file ``<IMAGENAME>-<MACHINE>.wic.bmap`` alongside
 the regular WIC image file, so bmaptool knows which blocks to write and which
 to skip.
 
+.. getting-started-bmaptool-warning-marker
+
 .. warning::
    *bmaptool* only overwrites the areas of an SD card where image data is
    located. This means that a previously written U-Boot environment may still be
    available after writing the image.
+
+.. getting-started-partup-marker
 
 Using partup
 ............
@@ -156,6 +162,8 @@ Further usage of partup is explained at its `official documentation website
    or newer to SD-Card. This is due to a new default option in resize2fs which causes an
    incompatibility. See `release notes <https://e2fsprogs.sourceforge.net/e2fsprogs-release.html#1.47.0>`_.
 
+.. getting-started-partup-note-marker
+
 .. note::
    *partup* has the advantage of allowing to clear specific raw areas in the
    MMC user area, which is used in our provided partup packages to erase any
@@ -165,6 +173,8 @@ Further usage of partup is explained at its `official documentation website
    Another key advantage of partup over other flashing tools is that it allows
    configuring MMC specific parts, like writing to eMMC boot partitions, without
    the need to call multiple other commands when writing.
+
+.. getting-started-dd-marker
 
 Using ``dd``
 ............

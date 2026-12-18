@@ -1,0 +1,82 @@
+Watchdog
+--------
+
+The PHYTEC |soc| modules include a hardware watchdog that is able to reset the
+board when the system hangs. This section explains how to enable the watchdog
+in barebox to monitor the kernel boot and how the watchdog is used in Linux by
+systemd to check for system hangs and during reboot. By default, the watchdog
+is disabled in barebox and enabled by systemd in Linux.
+
+The |som| uses its PMIC as a hardware watchdog (``/dev/watchdog0``). This
+results in a limited value range for the watchdog timeout. The following
+values are available:
+
+.. code-block::
+
+   0 s (disabled)
+   2 s
+   4 s
+   8 s
+   16 s
+   32 s
+   65 s
+   131 s
+
+Timeout values different from those in the list above are rounded up to the
+next bigger timeout value.
+
+The |soc| features an internal watchdog that **cannot** be used, since the PMIC
+on the |som| needs to be reset correctly when a watchdog triggers. This cannot
+be guaranteed with the internal watchdog of the |soc|.
+
+Watchdog Support in barebox
+...........................
+
+The watchdog is enabled when the boot command is launched. The timeout of the
+watchdog is set with the non-volatile variable ``boot.watchdog_timeout``. The
+default value is 0 (watchdog disabled).
+
+*  To change the value, edit the file ``boot.watchdog_timeout``:
+
+   .. code-block::
+
+      barebox:/ edit /env/nv/boot.watchdog_timeout
+
+*  Or change the variable with the ``nv`` command:
+
+   .. code-block::
+
+      barebox:/ nv boot.watchdog_timeout=<time, e.g. 32s>
+
+*  Then save the changes with ``saveenv``.
+
+It is also possible to enable the watchdog manually at the barebox prompt using
+the ``wd <timeout>`` command. Executing the ``wd`` command without any parameter
+retriggers the watchdog. The watchdog can be disabled again with ``wd 0``.
+
+Watchdog Support in systemd
+...........................
+
+systemd has included hardware watchdog support since version 183. The BSP
+activates watchdog support by default with the file ``10-watchdog.conf`` in
+``/usr/lib/systemd/system.conf.d/`` (BSP source:
+``meta-ampliphy/recipes-core/systemd/systemd-conf/10-watchdog.conf``):
+
+.. code-block::
+
+   [Manager]
+   RuntimeWatchdogSec=60
+   RebootWatchdogSec=120
+
+*RuntimeWatchdogSec* defines the timeout value of the watchdog, while
+*RebootWatchdogSec* defines the timeout when the system is rebooted. To change
+or disable (value 0) these settings, create a drop-in file with a higher number
+in ``/etc/systemd/system.conf.d/``, e.g.
+``/etc/systemd/system.conf.d/20-watchdog.conf``. More detailed information about
+hardware watchdogs under systemd can be found at
+https://0pointer.de/blog/projects/watchdog.html.
+
+.. tip::
+
+   If the watchdog is enabled in barebox, it continues running in Linux, so
+   there is no need to also enable it with systemd.

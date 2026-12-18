@@ -1,0 +1,36 @@
+Changing MTD Partitions
+.......................
+
+For Memory Technology Devices (MTD) like NAND Flash or SPI NOR Flash, the
+partitions are defined only in the device tree of barebox. barebox writes them
+into the kernel device tree during boot, so only the barebox device tree needs
+to be adapted to change the partition table. barebox also has a mechanism to
+overwrite partitions at runtime.
+
+barebox holds an internal list of partitions that is initialized with the
+partition table from the barebox device tree. This list is used later on to fix
+up the device tree of the kernel and can be overwritten in the barebox shell or
+with a script before booting the kernel.
+
+*  To print the partitions, type:
+
+   .. code-block::
+
+      barebox:/ echo $<mtddevice>.partitions
+
+   Example:
+
+   .. code-block::
+
+      barebox:/ echo $nand0.partitions
+      16M(barebox),1M(barebox-environment),1007M(root)
+
+*  To overwrite the partitions, change the partitions variable:
+
+   .. code-block::
+
+      barebox:/ m25p0.partitions=1M(barebox),128k(barebox-environment),128k(oftree),15104k(kernel)
+
+Adding and deleting partitions by overwriting the partitions variable is
+possible. But do **not** touch the barebox and barebox-environment partitions.
+Those must **not** be changed at runtime.

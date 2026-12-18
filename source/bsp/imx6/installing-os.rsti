@@ -1,0 +1,1273 @@
+Installing the OS
+=================
+
+This section explains how to select the boot source of the board and how to
+use the barebox bootloader to flash the images to the NAND Flash, e.MMC and SPI
+NOR Flash from the network, a USB stick, an SD card and via USB DFU. The RAUC
+update mechanism is also introduced.
+
+.. installing-os-bootmode-switch-marker
+
+To boot from NAND Flash or e.MMC, make sure that the BSP image is flashed
+correctly to the NAND Flash or e.MMC and the |ref-bootswitch| is set to
+**NAND or e.MMC**.
+
+.. installing-os-booting-usb-marker
+
+Booting from USB OTG (Serial Downloader)
+........................................
+
+The |soc| ROM code is capable of downloading a bootloader from the USB OTG
+interface ("Serial Downloader" in the |soc| Reference Manual). This is useful
+as a last resort for recovery of a broken bootloader or for rapid barebox
+development.
+
+The tool needed for this is ``imx-usb-loader``. It is part of the barebox
+sources. You can use any current mainline barebox version for this (see
+`Getting barebox
+<https://www.barebox.org/doc/latest/user/barebox.html#getting-barebox>`_).
+
+*  Load the default configuration in the barebox source directory:
+
+   .. code-block:: console
+      :substitutions:
+
+      host:~$ make ARCH=arm |barebox-defconfig|
+
+*  In order to activate ``imx-usb-loader``, type:
+
+   .. code-block:: console
+
+      host:~$ make ARCH=arm menuconfig
+
+   and enable **Host Tools --> imx-usb-loader** (ARCH_IMX_USBLOADER). The tool
+   needs the libusb development package on the host, e.g. ``libusb-1.0-0-dev``
+   on Ubuntu.
+
+*  Now, compile the ``imx-usb-loader``:
+
+   .. code-block:: console
+
+      host:~$ make ARCH=arm CROSS_COMPILE=<prefix of your arm cross toolchain> scripts/
+
+There is also a Yocto recipe, with all the needed dependencies, which automates
+the build process.
+
+*  To compile the ``imx-usb-loader`` with Yocto, go to the build directory and
+   type:
+
+   .. code-block:: console
+
+      host:~/yocto/build$ bitbake barebox-hosttools
+
+If you built the tool from the barebox source directory, the tool can be found
+in ``scripts/imx/imx-usb-loader``. If Yocto was used, the tool can be found as
+``imx-usb-loader-<barebox version>`` in the ``deploy-<DISTRO>/tools`` directory
+of your Yocto build directory.
+
+To load the bootloader to the module, execute the following sequence:
+
+*  Connect your target to your host PC via USB OTG.
+*  Set the |ref-bootswitch| to **SD card** and remove the SD card. The ROM code
+   then enters *Serial Downloader* mode.
+*  As the boot configuration is not read during a soft reset, perform a power
+   cycle.
+*  Finally, execute the ``imx-usb-loader``:
+
+   .. code-block:: console
+
+      host:~$ sudo scripts/imx/imx-usb-loader barebox.bin
+
+After that, you should see the barebox boot messages on the serial console.
+
+.. installing-os-booting-spi-nor-marker
+
+Booting from SPI NOR Flash
+..........................
+
+The |som| is optionally populated with an SPI NOR Flash. The |ref-bootswitch|
+cannot select the SPI NOR Flash as boot source. For more information on booting
+from SPI NOR Flash, refer to the hardware manual and schematics or contact
+PHYTEC support. The SPI NOR Flash is usually quite small, so only the bootloader,
+the Linux kernel and the device tree can be stored. The root filesystem is taken
+from NAND Flash or e.MMC, depending on what is populated. How to flash the SPI
+NOR Flash is described in |ref-flash-spi-nor|.
+
+.. installing-os-flash-nand-marker
+
+Flash NAND Flash
+----------------
+
+The NAND Flash is flashed from barebox. The images can be loaded from the
+network, a USB stick, an SD card or via USB DFU. The bootloader can also be
+updated from a running Linux.
+
+Flash NAND Flash from Network
+.............................
+
+Set up the development host as described in |ref-setup-network-host| and
+configure the network in barebox as described in
+|ref-target-network|. On startup, barebox mounts the TFTP server to
+``/mnt/tftp``. Do not get confused when doing an ``ls`` on the ``/mnt/tftp``
+folder. The TFTP protocol does not support anything like ``ls``, so the folder
+will appear to be empty.
+
+Copy the images from the build directory (see |ref-bsp-images|) to the TFTP
+directory of the host. The commands below expect the root filesystem image to be
+named ``rootfs.ubifs``:
+
+.. code-block:: console
+
+   host:~$ sudo cp barebox.bin zImage oftree /srv/tftp/
+   host:~$ sudo cp <IMAGENAME>-<MACHINE>.rootfs.ubifs /srv/tftp/rootfs.ubifs
+
+To update the bootloader, use the ``barebox_update`` command. This provides a
+handler that automatically erases and flashes two copies of the barebox image
+into the NAND Flash. This makes the system more robust against ECC issues. If
+one block is corrupted, the ROM loader uses the next block. This handler also
+creates an FCB table in the NAND. The FCB table is needed by the ROM loader to
+boot from NAND.
+
+**Update barebox:**
+
+*  Type:
+
+   .. code-block::
+
+      barebox:/ barebox_update -t nand /mnt/tftp/barebox.bin
+
+   ``barebox_update`` shows the image metadata and asks for confirmation.
+   Type ``y`` to start the update.
+
+*  We also recommend erasing the environment of the old barebox. Otherwise,
+   barebox will continue using the old environment:
+
+   .. code-block::
+
+      barebox:/ erase /dev/nand0.barebox-environment.bb
+
+*  After erasing the environment, you have to reset your board:
+
+   .. code-block::
+
+      barebox:/ reset
+
+**Update the kernel and device tree:**
+
+*  Create UBI volumes for the Linux kernel, the device tree and the root
+   filesystem in NAND:
+
+   .. code-block::
+
+      barebox:/ ubiformat /dev/nand0.root
+      barebox:/ ubiattach /dev/nand0.root
+      barebox:/ ubimkvol -t static /dev/nand0.root.ubi kernel 16M
+      barebox:/ ubimkvol -t static /dev/nand0.root.ubi oftree 1M
+      barebox:/ ubimkvol -t dynamic /dev/nand0.root.ubi root 0
+
+*  Now get the Linux kernel and device tree from your TFTP server and store
+   them in the NAND Flash:
+
+   .. code-block::
+
+      barebox:/ ubiupdatevol /dev/nand0.root.ubi.kernel /mnt/tftp/zImage
+      barebox:/ ubiupdatevol /dev/nand0.root.ubi.oftree /mnt/tftp/oftree
+
+   .. tip::
+
+      If you get the message ``/mnt/tftp/zImage has unknown filesize, this is
+      not supported``, copy the Linux kernel and the device tree with ``cp``
+      first:
+
+      .. code-block::
+
+         barebox:/ cp /mnt/tftp/zImage .
+         barebox:/ cp /mnt/tftp/oftree .
+         barebox:/ ubiupdatevol /dev/nand0.root.ubi.kernel zImage
+         barebox:/ ubiupdatevol /dev/nand0.root.ubi.oftree oftree
+
+   .. tip::
+
+      If you get the message ``failed to start update: Invalid argument`` when
+      running ``ubiupdatevol``, the volume size may be too small. Adjust its
+      size in the ``ubimkvol`` step.
+
+**Update the root filesystem:**
+
+*  To flash the Linux root filesystem into NAND, use:
+
+   .. code-block::
+
+      barebox:/ cp -v /mnt/tftp/rootfs.ubifs /dev/nand0.root.ubi.root
+
+*  Set the |ref-bootswitch| to **NAND or e.MMC**, if necessary, and reset your
+   board.
+
+.. installing-os-flash-nand-usb-marker
+
+Flash NAND Flash from USB stick
+...............................
+
+To update the software from a USB stick, the drive needs to hold all
+required images (barebox, kernel, device tree and root filesystem). Copy the
+required images to the USB stick, preferably on a FAT partition. Any
+other filesystem supported by the bootloader works too. The commands below
+expect the images to be named ``barebox.bin``, ``zImage``, ``oftree`` and
+``rootfs.ubifs`` (renamed from ``<IMAGENAME>-<MACHINE>.rootfs.ubifs``).
+
+*  To update from the USB stick, boot the system from any bootable
+   device.
+*  Press any key to stop autoboot.
+*  Plug in the USB stick containing the images. barebox supports vfat
+   and ext4 (read-only).
+*  Check the USB bus with the following command:
+
+   .. code-block::
+
+      barebox:/ usb
+
+   This should print output like this:
+
+   .. code-block::
+
+      usb: USB: scanning bus for devices...
+      usb1: Bus 001 Device 001: ID 0000:0000 EHCI Host Controller
+      usb1-0: Bus 001 Device 002: ID 0951:1666 DataTraveler 3.0
+      usb-storage usb1-0: registering as disk0 (usbdisk0)
+      usb: 2 USB Device(s) found
+      usb: 1 unconfigured OTG controller(s) were not scanned
+
+   If the USB stick is inserted during boot, it might not be detected
+   the first time. In this case, execute the ``usb`` command twice. This
+   creates the device ``disk0`` and its partitions in ``/dev``:
+
+   .. code-block::
+
+      barebox:/ ls /dev/disk0*
+      /dev/disk0      /dev/disk0.0
+
+*  Mount the filesystem with the following commands:
+
+   .. code-block::
+
+      barebox:/ mkdir /mnt/usb
+      barebox:/ mount /dev/disk0.0 /mnt/usb/
+
+.. tip::
+
+   The disk number of the USB stick is enumerated and can vary. Make sure
+   that you mount the correct disk device. The ``usb`` command returns the used
+   disk index.
+
+To flash the images to the NAND Flash from a USB stick, the same commands as
+for flashing from the network are used. Only the paths need to be adapted.
+
+**Update barebox:**
+
+*  To update barebox, type:
+
+   .. code-block::
+
+      barebox:/ barebox_update -t nand /mnt/usb/barebox.bin
+
+   ``barebox_update`` shows the image metadata and asks for confirmation.
+   Type ``y`` to start the update.
+
+*  We also recommend erasing the environment of the old barebox. Otherwise,
+   barebox will continue using the old environment:
+
+   .. code-block::
+
+      barebox:/ erase /dev/nand0.barebox-environment.bb
+
+*  After erasing the environment, you have to reset your board:
+
+   .. code-block::
+
+      barebox:/ reset
+
+**Update the kernel and device tree:**
+
+*  Create UBI volumes for the Linux kernel, the device tree and the root
+   filesystem in NAND:
+
+   .. code-block::
+
+      barebox:/ ubiformat /dev/nand0.root
+      barebox:/ ubiattach /dev/nand0.root
+      barebox:/ ubimkvol -t static /dev/nand0.root.ubi kernel 16M
+      barebox:/ ubimkvol -t static /dev/nand0.root.ubi oftree 1M
+      barebox:/ ubimkvol -t dynamic /dev/nand0.root.ubi root 0
+
+*  Now get the Linux kernel and device tree from your USB stick and store
+   them in the NAND Flash:
+
+   .. code-block::
+
+      barebox:/ ubiupdatevol /dev/nand0.root.ubi.kernel /mnt/usb/zImage
+      barebox:/ ubiupdatevol /dev/nand0.root.ubi.oftree /mnt/usb/oftree
+
+**Update the root filesystem:**
+
+*  To flash the Linux root filesystem to NAND, use:
+
+   .. code-block::
+
+      barebox:/ cp -v /mnt/usb/rootfs.ubifs /dev/nand0.root.ubi.root
+
+*  Set the |ref-bootswitch| to **NAND or e.MMC**, if necessary, and reset your
+   board.
+
+.. installing-os-flash-nand-sd-card-marker
+
+Flash NAND Flash from SD card
+.............................
+
+To update the software from an SD card, you need an SD card that holds all
+required images (barebox, kernel, device tree and root filesystem). Using an
+SD card that was flashed with the ``.wic`` image from Yocto is not possible out
+of the box since the FAT partition holding the kernel and device tree image is
+not big enough to hold the root filesystem images.
+
+A new partitioning scheme is created for the SD card. The SD card holds barebox
+in 8 MiB of unpartitioned space at the first sectors, so that it is still
+possible to boot from this SD card. A FAT partition that holds all required
+images (including a copy of the barebox image) follows.
+
+Use the following procedure with ``fdisk`` under Linux:
+
+*  First, delete all existing partitions on the SD card and then create a new
+   primary FAT partition with partition id C. When creating the new partition,
+   you must leave 8 MiB of free space at the beginning of the card. With the
+   command ``F`` on an unpartitioned disk, ``fdisk`` tells you where the first
+   sector on the disk begins. If, for example, the first sector begins at 2048
+   and each sector is 512 bytes, then 8 MiB / 512 bytes = 16384 sectors.
+   Therefore, your first sector should begin at 18432 to leave 8 MiB of free
+   space. The FAT partition needs to be at least big enough to hold all the
+   required images. The partition can cover the rest of the SD card.
+*  Remove and reinsert the card. Otherwise, Linux will not recognize the new
+   partitions created in the previous step.
+*  Create a file system on the partition (replace ``sde`` with your device):
+
+   .. code-block:: console
+
+      host:~$ sudo mkfs.vfat /dev/sde1
+
+*  Write barebox in front of the partition (replace ``sde`` with your device):
+
+   .. code-block:: console
+
+      host:~$ sudo dd if=barebox.bin of=/dev/sde bs=512 skip=2 seek=2 conv=fsync
+
+*  Mount the FAT partition and copy all required images to it (replace ``sde``
+   with your device):
+
+   .. code-block:: console
+
+      host:~$ sudo mkdir -p /media/boot
+      host:~$ sudo mount /dev/sde1 /media/boot
+      host:~$ sudo cp barebox.bin zImage oftree /media/boot
+      host:~$ sudo cp <IMAGENAME>-<MACHINE>.rootfs.ubifs /media/boot/rootfs.ubifs
+
+*  After copying, unmount the FAT partition and insert the SD card into your
+   board:
+
+   .. code-block:: console
+
+      host:~$ sudo umount /media/boot
+
+To update the board from an SD card, the SD card must be mounted after the board
+is powered and the boot sequence is stopped at the bootloader prompt. If the
+board is booted from the SD card, the card is already mounted automatically
+under ``/mnt/mmc/``. Otherwise, mount the SD card in barebox with:
+
+.. code-block::
+   :substitutions:
+
+   barebox:/ detect |sdcarddev-barebox|
+
+It is then also mounted under ``/mnt/mmc/`` if it was partitioned as described
+above. In any other case, the partition needs to be mounted manually.
+
+To flash the images to the NAND Flash from the SD card, the same commands as
+for flashing from the network are used. Only the paths need to be adapted.
+
+**Update barebox:**
+
+*  To update barebox, type:
+
+   .. code-block::
+
+      barebox:/ barebox_update -t nand /mnt/mmc/barebox.bin
+
+   ``barebox_update`` shows the image metadata and asks for confirmation.
+   Type ``y`` to start the update.
+
+*  We also recommend erasing the environment of the old barebox. Otherwise,
+   barebox will continue using the old environment:
+
+   .. code-block::
+
+      barebox:/ erase /dev/nand0.barebox-environment.bb
+
+*  After erasing the environment, you have to reset your board:
+
+   .. code-block::
+
+      barebox:/ reset
+
+**Update the kernel and device tree:**
+
+*  Create UBI volumes for the Linux kernel, the device tree and the root
+   filesystem in NAND:
+
+   .. code-block::
+
+      barebox:/ ubiformat /dev/nand0.root
+      barebox:/ ubiattach /dev/nand0.root
+      barebox:/ ubimkvol -t static /dev/nand0.root.ubi kernel 16M
+      barebox:/ ubimkvol -t static /dev/nand0.root.ubi oftree 1M
+      barebox:/ ubimkvol -t dynamic /dev/nand0.root.ubi root 0
+
+*  Now get the Linux kernel and device tree from your SD card and store them in
+   the NAND Flash:
+
+   .. code-block::
+
+      barebox:/ ubiupdatevol /dev/nand0.root.ubi.kernel /mnt/mmc/zImage
+      barebox:/ ubiupdatevol /dev/nand0.root.ubi.oftree /mnt/mmc/oftree
+
+**Update the root filesystem:**
+
+*  To flash the Linux root filesystem to NAND, use:
+
+   .. code-block::
+
+      barebox:/ cp -v /mnt/mmc/rootfs.ubifs /dev/nand0.root.ubi.root
+
+*  Set the |ref-bootswitch| to **NAND or e.MMC**, if necessary, and reset your
+   board.
+
+.. installing-os-flash-nand-dfu-marker
+
+Flash NAND Flash via USB DFU
+............................
+
+To update the software with the USB DFU (Device Firmware Upgrade) mechanism, the
+``dfu-util`` tool needs to be installed on the host:
+
+.. code-block:: console
+
+   host:~$ sudo apt install dfu-util
+
+The DFU mechanism works by exporting the device or file to be updated in the
+bootloader via the DFU gadget. Then the corresponding file is sent from the host
+with the ``dfu-util`` tool. The bootloader DFU gadget, together with the
+``dfu-util`` tool, only supports updating a single file at once. To update
+multiple files, the DFU gadget in the bootloader has to be restarted for each
+file.
+
+The general approach is as follows:
+
+*  Connect the USB OTG port of the board to your host PC.
+*  Boot to the bootloader and stop the boot process.
+*  Activate peripheral mode for the USB OTG port.
+*  Create a folder for downloaded files in case files cannot be copied to a
+   device directly (e.g. ``barebox.bin``, which needs to be updated with the
+   ``barebox_update`` command).
+*  Start the USB DFU gadget for the first file to download.
+*  Run the ``dfu-util`` tool on the host to download the file.
+*  After completion, stop the DFU gadget in the bootloader with
+   ``usbgadget -d``.
+*  Start the USB DFU gadget for the next file.
+*  Repeat until all required files are downloaded.
+
+To update the NAND Flash, boot the target and stop the boot process in the
+bootloader.
+
+**Update barebox:**
+
+*  Create a folder for the files to download and start the DFU gadget:
+
+   .. code-block::
+
+      barebox:/ mkdir /files
+      barebox:/ otg.mode=peripheral
+      barebox:/ usbgadget -D '/files/barebox.bin(barebox)src'
+
+*  Now the barebox image can be downloaded from the host:
+
+   .. code-block:: console
+
+      host:~$ sudo dfu-util -a barebox -D barebox.bin
+
+*  After the download has completed, stop the DFU gadget in the bootloader with
+   ``usbgadget -d``.
+*  Then update barebox with the ``barebox_update`` command:
+
+   .. code-block::
+
+      barebox:/ barebox_update -t nand /files/barebox.bin
+
+   ``barebox_update`` shows the image metadata and asks for confirmation.
+   Type ``y`` to start the update.
+
+*  We also recommend erasing the environment of the old barebox. Otherwise,
+   barebox will continue using the old environment:
+
+   .. code-block::
+
+      barebox:/ erase /dev/nand0.barebox-environment.bb
+
+*  After erasing the environment, you have to reset your board:
+
+   .. code-block::
+
+      barebox:/ reset
+
+**Update the kernel and device tree:**
+
+*  Create UBI volumes for the Linux kernel, the device tree and the root
+   filesystem in NAND:
+
+   .. code-block::
+
+      barebox:/ ubiformat /dev/nand0.root
+      barebox:/ ubiattach /dev/nand0.root
+      barebox:/ ubimkvol -t static /dev/nand0.root.ubi kernel 16M
+      barebox:/ ubimkvol -t static /dev/nand0.root.ubi oftree 1M
+      barebox:/ ubimkvol -t dynamic /dev/nand0.root.ubi root 0
+
+*  Get the Linux kernel via USB DFU:
+
+   .. code-block::
+
+      barebox:/ mkdir /files
+      barebox:/ otg.mode=peripheral
+      barebox:/ usbgadget -D '/files/zImage(kernel)src'
+
+   .. code-block:: console
+
+      host:~$ sudo dfu-util -a kernel -D zImage
+
+*  After the download has completed, stop the DFU gadget with
+   ``usbgadget -d`` and write the kernel into the NAND Flash:
+
+   .. code-block::
+
+      barebox:/ ubiupdatevol /dev/nand0.root.ubi.kernel /files/zImage
+
+*  Get the device tree via USB DFU:
+
+   .. code-block::
+
+      barebox:/ usbgadget -D '/files/oftree(oftree)src'
+
+   .. code-block:: console
+
+      host:~$ sudo dfu-util -a oftree -D oftree
+
+*  After the download has completed, stop the DFU gadget with
+   ``usbgadget -d`` and write the device tree into the NAND Flash:
+
+   .. code-block::
+
+      barebox:/ ubiupdatevol /dev/nand0.root.ubi.oftree /files/oftree
+
+**Update the root filesystem:**
+
+*  The Linux root filesystem can be written directly to NAND:
+
+   .. code-block::
+
+      barebox:/ usbgadget -D '/dev/nand0.root.ubi.root(root)r'
+
+   .. code-block:: console
+
+      host:~$ sudo dfu-util -a root -D <IMAGENAME>-<MACHINE>.rootfs.ubifs
+
+   .. warning::
+
+      The root filesystem is written directly to the NAND Flash. If the
+      download fails, the root filesystem is only partially written and can be
+      corrupted.
+
+*  After the download has completed, stop the DFU gadget with
+   ``usbgadget -d``.
+*  Set the |ref-bootswitch| to **NAND or e.MMC**, if necessary, and reset your
+   board.
+
+Flash barebox to NAND Flash from Linux Userspace
+................................................
+
+To update barebox on the NAND Flash from within Linux userspace, the ``kobs-ng``
+tool is used. It implements the same fail-safe update mechanism that is used by
+the ``barebox_update`` command in barebox. The new barebox image needs to be
+copied to the target first.
+
+The whole NAND Flash is registered as ``mtd0`` (*gpmi-nand*), so the barebox
+partition is ``mtd1`` and the barebox-environment partition is ``mtd2``. Check
+the MTD numbers with ``cat /proc/mtd``:
+
+.. code-block:: console
+
+   target:~$ cat /proc/mtd
+   dev:    size   erasesize  name
+   mtd0: 40000000 00020000 "gpmi-nand"
+   mtd1: 01000000 00020000 "barebox"
+   mtd2: 00100000 00020000 "barebox-environment"
+   mtd3: 3ef00000 00020000 "root"
+   [...]
+
+To update barebox, type:
+
+.. code-block:: console
+
+   target:~$ kobs-ng init --search_exponent=1 --chip_0_device_path=/dev/mtd1 barebox.bin
+   Cannot open BCH geometry node: "/sys/kernel/debug/gpmi-nand/bch_geometry", but we can calculate it ourselves.
+
+The message about the BCH geometry node is harmless. ``kobs-ng`` calculates the
+geometry itself.
+
+.. warning::
+
+   Always pass the barebox partition with ``--chip_0_device_path``. Without it,
+   ``kobs-ng`` uses ``/dev/mtd0``, which is the whole NAND Flash, and writes
+   the second copy of the bootloader into the root filesystem partition.
+
+We also recommend erasing the environment of the old barebox. Otherwise, the
+new barebox will still use the old environment:
+
+.. code-block:: console
+
+   target:~$ flash_erase /dev/mtd2 0 0
+
+After a reboot or power cycle, the new barebox will be used.
+
+.. installing-os-flash-emmc-marker
+
+Flash e.MMC
+-----------
+
+The e.MMC is flashed from barebox. The images can be loaded from the network,
+a USB stick, an SD card or via USB DFU. From an SD card, the e.MMC can also be
+flashed in Linux. The bootloader can also be updated from a running Linux.
+
+Flash e.MMC from Network
+........................
+
+Set up the development host as described in |ref-setup-network-host| and
+configure the network in barebox as described in
+|ref-target-network|. On startup, barebox mounts the TFTP server to
+``/mnt/tftp``. Do not get confused when doing an ``ls`` on the ``/mnt/tftp``
+folder. The TFTP protocol does not support anything like ``ls``, so the folder
+will appear to be empty.
+
+Copy the images from the build directory (see |ref-bsp-images|) to the TFTP
+directory of the host, e.g. ``/srv/tftp``.
+
+From a high-level point of view, an e.MMC device is like an SD card. Therefore,
+it is possible to flash the image ``<IMAGENAME>-<MACHINE>.rootfs.wic`` from the
+Yocto build system directly to the e.MMC. The image contains the bootloader,
+kernel, device trees and root filesystem.
+
+*  To flash the SD card image, use:
+
+   .. code-block::
+      :substitutions:
+
+      barebox:/ detect |emmcdev-barebox|
+      barebox:/ cp -v /mnt/tftp/<IMAGENAME>-<MACHINE>.rootfs.wic /dev/|emmcdev-barebox|
+
+   .. tip::
+
+      After flashing the SD card image, the root filesystem does not use all
+      available space on the device. To enlarge the file system, see
+      *Resizing ext4 Root Filesystem* in |ref-emmc|.
+
+*  If you only want to update the bootloader on the e.MMC, use:
+
+   .. code-block::
+
+      barebox:/ barebox_update -l
+
+   to find the correct update target and:
+
+   .. code-block::
+      :substitutions:
+
+      barebox:/ barebox_update -t |emmcdev-barebox| /mnt/tftp/barebox.bin
+
+   to update the target.
+
+   ``barebox_update`` shows the image metadata and asks for confirmation.
+   Type ``y`` to start the update.
+
+*  We also recommend erasing the environment of the old barebox. Otherwise,
+   barebox will continue using the old environment:
+
+   .. code-block::
+      :substitutions:
+
+      barebox:/ erase /dev/|emmcdev-barebox|.barebox-environment
+
+*  You should also check the boot configuration of the e.MMC device:
+
+   .. code-block::
+      :substitutions:
+
+      barebox:/ detect |emmcdev-barebox|
+      barebox:/ devinfo |emmcdev-barebox|
+
+   The ``cp`` command writes the bootloader to the *user* area of the e.MMC.
+   Therefore, the value of ``boot`` must be ``disabled`` or ``user``:
+
+   .. code-block::
+
+      [...]
+      Parameters:
+        boot: user (type: enum) (values: "disabled", "boot0", "boot1", "user")
+        boot_ack: 0 (type: bool)
+        [...]
+
+   If the value is neither ``disabled`` nor ``user``, the |soc| ROM code loads
+   the bootloader from the selected e.MMC boot partition (``boot0`` or
+   ``boot1``) and not the one you have just written. The ``cp`` command does not
+   change this setting. Set it to ``user`` with:
+
+   .. code-block::
+      :substitutions:
+
+      barebox:/ |emmcdev-barebox|.boot=user
+
+*  To start the new barebox with the default environment, reset your board:
+
+   .. code-block::
+
+      barebox:/ reset
+
+*  To update the kernel and device tree, use:
+
+   .. code-block::
+
+      barebox:/ ls /mnt/emmc
+      barebox:/ cp /mnt/tftp/zImage /mnt/emmc/
+      barebox:/ cp /mnt/tftp/oftree /mnt/emmc/
+
+*  Set the |ref-bootswitch| to **NAND or e.MMC**, if necessary, and reset your
+   board.
+
+Flash e.MMC from USB stick
+..........................
+
+Prepare and mount the USB stick as described in the first part of
+|ref-flash-nand-usb|.
+
+Either update the entire ``.wic`` image:
+
+.. code-block::
+   :substitutions:
+
+   barebox:/ detect |emmcdev-barebox|
+   barebox:/ cp -v /mnt/usb/<IMAGENAME>-<MACHINE>.rootfs.wic /dev/|emmcdev-barebox|
+
+or update barebox, the kernel and the device tree separately:
+
+*  Update barebox:
+
+   .. code-block::
+      :substitutions:
+
+      barebox:/ barebox_update -t |emmcdev-barebox| /mnt/usb/barebox.bin
+
+   ``barebox_update`` shows the image metadata and asks for confirmation.
+   Type ``y`` to start the update.
+
+*  We also recommend erasing the environment of the old barebox. Otherwise,
+   barebox will continue using the old environment:
+
+   .. code-block::
+      :substitutions:
+
+      barebox:/ erase /dev/|emmcdev-barebox|.barebox-environment
+
+*  After erasing the environment, you have to reset your board:
+
+   .. code-block::
+
+      barebox:/ reset
+
+*  Update the kernel and device tree (mount the USB stick again as
+   described above after the reset):
+
+   .. code-block::
+      :substitutions:
+
+      barebox:/ detect |emmcdev-barebox|
+      barebox:/ cp /mnt/usb/zImage /mnt/emmc/
+      barebox:/ cp /mnt/usb/oftree /mnt/emmc/
+
+*  Set the |ref-bootswitch| to **NAND or e.MMC**, if necessary, and reset your
+   board.
+
+.. tip::
+
+   The root filesystem can only be updated with an update of the entire
+   ``.wic`` image.
+
+Flash e.MMC from SD card
+........................
+
+Even if no network is available, you can update the e.MMC from an SD card.
+The SD card has to hold the images. Because the WIC image is quite large, it
+does not fit into the FAT partition of an SD card flashed with the WIC image.
+There are two ways to prepare the SD card:
+
+*  Flash the WIC image to the SD card, then enlarge its root partition or create
+   a third partition and copy the images to it, as described in
+   |ref-format-sd|. The e.MMC can then be flashed from Linux or from
+   barebox.
+*  Create an SD card with one large FAT partition as described in the first
+   part of |ref-flash-nand-sd-card|. The e.MMC can then be flashed from
+   barebox.
+
+Flash e.MMC from SD card in Linux on Target
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+You can flash the e.MMC from Linux running from the SD card. You only need the
+partup package, or the WIC image with its ``.bmap`` file, saved on the SD card.
+Use the images of the machine that matches your module with e.MMC (see
+|ref-supported-hardware|).
+
+*  Boot Linux from the SD card. Either set the |ref-bootswitch| to **SD card**,
+   or stop the boot process in barebox and boot from the SD card with:
+
+   .. code-block::
+
+      barebox:/ boot mmc
+
+*  Mount the third partition of the SD card and show the saved image files:
+
+   .. code-block:: console
+      :substitutions:
+
+      target:~$ mount /dev/|sdcarddev|p3 /mnt
+      target:~$ ls /mnt
+      lost+found/
+      <IMAGENAME>-<MACHINE>.rootfs.partup
+      <IMAGENAME>-<MACHINE>.rootfs.wic
+      <IMAGENAME>-<MACHINE>.rootfs.wic.bmap
+
+   If you copied the images to the root partition instead, they are located in
+   ``/`` and the partition does not need to be mounted.
+
+*  Write the image to the |som| e.MMC (MMC device |emmcdev| **without**
+   partition) using `partup`_:
+
+   .. code-block:: console
+      :substitutions:
+
+      target:~$ partup install /mnt/<IMAGENAME>-<MACHINE>.rootfs.partup /dev/|emmcdev|
+
+   Flashing the partup package has the advantage of using the full capacity of
+   the e.MMC device, adjusting partitions accordingly.
+
+   .. note::
+
+      Alternatively, ``bmaptool`` may be used instead:
+
+      .. code-block:: console
+         :substitutions:
+
+         target:~$ bmaptool copy /mnt/<IMAGENAME>-<MACHINE>.rootfs.wic /dev/|emmcdev|
+
+      Keep in mind that the root partition does not make use of the full space
+      when flashing with ``bmaptool``.
+
+   Neither ``partup`` nor ``bmaptool`` erases a previously written barebox
+   environment. To start with the default environment, erase it as described
+   in |ref-emmc-barebox-linux|.
+
+*  Set the |ref-bootswitch| to **NAND or e.MMC**, if necessary, and reset your
+   board.
+
+Flash e.MMC from SD card in barebox on Target
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+To flash the images to the e.MMC from the SD card, the same commands as for
+flashing from the network are used. Only the paths need to be adapted.
+
+Either update the entire ``.wic`` image. If the image is on the third partition
+of an SD card prepared as described in |ref-format-sd|, use:
+
+.. code-block::
+   :substitutions:
+
+   barebox:/ detect |sdcarddev-barebox|
+   barebox:/ detect |emmcdev-barebox|
+   barebox:/ cp -v /mnt/|sdcarddev-barebox|.2/<IMAGENAME>-<MACHINE>.rootfs.wic /dev/|emmcdev-barebox|
+
+If you copied the image to the root partition instead, replace ``.2`` with
+``.1`` in the path. If the image is on the FAT partition
+of an SD card prepared as described in |ref-flash-nand-sd-card|, use
+``/mnt/mmc/<IMAGENAME>-<MACHINE>.rootfs.wic``.
+
+Or update barebox, the kernel and the device tree separately. For this, the SD
+card has to be prepared as described in |ref-flash-nand-sd-card|:
+
+*  Update barebox:
+
+   .. code-block::
+      :substitutions:
+
+      barebox:/ barebox_update -t |emmcdev-barebox| /mnt/mmc/barebox.bin
+
+   ``barebox_update`` shows the image metadata and asks for confirmation.
+   Type ``y`` to start the update.
+
+*  We also recommend erasing the environment of the old barebox. Otherwise,
+   barebox will continue using the old environment:
+
+   .. code-block::
+      :substitutions:
+
+      barebox:/ erase /dev/|emmcdev-barebox|.barebox-environment
+
+*  After erasing the environment, you have to reset your board:
+
+   .. code-block::
+
+      barebox:/ reset
+
+*  Update the kernel and device tree:
+
+   .. code-block::
+      :substitutions:
+
+      barebox:/ detect |sdcarddev-barebox|
+      barebox:/ detect |emmcdev-barebox|
+      barebox:/ cp /mnt/mmc/zImage /mnt/emmc/
+      barebox:/ cp /mnt/mmc/oftree /mnt/emmc/
+
+*  Set the |ref-bootswitch| to **NAND or e.MMC**, if necessary, and reset your
+   board.
+
+.. tip::
+
+   The root filesystem can only be updated with an update of the entire
+   ``.wic`` image.
+
+Flash e.MMC via USB DFU
+.......................
+
+Prepare the host and follow the general approach described in the first part
+of |ref-flash-nand-dfu|.
+
+To update the e.MMC, boot the target and stop the boot process in the
+bootloader.
+
+*  Configure the USB OTG port as a peripheral and start the USB DFU gadget to
+   write a WIC image to the e.MMC:
+
+   .. code-block::
+      :substitutions:
+
+      barebox:/ detect |emmcdev-barebox|
+      barebox:/ otg.mode=peripheral
+      barebox:/ usbgadget -D '/dev/|emmcdev-barebox|(emmc)r'
+
+*  Now the SD card image can be downloaded from the host:
+
+   .. code-block:: console
+
+      host:~$ sudo dfu-util -a emmc -D <IMAGENAME>-<MACHINE>.rootfs.wic
+
+   .. warning::
+
+      The SD card image is written directly to the e.MMC. If the download
+      fails, the e.MMC is only partially written and can be corrupted.
+
+*  After the download has completed, stop the DFU gadget with
+   ``usbgadget -d``.
+*  Set the |ref-bootswitch| to **NAND or e.MMC**, if necessary, and reset your
+   board.
+
+.. installing-os-emmc-barebox-linux-marker
+
+Flash barebox to e.MMC from Linux Userspace
+...........................................
+
+To update the bootloader on the e.MMC from within Linux userspace, the ``dd``
+command is used.
+
+The |soc| ROM code expects the bootloader at a specific offset from the
+beginning of the e.MMC. The partition table lies in front of that offset, so
+make sure not to overwrite it. Copy the bootloader to the e.MMC with:
+
+.. code-block:: console
+   :substitutions:
+
+   target:~$ dd if=barebox.bin of=/dev/|emmcdev| bs=512 skip=2 seek=2 conv=fsync
+
+We also recommend erasing the environment of the old barebox. Otherwise, the
+new barebox will still use the old environment:
+
+.. code-block:: console
+   :substitutions:
+
+   target:~$ dd if=/dev/zero of=/dev/|emmcdev| bs=128k count=1 seek=7
+
+After a reboot or power cycle, the new barebox will be used.
+
+.. installing-os-flash-spi-nor-marker
+
+Flash SPI NOR Flash
+-------------------
+
+The SPI NOR Flash is flashed from barebox. The images can be loaded from the
+network, a USB stick, an SD card or via USB DFU.
+
+Flash SPI NOR Flash from Network
+................................
+
+Set up the development host as described in |ref-setup-network-host| and
+configure the network in barebox as described in
+|ref-target-network|. On startup, barebox mounts the TFTP server to
+``/mnt/tftp``. Do not get confused when doing an ``ls`` on the ``/mnt/tftp``
+folder. The TFTP protocol does not support anything like ``ls``, so the folder
+will appear to be empty.
+
+Copy the images from the build directory (see |ref-bsp-images|) to the TFTP
+directory of the host, e.g. ``/srv/tftp``.
+
+**Update barebox:**
+
+*  To update the bootloader in the SPI NOR Flash from the network, type:
+
+   .. code-block::
+
+      barebox:/ erase /dev/m25p0.barebox
+      barebox:/ cp /mnt/tftp/barebox.bin /dev/m25p0.barebox
+
+*  We also recommend erasing the environment of the old barebox. Otherwise,
+   barebox will continue using the old environment:
+
+   .. code-block::
+
+      barebox:/ erase /dev/m25p0.barebox-environment
+
+*  After erasing the environment, you have to reset your board:
+
+   .. code-block::
+
+      barebox:/ reset
+
+**Update the kernel and device tree:**
+
+*  The kernel and device tree are updated with the regular ``erase`` and ``cp``
+   commands:
+
+   .. code-block::
+
+      barebox:/ erase /dev/m25p0.kernel
+      barebox:/ cp /mnt/tftp/zImage /dev/m25p0.kernel
+      barebox:/ erase /dev/m25p0.oftree
+      barebox:/ cp /mnt/tftp/oftree /dev/m25p0.oftree
+
+**Update the root filesystem:**
+
+*  As the root filesystem is too big to fit into the SPI NOR Flash, the root
+   filesystem is taken from NAND Flash or e.MMC. To update it, see
+   |ref-flash-nand| or |ref-flash-emmc|.
+*  Change the boot configuration of your board to SPI NOR boot, if necessary,
+   and reset your board.
+
+Flash SPI NOR Flash from USB stick
+..................................
+
+Prepare and mount the USB stick as described in the first part of
+|ref-flash-nand-usb|.
+
+To update the images on the SPI NOR Flash from a USB stick, the same
+commands as for updating from the network are used. Only the paths need to be
+adapted.
+
+**Update barebox:**
+
+*  To update barebox, type:
+
+   .. code-block::
+
+      barebox:/ erase /dev/m25p0.barebox
+      barebox:/ cp /mnt/usb/barebox.bin /dev/m25p0.barebox
+
+*  We also recommend erasing the environment of the old barebox. Otherwise,
+   barebox will continue using the old environment:
+
+   .. code-block::
+
+      barebox:/ erase /dev/m25p0.barebox-environment
+
+*  After erasing the environment, you have to reset your board:
+
+   .. code-block::
+
+      barebox:/ reset
+
+**Update the kernel and device tree:**
+
+*  The kernel and device tree are updated with the regular ``erase`` and ``cp``
+   commands:
+
+   .. code-block::
+
+      barebox:/ erase /dev/m25p0.kernel
+      barebox:/ cp /mnt/usb/zImage /dev/m25p0.kernel
+      barebox:/ erase /dev/m25p0.oftree
+      barebox:/ cp /mnt/usb/oftree /dev/m25p0.oftree
+
+**Update the root filesystem:**
+
+*  As the root filesystem is too big to fit into the SPI NOR Flash, the root
+   filesystem is taken from NAND Flash or e.MMC. To update it, see
+   |ref-flash-nand| or |ref-flash-emmc|.
+*  Change the boot configuration of your board to SPI NOR boot, if necessary,
+   and reset your board.
+
+Flash SPI NOR Flash from SD card
+................................
+
+Prepare the SD card as described in the first part of
+|ref-flash-nand-sd-card|.
+
+**Update barebox:**
+
+*  To update barebox, type:
+
+   .. code-block::
+
+      barebox:/ erase /dev/m25p0.barebox
+      barebox:/ cp /mnt/mmc/barebox.bin /dev/m25p0.barebox
+
+*  We also recommend erasing the environment of the old barebox. Otherwise,
+   barebox will continue using the old environment:
+
+   .. code-block::
+
+      barebox:/ erase /dev/m25p0.barebox-environment
+
+*  After erasing the environment, you have to reset your board:
+
+   .. code-block::
+
+      barebox:/ reset
+
+**Update the kernel and device tree:**
+
+*  The kernel and device tree are updated with the regular ``erase`` and ``cp``
+   commands:
+
+   .. code-block::
+
+      barebox:/ erase /dev/m25p0.kernel
+      barebox:/ cp /mnt/mmc/zImage /dev/m25p0.kernel
+      barebox:/ erase /dev/m25p0.oftree
+      barebox:/ cp /mnt/mmc/oftree /dev/m25p0.oftree
+
+**Update the root filesystem:**
+
+*  As the root filesystem is too big to fit into the SPI NOR Flash, the root
+   filesystem is taken from NAND Flash or e.MMC. To update it, see
+   |ref-flash-nand| or |ref-flash-emmc|.
+*  Change the boot configuration of your board to SPI NOR boot, if necessary,
+   and reset your board.
+
+Flash SPI NOR Flash via USB DFU
+...............................
+
+Prepare the host and follow the general approach described in the first part
+of |ref-flash-nand-dfu|.
+
+To update the SPI NOR Flash, boot the target and stop the boot process in the
+bootloader.
+
+**Update barebox:**
+
+*  First erase the existing barebox:
+
+   .. code-block::
+
+      barebox:/ erase /dev/m25p0.barebox
+
+*  Configure the USB OTG port as a peripheral and start the USB DFU gadget to
+   write barebox:
+
+   .. code-block::
+
+      barebox:/ otg.mode=peripheral
+      barebox:/ usbgadget -D '/dev/m25p0.barebox(barebox)sr'
+
+   .. code-block:: console
+
+      host:~$ sudo dfu-util -a barebox -D barebox.bin
+
+*  After the download has completed, stop the DFU gadget with
+   ``usbgadget -d``.
+*  We also recommend erasing the environment of the old barebox. Otherwise,
+   barebox will continue using the old environment:
+
+   .. code-block::
+
+      barebox:/ erase /dev/m25p0.barebox-environment
+
+*  After erasing the environment, you have to reset your board:
+
+   .. code-block::
+
+      barebox:/ reset
+
+**Update the kernel and device tree:**
+
+*  Erase the existing kernel partition and start the DFU gadget for the kernel
+   image:
+
+   .. code-block::
+
+      barebox:/ erase /dev/m25p0.kernel
+      barebox:/ otg.mode=peripheral
+      barebox:/ usbgadget -D '/dev/m25p0.kernel(kernel)sr'
+
+   .. code-block:: console
+
+      host:~$ sudo dfu-util -a kernel -D zImage
+
+*  After the download has completed, stop the DFU gadget with
+   ``usbgadget -d``.
+*  Erase the existing device tree partition and start the DFU gadget for the
+   device tree:
+
+   .. code-block::
+
+      barebox:/ erase /dev/m25p0.oftree
+      barebox:/ usbgadget -D '/dev/m25p0.oftree(oftree)sr'
+
+   .. code-block:: console
+
+      host:~$ sudo dfu-util -a oftree -D oftree
+
+*  After the download has completed, stop the DFU gadget with
+   ``usbgadget -d``.
+
+**Update the root filesystem:**
+
+*  As the root filesystem is too big to fit into the SPI NOR Flash, the root
+   filesystem is taken from NAND Flash or e.MMC. To update it, see
+   |ref-flash-nand| or |ref-flash-emmc|.
+*  Change the boot configuration of your board to SPI NOR boot, if necessary,
+   and reset your board.
+
+RAUC
+----
+
+The RAUC (Robust Auto-Update Controller) mechanism is supported by this BSP.
+For more information about RAUC, see the |rauc-manual|.

@@ -1,0 +1,112 @@
+Framebuffer
+...........
+
+Displays connected to PHYTEC carrier boards can be accessed through an emulated
+framebuffer device ``/dev/fb0``.
+
+.. tip::
+
+   Stop the Weston display manager before evaluating the framebuffer device:
+
+   .. code-block:: console
+
+      target:~$ systemctl stop weston.service
+
+*  To run a simple test of the framebuffer, execute:
+
+   .. code-block:: console
+
+      target:~$ fbtest
+
+   This shows various test patterns on the display.
+
+*  Information about the framebuffer's resolution can be obtained with:
+
+   .. code-block:: console
+
+      target:~$ fbset
+      mode "800x480-0"
+              # D: 0.000 MHz, H: 0.000 kHz, V: 0.000 Hz
+              geometry 800 480 800 480 32
+              timings 0 0 0 0 0 0 0
+              accel false
+              rgba 8/16,8/8,8/0,0/0
+      endmode
+
+   .. tip::
+
+      ``fbset`` cannot be used to change the display resolution or color depth.
+      To change the resolution of the framebuffer, the underlying display
+      resolution has to be changed, for instance with a kernel command line
+      argument (see |ref-display-resolution|).
+
+*  To query the color depth of the framebuffer emulation, type:
+
+   .. code-block:: console
+
+      target:~$ cat /sys/class/graphics/fb0/bits_per_pixel
+      32
+
+*  To change the color depth of the framebuffer emulation, use a kernel command
+   line argument. By default, barebox sets the color depth to 32 bit. For
+   instance, to set it to 16 bit, run the following commands in the
+   bootloader:
+
+   .. code-block::
+
+      barebox:/ nv linux.bootargs.fb="imxdrm.legacyfb_depth=16"
+      barebox:/ saveenv
+
+.. display-resolution-marker
+
+Display Resolution
+..................
+
+For displays with variable resolution, the resolution can be changed by
+supplying the desired resolution as a kernel command line argument during boot.
+But first, the correct interface name needs to be determined.
+
+*  To get the names of the available video interfaces, execute:
+
+   .. code-block:: console
+
+      target:~$ ls -1 /sys/class/drm/
+      card0
+      card0-DPI-1
+      card0-HDMI-A-1
+      card1
+      renderD128
+      version
+
+   The suffixes of ``card0-*`` are the identifiers that must be used to
+   configure the corresponding interface. Interfaces like ``card0-DPI-1`` (the
+   parallel display, e.g. PEB-AV-18) or ``card0-LVDS-1`` are only listed if the
+   corresponding display is enabled.
+
+*  For example, to set the HDMI interface to 1024 x 768 pixels and 32 bits per
+   pixel, set the following kernel argument in the bootloader:
+
+   .. code-block::
+
+      barebox:/ nv linux.bootargs.video="video=HDMI-A-1:1024x768-32"
+      barebox:/ saveenv
+
+*  The available resolutions can be queried with:
+
+   .. code-block:: console
+
+      target:~$ modetest -c
+
+*  If you have connected multiple displays to your board, for example an LVDS
+   and an HDMI display, you can disable one of them with:
+
+   .. code-block::
+
+      barebox:/ nv linux.bootargs.video="video=LVDS-1:d"
+      barebox:/ saveenv
+
+.. tip::
+
+   Make sure to use the correct bits per pixel for your display, e.g. 16, 24 or
+   32. Otherwise, the colors will look very strange. Use ``fbtest`` to test
+   them.

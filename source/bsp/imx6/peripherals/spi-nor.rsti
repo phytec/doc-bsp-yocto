@@ -1,0 +1,74 @@
+SPI Master
+----------
+
+The |soc| provides ECSPI (Enhanced Configurable SPI) interfaces. On the |som|,
+ECSPI1 is used for the optional SPI NOR Flash.
+
+SPI NOR Flash
+.............
+
+The |som| can be equipped with an SPI NOR Flash, which is connected to the ECSPI
+interface of the |soc|. The SPI NOR Flash is suitable for booting (see
+|ref-booting-spi-nor|). From Linux userspace, the SPI NOR Flash
+partitions are accessible via ``/dev/mtd<N>`` devices, where <N> is the MTD
+device number associated with the SPI NOR Flash partition to access. To find the
+correct MTD device number for a partition, run on the target:
+
+.. code-block:: console
+
+   target:~$ mtdinfo --all
+
+It lists all MTD devices and the corresponding partition names. If you also
+have NAND Flash on your module, make sure to evaluate the type of MTD devices.
+The complete NAND Flash and the complete SPI NOR Flash are registered as MTD
+devices as well (e.g. ``mtd0`` "gpmi-nand" and ``mtd4`` "spi0.0" on a module
+with NAND Flash), so the SPI NOR Flash partitions start at ``mtd5`` in this
+case.
+
+.. tip::
+
+   There is no root filesystem partition on the SPI NOR Flash.
+
+The partitions of the SPI NOR Flash are defined in the barebox device tree.
+barebox writes the partitions to the kernel device tree during boot. Thus,
+changing the partitions has to be done in the barebox device tree or in the
+barebox environment. How to modify the partitions during runtime in the barebox
+environment is described in |ref-mtd-partitions|.
+
+Adding new partitions can be done in |dt-som|.dtsi of barebox by creating a new
+partition node. The property ``label`` defines the name of the partition and the
+``reg`` value the offset and size of a partition. Do not forget to update all
+following partitions when adding a partition or changing the size of a
+partition.
+
+Partition layout in |dt-som|.dtsi of barebox:
+
+.. code-block:: dts
+
+   &m25p80 {
+           partitions {
+                   compatible = "fixed-partitions";
+                   #address-cells = <1>;
+                   #size-cells = <1>;
+
+                   partition@0 {
+                           label = "barebox";
+                           reg = <0x0 0x100000>;
+                   };
+
+                   env_nor: partition@100000 {
+                           label = "barebox-environment";
+                           reg = <0x100000 0x20000>;
+                   };
+
+                   partition@120000 {
+                           label = "oftree";
+                           reg = <0x120000 0x20000>;
+                   };
+
+                   partition@140000 {
+                           label = "kernel";
+                           reg = <0x140000 0x0>;
+                   };
+           };
+   };

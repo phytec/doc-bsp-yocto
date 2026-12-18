@@ -1,0 +1,200 @@
+On-Chip OTP Controller (OCOTP_CTRL) - eFuses
+--------------------------------------------
+
+The |soc| provides one-time programmable fuses to store information such as the
+MAC address, boot configuration and other permanent settings ("On-Chip OTP
+Controller (OCOTP_CTRL)" in the |soc| Reference Manual). The following list is
+an excerpt from the |soc| Solo/DualLite Reference Manual and includes some
+useful fuse registers in the OCOTP_CTRL (at base address 0x21BC000):
+
+.. list-table:: |soc| Solo/DualLite fuse registers
+   :header-rows: 1
+
+   * - Name
+     - ADDR
+     - Memory offset to 0x21BC000
+     - /dev/imx-ocotp0
+     - Description
+   * - OCOTP_CFG4
+     - 0x05
+     - 0x450
+     - 0x14
+     - contains BOOT_CFG[4,3,2,1]. Transferred to register SRC_SBMR1 0x20D8004
+   * - OCOTP_CFG5
+     - 0x06
+     - 0x460
+     - 0x18
+     - contains BT_FUSE_SEL at the fifth bit. Some bits are transferred to
+       register SRC_SBMR2 0x20D801C
+   * - OCOTP_MAC0
+     - 0x22
+     - 0x620
+     - 0x88
+     - contains bits 0-31 of MAC_ADDR
+   * - OCOTP_MAC1
+     - 0x23
+     - 0x630
+     - 0x8C
+     - contains bits 32-47 of MAC_ADDR
+   * - OCOTP_GP1
+     - 0x26
+     - 0x660
+     - 0x98
+     - general-purpose register 1
+   * - OCOTP_GP2
+     - 0x27
+     - 0x670
+     - 0x9C
+     - general-purpose register 2
+
+A complete list and a detailed mapping between the fuses in the OCOTP_CTRL and
+the boot/MAC/... configuration are available in the section "Fusemap" of the
+|soc| Reference Manual.
+
+Reading Fuse Values in barebox
+..............................
+
+You can read the content of a fuse using memory-mapped shadow registers. To
+calculate the memory address, use the fuse address ``ADDR`` (0x01-0x2F) in the
+following formula:
+
+.. code-block::
+
+   memory address = 0x21BC400 + <ADDR> * 0x10
+
+In barebox, use ``md`` to read the value. Examples:
+
+.. code-block::
+
+   barebox:/ md 0x21BC450+4    # OCOTP_CFG4: ADDR 0x05
+   barebox:/ md 0x21BC460+4    # OCOTP_CFG5: ADDR 0x06
+   barebox:/ md 0x21BC620+4    # OCOTP_MAC0: ADDR 0x22
+   barebox:/ md 0x21BC630+4    # OCOTP_MAC1: ADDR 0x23
+
+.. tip::
+
+   The shadow registers only hold values that were fused. For example, it is
+   not possible to read the current boot configuration from the shadow
+   registers, unless it was fused before. Instead, the current boot
+   configuration can be read from the SRC_SBMR1 register (0x20D8004).
+
+Reading Fuse Values in Linux
+............................
+
+In Linux, the *imx-ocotp* NVMEM driver provides the content of the fuses
+(memory-mapped shadow registers) via sysfs. The byte offset of a fuse is its
+fuse address ``ADDR`` multiplied by 4 (see column /dev/imx-ocotp0 in the table
+above). To print the content of all fuses, run:
+
+.. code-block:: console
+
+   target:~$ hexdump -C /sys/bus/nvmem/devices/imx-ocotp0/nvmem
+
+To read only the MAC address fuses OCOTP_MAC0 and OCOTP_MAC1 (offset 0x88), run:
+
+.. code-block:: console
+
+   target:~$ hexdump -C -s 0x88 -n 8 /sys/bus/nvmem/devices/imx-ocotp0/nvmem
+   00000088  75 4f 1d f4 2d 50 00 00                           |uO..-P..|
+   00000090
+
+The fuses are stored in little-endian byte order. In this example, the MAC
+address is 50:2d:f4:1d:4f:75.
+
+Burning Boot Configuration Fuses
+................................
+
+.. warning::
+
+   Fuses can only be written once! You can brick your board easily by burning
+   the wrong boot configuration. It cannot be reversed!
+
+Execute the following commands at the barebox prompt to burn the BOOT_CFG1-4
+values and enable reading the boot configuration from fuses. To select a boot
+device of your choice, replace the BOOT_CFG1-4 value with the appropriate value
+for your boot device (e.MMC, SD, SPI, NAND, etc.).
+
+*  First, enable writing to fuses:
+
+   .. code-block::
+
+      barebox:/ ocotp0.permanent_write_enable=1
+
+*  Then check the values:
+
+   .. code-block::
+
+      barebox:/ devinfo ocotp0
+
+*  Finally, burn the fuses. The first command writes OCOTP_CFG4
+   (BOOT_CFG1-4, here: NAND, 64 pages per block; replace it with the
+   actual boot configuration of your board). The second command writes
+   OCOTP_CFG5 and sets the bit BT_FUSE_SEL:
+
+   .. code-block::
+
+      barebox:/ mw -l -d /dev/imx-ocotp0 0x14 0x58003283
+      barebox:/ mw -l -d /dev/imx-ocotp0 0x18 0x00000010
+
+Here is a short overview of different BOOT_CFG1-4 values for various boot
+configurations:
+
+============================== ==============================================
+SRC_SBMR1 register (0x20D8004) Module and boot configuration
+============================== ==============================================
+0x58003283                     NAND 2/4/8 Gb, 64 pages per block on |som|
+0x58005863                     e.MMC usdhc4 on |som|
+0x58002243                     SD card usdhc1 on |som|
+============================== ==============================================
+
+It is possible to read out a valid boot configuration from a board instead of
+deriving it from the |soc| Reference Manual. For this purpose, boot the board
+from the boot source you want to configure in the fuses. Press any key to stop
+autoboot and execute:
+
+.. code-block::
+
+   barebox:/ md 0x20D8004+4
+   020d8004: 58002243                                           C".X
+
+The command reads the value of the register SRC_SBMR1 (here 0x58002243), which
+represents the boot configuration BOOT_CFG1-4. It can be written to the fuse
+register OCOTP_CFG4 as described above.
+
+Burning MAC Address
+...................
+
+.. warning::
+
+   Fuses can only be written once! A wrongly burned MAC address cannot be
+   reversed!
+
+To burn the MAC address, you do not have to blow the two fuse registers
+(OCOTP_MAC0 and OCOTP_MAC1) manually. The barebox OCOTP driver has a special
+parameter for that. The following sequence shows how to use it. Replace the
+dummy MAC address in the following commands with a valid MAC address from your
+pool of addresses.
+
+*  First, enable writing to fuses:
+
+   .. code-block::
+
+      barebox:/ ocotp0.permanent_write_enable=1
+
+*  Then check the values:
+
+   .. code-block::
+
+      barebox:/ devinfo ocotp0
+
+*  Finally, burn the MAC address:
+
+   .. code-block::
+
+      barebox:/ ocotp0.mac_addr=22:33:44:55:66:77
+
+.. warning::
+
+   When burning a MAC address with an odd first byte (e.g. 0x11 or 0x21), a
+   multicast address is created. A multicast address cannot be assigned to a
+   network interface.

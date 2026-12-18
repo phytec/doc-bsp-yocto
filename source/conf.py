@@ -128,6 +128,22 @@ latex_elements = {
 
 latex_documents = [
     (
+        'bsp/imx6/imx6qdl/head',
+        'imx6-head.tex',
+        'phyCORE-i.MX 6 BSP Manual DRAFT',
+        'PHYTEC Messtechnik GmbH',
+        'manual',
+        False,
+    ),
+    (
+        'bsp/imx6/imx6qdl/pd26.1.0',
+        'imx6-pd26.1.0.tex',
+        'phyCORE-i.MX 6 BSP Manual PD26.1.0',
+        'PHYTEC Messtechnik GmbH',
+        'manual',
+        False,
+    ),
+    (
         'bsp/imx8/imx8mp/head',
         'imx8mp-head.tex',
         'phyCORE-i.MX 8M Plus BSP Manual DRAFT',

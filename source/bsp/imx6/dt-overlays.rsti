@@ -1,0 +1,51 @@
+The usage of overlays can be configured during runtime in Linux or barebox.
+Overlays are applied by barebox after the boot command is called and before the
+kernel is started. This is done when booting from SD card, network or the
+on-board flash of the module (NAND Flash or e.MMC). When booting from SPI NOR
+Flash or with a custom boot script (see |ref-booting-custom|), no overlays are
+applied. The next sections explain the configuration in more detail.
+
+Loading overlays
+~~~~~~~~~~~~~~~~
+
+The overlays are part of the root filesystem and are located in ``/overlays/``.
+Overlays describing expansion boards and cameras can not be detected during run
+time and need to be selected with a space separated list of overlay file names.
+For example, a VM-010 BW camera on the phyCAM-S+ (LVDS) interface of the |sbc|
+needs the camera overlay and the overlay for the camera interface,
+``imx6-phytec-mira-cam-lvds.dtbo``.
+
+From Linux userspace, write the list into the first line of the file
+``/overlays/select`` and reboot. The file does not exist by default. If it
+exists, it takes precedence over the selection made in barebox:
+
+.. code-block:: console
+
+   target:~$ echo "imx6-phytec-mira-cam-lvds.dtbo imx6-phytec-mira-vm010-bw.dtbo" > /overlays/select
+   target:~$ reboot
+
+In barebox, the selection is stored in the non-volatile variable
+``overlays.select``:
+
+.. code-block::
+
+   barebox:/ nv overlays.select="imx6-phytec-mira-cam-lvds.dtbo imx6-phytec-mira-vm010-bw.dtbo"
+   barebox:/ saveenv
+
+During boot, barebox prints each overlay it applies, e.g.:
+
+.. code-block::
+   :substitutions:
+
+   Add /mnt/|sdcarddev-barebox|.1/overlays/imx6-phytec-mira-cam-lvds.dtbo overlay
+   Add /mnt/|sdcarddev-barebox|.1/overlays/imx6-phytec-mira-vm010-bw.dtbo overlay
+
+Overlay detection for SoM Variants
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The |som| is populated with a KSZ9031, KSZ9131 or ADIN1300 Ethernet PHY. The
+module device tree describes the KSZ9031. For the other PHYs, an additional
+overlay is applied automatically: the barebox script ``/env/physelect`` reads
+the ID of the Ethernet PHY and applies ``imx6-phytec-phycore-phy-ksz9131.dtbo``
+or ``imx6-phytec-phycore-phy-adin1300.dtbo``. Do not add these overlays to the
+selection.

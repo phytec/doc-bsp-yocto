@@ -4,6 +4,8 @@ demand. Due to udev, all mass storage devices connected get unique IDs and can
 be found in ``/dev/disk/by-id``. These IDs can be used in ``/etc/fstab`` to mount the
 different USB memory devices in different ways.
 
+.. usb-host-u-boot-marker
+
 In U-Boot USB mass storage devices will not automatically be detected on insertion.
 Instead USB devices will be probed once when USB is started.
 

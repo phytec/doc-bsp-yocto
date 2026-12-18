@@ -76,6 +76,8 @@ We also need a network connection between the embedded board and the TFTP
 server. The server should be set to IP 192.168.3.10 and
 netmask 255.255.255.0.
 
+.. host-network-nfs-marker
+
 NFS Server Setup
 ~~~~~~~~~~~~~~~~
 
@@ -117,6 +119,8 @@ Permanent export
    .. code-block:: console
 
       host:~$ sudo exportfs -ra
+
+.. host-network-dhcp-marker
 
 DHCP Server setup
 ~~~~~~~~~~~~~~~~~
@@ -165,6 +169,8 @@ When you boot/restart your host PC and don't have the network interface, as
 specified in the kea-dhcp4 config, already active the kea-dhcp4-server will
 fail to start. Make sure to start/restart the systemd service when you connect
 the interface.
+
+.. host-network-dhcp-u-boot-marker
 
 .. note::
 

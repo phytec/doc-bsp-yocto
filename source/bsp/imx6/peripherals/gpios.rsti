@@ -1,0 +1,94 @@
+GPIOs
+-----
+
+The |sbc| has a set of pins especially dedicated to user I/Os. Those pins are
+connected directly to |soc| pins and are muxed as GPIOs. They are directly
+usable in Linux userspace. The processor has organized its GPIOs into seven
+banks (GPIO1 – GPIO7), six of them with 32 GPIOs and one with 14 GPIOs.
+gpiochip0 – gpiochip6 are the representation of these internal |soc| GPIO banks
+GPIO1 – GPIO7.
+
+The GPIOs are identified as GPIO<X>_<Y> (e.g. GPIO5_07). <X> identifies the GPIO
+bank and counts from 1 to 7, while <Y> stands for the GPIO within the bank. <Y>
+is being counted from 0 to 31 (0 to 13 in GPIO7).
+
+By contrast, the Linux kernel uses a single integer to enumerate all available
+GPIOs in the system. The formula to calculate the right number is:
+
+.. code-block::
+
+   Linux GPIO number: <N> = (<X> - 1) * 32 + <Y>
+
+Accessing GPIOs from userspace will be done using the libgpiod. It provides a
+library and tools for interacting with the Linux GPIO character device. Examples
+of some usages of various tools:
+
+*  Detecting the gpiochips on the chip:
+
+   .. code-block:: console
+
+      target:~$ gpiodetect
+      gpiochip0 [209c000.gpio] (32 lines)
+      gpiochip1 [20a0000.gpio] (32 lines)
+      gpiochip2 [20a4000.gpio] (32 lines)
+      gpiochip3 [20a8000.gpio] (32 lines)
+      gpiochip4 [20ac000.gpio] (32 lines)
+      gpiochip5 [20b0000.gpio] (32 lines)
+      gpiochip6 [20b4000.gpio] (32 lines)
+
+.. include:: /bsp/imx-common/peripherals/gpios.rsti
+   :start-after: .. gpio-gpiochip-table
+   :end-before: .. gpios-via-sysfs-marker
+
+GPIOs via sysfs
+...............
+
+.. warning::
+
+   Accessing GPIOs via sysfs is deprecated and we encourage you to use libgpiod
+   instead.
+
+In this BSP, ``CONFIG_GPIO_SYSFS`` is enabled in |kernel-defconfig|. Accessing
+GPIOs via sysfs is done using the path ``/sys/class/gpio/``.
+
+*  First, register the GPIO that you want to use by writing its number into the
+   file ``export``:
+
+   .. code-block:: console
+
+      target:~$ echo <N> > /sys/class/gpio/export
+
+   This creates a new subdirectory ``gpio<N>``. The two files ``direction`` and
+   ``value`` in the new subdirectory allow controlling the GPIO.
+
+*  To use, for example, GPIO <N> as input, execute the following commands:
+
+   .. code-block:: console
+
+      target:~$ echo in > /sys/class/gpio/gpio<N>/direction
+      target:~$ cat /sys/class/gpio/gpio<N>/value
+
+.. tip::
+
+   When changing the direction of a pin to output, the value will be set low by
+   default to prevent glitches. This can be bypassed by writing ``high`` or
+   ``low`` to the ``direction`` file.
+
+GPIO Muxing
+...........
+
+The muxing for GPIO pins can be added by adding or modifying the
+``pinctrl_hog`` group, which is associated directly with the IOMUX controller of
+the |soc|. Since the GPIO pins are not related to a specific function dedicated
+to a driver, the muxing should be done in this ``pinctrl_hog`` group. Be careful
+when adding a new ``pinctrl_hog`` group, since there could already be an
+existing ``pinctrl_hog`` group defined in your device tree or in any of the
+included device tree files. In this case, the new group will override the
+existing one, so modify the existing group instead of creating a new one.
+
+.. tip::
+
+   Before adding a muxing for a GPIO, always check the schematic or the hardware
+   manual to make sure the pin is not already used by another function.
+   Otherwise, this can lead to a muxing conflict and a malfunction of the
+   respective function.

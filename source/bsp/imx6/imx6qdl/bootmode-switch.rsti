@@ -1,0 +1,11 @@
+.. list-table::
+
+   *  -  .. figure:: /bsp/images/dipswitch-1-0.svg
+            :scale: 400%
+
+            NAND or e.MMC
+
+      -  .. figure:: /bsp/images/dipswitch-1-1.svg
+            :scale: 400%
+
+            SD card

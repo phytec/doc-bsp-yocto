@@ -412,12 +412,16 @@ Partition Management.
    Do not confuse e.MMC partitions with partitions of a DOS, MBR, or GPT
    partition table.
 
+.. emmc_boot_partitions_layout_label
+
 The current PHYTEC BSP does not use the extra partitioning feature of e.MMC
 devices. The U-Boot is flashed at the beginning of the user partition.
 The U-Boot environment is placed at a fixed location after the U-Boot. An MBR
 partition table is used to create two partitions, a FAT32 boot, and ext4 rootfs
 partition. They are located right after the U-Boot and the U-Boot environment.
 The FAT32 boot partition contains the kernel and device tree.
+
+.. emmc_boot_partitions_redundant_label
 
 With e.MMC flash storage it is possible to use the dedicated boot partitions for
 redundantly storing the bootloader. The Bootloader environment still resides in
