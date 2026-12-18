@@ -240,19 +240,41 @@ for the BSP documentation.
    |__ bsp
    |   |__ images
    |   |   \__ <images used by general module files>
+   |   |__ development
+   |   |__ peripherals
+   |   |__ am6x (platform family directory)
+   |   |   |__ index.rst
+   |   |   |__ am62l
+   |   |   |__ am68x
+   |   |   \__ peripherals
    |   |__ imx8 (platform family directory)
-   |   |   |__ images
-   |   |   |   \__ <images used by platform family files>
+   |   |   |__ index.rst
+   |   |   |__ development
+   |   |   |__ peripherals
    |   |   |__ imx8mm
-   |   |   |   |__ mini.rst
+   |   |   |   |__ index.rst
+   |   |   |   |__ head.rst
+   |   |   |   \__ <release>.rst
+   |   |   |__ imx8mn
+   |   |   |   |__ index.rst
    |   |   |   \__ <release>.rst
    |   |   |__ imx8mp
-   |   |   |   |__ plus.rst
-   |   |   |   \__ <release>.rst
-   |   |   |__ <platform module files>
-   |   |   |__ getting-started-imx8.rst
-   |   |   \__ imx8.rst
-   |   |__ getting-started.rst
+   |   |   |   |__ imx8mp-libra (board directory)
+   |   |   |   |__ imx8mp-phyvip (board directory)
+   |   |   |   \__ imx8mp-pollux (board directory)
+   |   |   \__ <platform module files>
+   |   |__ imx9 (platform family directory)
+   |   |   |__ index.rst
+   |   |   |__ peripherals
+   |   |   |__ imx91-93
+   |   |   |__ imx91-93-fpsc
+   |   |   |__ imx95
+   |   |   |   |__ imx95-libra (board directory)
+   |   |   |   \__ imx95-phyvip (board directory)
+   |   |   \__ <platform module files>
+   |   |__ imx-common (shared i.MX content)
+   |   |__ ti-common (shared TI content)
+   |   |__ template.rst
    |   \__ <general module files>
    \_yocto
      |
@@ -262,20 +284,25 @@ The bsp folder is the top folder for all bsp related documentation. In this
 folder are rst files containing content that spans multiple processor/soc
 families. These rst files may contain images that they source from the
 bsp/images folder (e.g. PHYTEC logo). The bsp folder also contains subfolders
-for each platform/family. In the illustration above the imx8 family is used as
-an example. Its files are located in the source/bsp/imx8/ folder. It also
-contains generic content that although not applicable to other platform does
-apply to multiple imx8 family SoCs. Finally, there is one directory in the
-platform directory for each SoC used by PHYTEC. It contains one rst file for
-each release. These so-called leaf files include all content that is needed to
-put together one complete documentation for this release. These files may also
-add content that is missing from all previously mentioned generic files. Also,
-all variables (substitutions) are defined in those files.
+for each platform/family (am6x, imx8, imx9) as well as shared folders such as
+imx-common and ti-common for content reused across SoCs. In the illustration
+above the imx8 family is used as an example. Its files are located in the
+source/bsp/imx8/ folder. It also contains generic content that although not
+applicable to other platform does apply to multiple imx8 family SoCs. Finally,
+there is one directory in the platform directory for each SoC used by PHYTEC
+(e.g. imx8mm, imx8mn, imx8mp). Where one SoC is used on several boards, that
+SoC directory holds one subdirectory per board (e.g. imx8mp/imx8mp-libra). Each
+board directory (or SoC directory without boards) contains one rst file for each
+release. These so-called leaf files include all content that is needed to put
+together one complete documentation for this release. All variables
+(substitutions) are defined in those files. Also, these .rst files may add
+content from generic .rsti files.
 
-Each platform directory as well as each SoC directory contains one file named
-after the respective directories. These contain the toctree directives needed to
-combine all individual documents so that they appear (can be navigated to) in
-the final html documentation.
+Each platform directory (e.g. am6x, imx8, imx9) and each SoC directory without
+board subdirectories contains an index.rst file. For SoCs that have multiple
+board subdirectories (e.g. imx8mp, imx95) the index.rst file is in the board
+subdirectory instead. This file holds the toctree directive that combines the
+individual documents so that they appear in the final HTML documentation.
 
 Quickstart for Creation of a New BSP Manual
 ...........................................
